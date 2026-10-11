@@ -1,27 +1,45 @@
 {
   "compilerOptions": {
-    "outDir": "dist",
-    "target": "esnext",
+    "target": "ES2022",
+    "lib": [
+      "dom",
+      "dom.iterable",
+      "es2022"
+    ],
+    "allowJs": true,
+    "skipLibCheck": true,
+    "strict": true,
+    "noEmit": true,
+    "esModuleInterop": true,
     "module": "esnext",
     "moduleResolution": "bundler",
-    "esModuleInterop": true,
     "resolveJsonModule": true,
-    "allowJs": true,
-    "strict": true,
-    "noUnusedLocals": true,
-    "skipLibCheck": true,
-    "jsx": "preserve",
-    "baseUrl": ".",
+    "isolatedModules": true,
+    "jsx": "react-jsx",
+    "incremental": true,
+    "plugins": [
+      {
+        "name": "next"
+      }
+    ],
     "paths": {
-      "@vuetheme/*": ["vuetheme/*"],
-      "@vuetheme": ["vuetheme/index.ts"],
-      "@theme/*": [".vitepress/theme/*"]
+      "@/*": [
+        "./src/*"
+      ]
     }
   },
   "include": [
-    ".vitepress/fetch-contributions.ts",
-    "env.d.ts",
-    "docs/**/*",
-    ".vitepress/**/*"
+    "next-env.d.ts",
+    "src/**/*.ts",
+    "src/**/*.tsx",
+    "scripts/**/*.ts",
+    "tests/**/*.ts",
+    "source.config.ts",
+    ".source/**/*.ts",
+    ".next/types/**/*.ts",
+    ".next/dev/types/**/*.ts"
   ],
+  "exclude": [
+    "node_modules"
+  ]
 }
