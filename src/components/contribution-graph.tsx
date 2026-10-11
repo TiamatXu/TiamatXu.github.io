@@ -1,14 +1,31 @@
 'use client';
 
 import Link from 'next/link';
-import { useState, type CSSProperties } from 'react';
+import { useEffect, useState, type CSSProperties } from 'react';
+import { createPortal } from 'react-dom';
 import calendar from '@/data/contributions.json';
 
 const levels: Record<string, number> = { NONE: 0, FIRST_QUARTILE: 1, SECOND_QUARTILE: 2, THIRD_QUARTILE: 3, FOURTH_QUARTILE: 4 };
 type Day = (typeof calendar.weeks)[number]['contributionDays'][number];
 
 export function ContributionGraph({ githubUsername = 'TiamatXu', scale = 1, showGuide = true }: { githubUsername?: string; scale?: number; showGuide?: boolean }) {
-  const [tooltip, setTooltip] = useState<{ text: string; x: number; y: number } | null>(null);
+  const [tooltip, setTooltip] = useState<{ text: string; target: HTMLAnchorElement; x: number; y: number } | null>(null);
+  const target = tooltip?.target;
+  useEffect(() => {
+    if (!target) return;
+    const cell = target;
+    function updatePosition() {
+      const rect = cell.getBoundingClientRect();
+      setTooltip(value => value && { ...value, x: rect.left + rect.width / 2, y: rect.top });
+    }
+    updatePosition();
+    window.addEventListener('scroll', updatePosition, true);
+    window.addEventListener('resize', updatePosition);
+    return () => {
+      window.removeEventListener('scroll', updatePosition, true);
+      window.removeEventListener('resize', updatePosition);
+    };
+  }, [target]);
   if (githubUsername !== calendar.githubUsername) throw new Error(`贡献图数据对应 ${calendar.githubUsername}，请先获取 ${githubUsername} 的数据并重新构建。`);
   if (!Number.isFinite(scale) || scale <= 0) throw new Error('贡献图 scale 必须是正数。');
   const months: { month: string; index: number; span: number }[] = [];
@@ -20,7 +37,7 @@ export function ContributionGraph({ githubUsername = 'TiamatXu', scale = 1, show
   months.forEach((month, index) => { month.span = (months[index + 1]?.index ?? calendar.weeks.length) - month.index; });
   function show(target: HTMLAnchorElement, day: Day) {
     const rect = target.getBoundingClientRect();
-    setTooltip({ text: `${day.date} · ${day.contributionCount} 次贡献`, x: rect.left + rect.width / 2, y: rect.top });
+    setTooltip({ text: `${day.date} · ${day.contributionCount} 次贡献`, target, x: rect.left + rect.width / 2, y: rect.top });
   }
   return <div className="contribution-calendar not-prose" style={{ '--cell-size': `${12 * scale}px` } as CSSProperties}>
     <div className="contribution-summary"><span>{calendar.totalContributions} 次公开贡献</span><span>截至 {calendar.weeks.at(-1)!.contributionDays.at(-1)!.date}</span></div>
@@ -29,6 +46,6 @@ export function ContributionGraph({ githubUsername = 'TiamatXu', scale = 1, show
       return <td key={index}>{day && <a data-level={levels[day.contributionLevel]} href={`https://github.com/${githubUsername}?tab=overview&from=${day.date}&to=${day.date}`} target="_blank" rel="noopener noreferrer" aria-label={`${day.date}，${day.contributionCount} 次贡献`} onMouseEnter={event => show(event.currentTarget, day)} onMouseLeave={() => setTooltip(null)} onFocus={event => show(event.currentTarget, day)} onBlur={() => setTooltip(null)} />}</td>;
     })}</tr>)}</tbody></table></div>
     <div className="contribution-footer">{showGuide && <Link href="/notes/project/contribution-graph">贡献图组件与集成教程</Link>}<div className="contribution-legend"><span>少</span>{[0, 1, 2, 3, 4].map(level => <i aria-hidden key={level} data-level={level} />)}<span>多</span></div></div>
-    {tooltip && <div role="tooltip" className="contribution-tooltip" style={{ left: tooltip.x, top: tooltip.y }}>{tooltip.text}</div>}
+    {tooltip && createPortal(<div role="tooltip" className="contribution-tooltip" style={{ left: tooltip.x, top: tooltip.y }}>{tooltip.text}</div>, document.body)}
   </div>;
 }

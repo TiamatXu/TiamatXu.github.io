@@ -1,0 +1,79 @@
+import assert from 'node:assert/strict';
+import { filesIn } from './content-utils';
+import { site } from '../src/lib/site';
+
+const base = new URL(process.env.SITE_CHECK_URL ?? 'http://127.0.0.1:3000');
+const routes = new Set(['/', ...filesIn('content/docs', '.mdx').map(path =>
+  ('/notes/' + path.replace(/^content\/docs\//, '').replace(/\.mdx$/, '').replace(/(^|\/)index$/, '')).replace(/\/$/, ''),
+)]);
+const documents = new Map<string, { html: string; ids: Set<string> }>();
+const assets = new Set<string>();
+const errors: string[] = [];
+let links = 0;
+let anchors = 0;
+
+function decode(value: string) {
+  return value.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#(?:x([\da-f]+)|(\d+));/gi,
+    (_, hex: string, decimal: string) => String.fromCodePoint(parseInt(hex ?? decimal, hex ? 16 : 10)));
+}
+
+async function request(path: string, method = 'GET') {
+  return fetch(new URL(path, base), { method, signal: AbortSignal.timeout(10000) });
+}
+
+for (const route of routes) {
+  const response = await request(route);
+  assert.equal(response.status, 200, `${route}: HTTP ${response.status}`);
+  assert.match(response.headers.get('content-type') ?? '', /text\/html/, route);
+  const html = await response.text();
+  const ids = new Set([...html.matchAll(/<[a-z][^>]*\bid="([^"]+)"[^>]*>/gi)].map(match => decode(match[1])));
+  documents.set(route, { html, ids });
+}
+
+for (const [route, { html }] of documents) {
+  for (const tag of html.matchAll(/<(a|img|link|script)\b[^>]*>/gi)) {
+    const attribute = tag[1].toLowerCase() === 'img' || tag[1].toLowerCase() === 'script' ? 'src' : 'href';
+    const value = tag[0].match(new RegExp(`\\b${attribute}="([^"]*)"`, 'i'))?.[1];
+    if (!value) continue;
+    const href = decode(value);
+    if (/^(?:mailto:|tel:|data:|javascript:)/.test(href)) continue;
+    const url = new URL(href, new URL(route, base));
+    if (url.origin !== base.origin) continue;
+    const path = decodeURIComponent(url.pathname).replace(/\/$/, '') || '/';
+    if (tag[1].toLowerCase() !== 'a') { assets.add(url.pathname + url.search); continue; }
+    links++;
+    const target = documents.get(path);
+    if (!target) { errors.push(`${route}: missing rendered link ${href}`); continue; }
+    if (url.hash.length > 1) {
+      anchors++;
+      const id = decodeURIComponent(url.hash.slice(1));
+      if (!target.ids.has(id)) errors.push(`${route}: missing rendered anchor ${href}`);
+    }
+  }
+}
+assert.deepEqual(errors, [], errors.join('\n'));
+for (const asset of assets) {
+  const response = await request(asset, 'HEAD');
+  assert.equal(response.status, 200, `${asset}: HTTP ${response.status}`);
+}
+
+const searches: string[] = [];
+for (const query of ['RAG', '检索']) {
+  const response = await request('/api/search?query=' + encodeURIComponent(query));
+  assert.equal(response.status, 200, `search ${query}: HTTP ${response.status}`);
+  const results = await response.json() as { url: string }[];
+  assert.ok(Array.isArray(results) && results.length > 0, `search ${query}: no results`);
+  assert.ok(results.some(result => routes.has(new URL(result.url, base).pathname)), `search ${query}: no valid page result`);
+  searches.push(`${query} (${results.length} results)`);
+}
+const sitemapResponse = await request('/sitemap.xml');
+assert.equal(sitemapResponse.status, 200);
+const sitemap = new Set([...(await sitemapResponse.text()).matchAll(/<loc>(.*?)<\/loc>/g)].map(match => decode(match[1])));
+assert.deepEqual(sitemap, new Set([...routes].map(route => site.url + (route === '/' ? '' : route))));
+const robotsResponse = await request('/robots.txt');
+assert.equal(robotsResponse.status, 200);
+assert.match(await robotsResponse.text(), new RegExp(`Sitemap: ${site.url.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}/sitemap.xml`));
+assert.equal((await request('/notes/__migration_missing__')).status, 404);
+
+console.log(`PASS rendered: ${documents.size} pages, ${links} internal links, ${anchors} anchors, ${assets.size} local assets; all HTTP targets resolve.`);
+console.log(`PASS endpoints: search ${searches.join(', ')}, sitemap ${sitemap.size} URLs, robots, missing-page 404.`);

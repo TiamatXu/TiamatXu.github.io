@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { structure } from 'fumadocs-core/mdx-plugins';
+import { initAdvancedSearch } from 'fumadocs-core/search/server';
 import { assertReactContent, codeFingerprints, parseContent, proseFingerprint } from '../scripts/content-utils';
 
 test('Fumadocs indexes bold and italic article text without recursion', () => {
@@ -8,6 +9,17 @@ test('Fumadocs indexes bold and italic article text without recursion', () => {
   assert.equal(data.contents.length, 1);
   assert.match(data.contents[0].content, /粗体/);
   assert.match(data.contents[0].content, /斜体/);
+});
+
+test('Fumadocs default search tokenizes mixed Chinese and English text', async () => {
+  const search = initAdvancedSearch({ indexes: [{
+    id: '/notes/ai/rag', url: '/notes/ai/rag', title: 'RAG 检索增强生成',
+    structuredData: structure('检索策略包含关键词与向量检索。'),
+  }] });
+  for (const query of ['RAG', '检索']) {
+    const results = await search.search(query);
+    assert.ok(results.some(result => result.url === '/notes/ai/rag'), `${query}: missing article result`);
+  }
 });
 
 test('MDX fingerprints preserve literal tags and expressions inside code blocks', () => {

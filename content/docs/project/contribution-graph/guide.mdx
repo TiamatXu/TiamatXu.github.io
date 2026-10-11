@@ -51,19 +51,23 @@ node scripts/fetch-contributions.mjs
 
 ## 组件实现
 
-你可以直接复制本站使用的 `src/components/contribution-graph.tsx` 组件。该组件支持：
+复制本站的 `src/components/contribution-graph.tsx` 组件，同时复制 `src/styles/contribution-graph.css` 和 `src/styles/tokens.css`。前者提供贡献格尺寸、等级颜色、滚动与提示层样式，后者提供浅色和深色变量；只复制 TSX 不会显示贡献格。
+
+保留 `@/` 指向 `src/` 的路径别名，确保抓取脚本生成了 `src/data/contributions.json`。主题切换时将 `.dark` 设置在 `html` 上，提示层会通过 React Portal 挂到 `document.body`，避免受到面板滤镜和裁剪的影响。该组件支持：
 - **响应式缩放**：通过 `scale` 属性控制大小。
 - **暗黑模式**：自动适配站点的 React 主题颜色。
 - **局部滚动**：在移动端自动启用横向滚动。
 
 ## 在文档中使用
 
-在你的 `.mdx` 文件中直接引用：
+在你的 `.mdx` 文件中引用组件和样式；也可以把两条样式导入放到 `app/layout.tsx` 的全局样式入口。用于其他站点时设置 `showGuide={false}`，避免出现本站专属的教程路径：
 
 ```mdx
 import { ContributionGraph } from '@/components/contribution-graph';
+import '@/styles/tokens.css';
+import '@/styles/contribution-graph.css';
 
-<ContributionGraph githubUsername="TiamatXu" scale={1} />
+<ContributionGraph githubUsername="TiamatXu" scale={1} showGuide={false} />
 ```
 
 ## 自动化更新 (可选)

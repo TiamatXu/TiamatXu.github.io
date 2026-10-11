@@ -1,7 +1,7 @@
 {
   "content/docs/project/contribution-graph/guide.mdx": {
-    "purpose": "Convert the existing contribution tutorial and four executable examples from Vue/VitePress/node-fetch to the actual React/Next.js/Node-native-fetch implementation; preserve every section and the automation example.",
-    "proseSha256": "26e04336eddec86bdfa31a5d4f4cec8cbae787e41e31890576b2e23898447e61",
+    "purpose": "Convert the existing contribution tutorial and four executable examples from Vue/VitePress/node-fetch to React/Next.js/Node-native-fetch; include the actual component stylesheet, theme variables, data and path dependencies, Portal placement and external-site usage. Preserve every section and the automation example.",
+    "proseSha256": "774da0f4a3dc56e17e640deaee79866ca8579a3dae1df9dd3c1cf58724c491b1",
     "codes": [
       {
         "language": "bash",
@@ -17,7 +17,7 @@
       },
       {
         "language": "mdx",
-        "sha256": "bbbed787417cfed63d43aa1728f21f51bfebcd0cd79d4958657f7d3c8af8b7f8"
+        "sha256": "15be6cf8e4a8a6c4b5f1775ee1082b770de6bfc68b54596a2201dc36c8eccfb7"
       },
       {
         "language": "yaml",

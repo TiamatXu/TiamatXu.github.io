@@ -1,2 +1,3 @@
-*.vue
-*.md
+.next/
+.source/
+pnpm-lock.yaml

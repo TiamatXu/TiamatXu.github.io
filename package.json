@@ -20,6 +20,7 @@
     "test": "tsx --test tests/*.test.ts",
     "check:content": "tsx scripts/check-content.ts",
     "check:links": "tsx scripts/check-links.ts",
+    "check:rendered": "tsx scripts/check-rendered.ts",
     "fetch-contributions": "node scripts/fetch-contributions.mjs"
   },
   "dependencies": {

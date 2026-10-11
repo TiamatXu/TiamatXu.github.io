@@ -1,11 +1,43 @@
 'use client';
 
 import { RootProvider } from 'fumadocs-ui/provider/next';
+import type { Translations } from 'fumadocs-ui/i18n';
 import type { ReactNode } from 'react';
 
+const translations = {
+  'Search(search dialog)': '搜索文章',
+  'Search(search trigger)': '搜索文章',
+  'Close Search(search dialog)(aria-label)': '关闭搜索',
+  'Open Search(search trigger)(aria-label)': '搜索文章',
+  'No results found(search dialog)': '没有找到结果',
+  'On this page(table of contents)': '本页目录',
+  'No Headings(table of contents)': '暂无目录',
+  'Table of Contents(inline table of contents)': '本页目录',
+  'Previous Page(pagination)': '上一篇',
+  'Next Page(pagination)': '下一篇',
+  'Last updated on(page footer)': '最后更新于',
+  'Edit on GitHub(edit page)': '在 GitHub 编辑',
+  'Copy Text(code block)(aria-label)': '复制代码',
+  'Copied Text(code block)(aria-label)': '代码已复制',
+  'Copy Anchor Link(heading anchor)(aria-label)': '复制章节链接',
+  'Copied Anchor Link(heading anchor)(aria-label)': '章节链接已复制',
+  'Copy Link(accordion)(aria-label)': '复制折叠区链接',
+  'Copied Link(accordion)(aria-label)': '折叠区链接已复制',
+  'Open Sidebar(aria-label)': '打开侧栏',
+  'Open Sidebar(sidebar)(aria-label)': '打开侧栏',
+  'Close Sidebar(aria-label)': '关闭侧栏',
+  'Close Sidebar(sidebar)(aria-label)': '关闭侧栏',
+  'Collapse Sidebar(sidebar)(aria-label)': '收起侧栏',
+  'Hide Sidebar(sidebar)': '隐藏侧栏',
+  'Show Sidebar(sidebar)': '显示侧栏',
+  'Light(theme switcher)(aria-label)': '浅色',
+  'Dark(theme switcher)(aria-label)': '深色',
+  'System(theme switcher)(aria-label)': '跟随系统',
+  'Toggle Theme(theme switcher)(aria-label)': '切换深浅主题',
+  'Theme(site menu)': '主题',
+  'Options(aria-label)': '选项',
+} satisfies Partial<Translations>;
+
 export function Provider({ children }: { children: ReactNode }) {
-  return <RootProvider i18n={{ locale: 'zh-CN', translations: {
-    search: '搜索文章', searchNoResult: '没有找到结果', toc: '本页目录', tocNoHeadings: '暂无目录',
-    lastUpdate: '最后更新', previousPage: '上一篇', nextPage: '下一篇',
-  } }}>{children}</RootProvider>;
+  return <RootProvider i18n={{ locale: 'zh-CN', translations }}>{children}</RootProvider>;
 }
