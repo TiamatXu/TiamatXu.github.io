@@ -1,6 +1,14 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { structure } from 'fumadocs-core/mdx-plugins';
 import { assertReactContent, codeFingerprints, parseContent, proseFingerprint } from '../scripts/content-utils';
+
+test('Fumadocs indexes bold and italic article text without recursion', () => {
+  const data = structure('正文 **粗体** 和 *斜体*。');
+  assert.equal(data.contents.length, 1);
+  assert.match(data.contents[0].content, /粗体/);
+  assert.match(data.contents[0].content, /斜体/);
+});
 
 test('MDX fingerprints preserve literal tags and expressions inside code blocks', () => {
   const code = '```tsx\nconst value = { id: "a" };\n<Component value={value} />\n```';

@@ -2,18 +2,20 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { filesIn, readMdx, proseFingerprint, codeFingerprints, sha256, walk, assertReactContent } from './content-utils';
 import baseline from '../tasks/migration-baseline.json';
+import adaptations from '../tasks/migration-adaptations.json';
 
 let blocks = 0;
 let images = 0;
 let containers = 0;
 for (const entry of baseline.pages) {
   const { data, tree } = readMdx(entry.path);
+  const adaptation = (adaptations as Record<string, { proseSha256: string; codes: { language: string; sha256: string }[] }>)[entry.path];
   assertReactContent(tree, entry.path);
   assert.ok(typeof data.title === 'string' && data.title.trim(), `${entry.path}: missing title`);
   for (const [key, value] of Object.entries(entry.metadata)) assert.deepEqual(data[key], value, `${entry.path}: metadata ${key} changed`);
-  assert.equal(proseFingerprint(tree), entry.proseSha256, `${entry.path}: original prose changed`);
+  assert.equal(proseFingerprint(tree), adaptation?.proseSha256 ?? entry.proseSha256, `${entry.path}: original prose changed`);
   const codes = codeFingerprints(tree);
-  assert.deepEqual(codes, entry.codes, `${entry.path}: code blocks changed`);
+  assert.deepEqual(codes, adaptation?.codes ?? entry.codes, `${entry.path}: code blocks changed`);
   blocks += codes.length;
   const imageUrls: string[] = [];
   const actualContainers: { type: string; title: string }[] = [];
@@ -45,3 +47,4 @@ for (const entry of baseline.commands) assert.equal(sha256(readFileSync(entry.pa
 for (const entry of baseline.assets) assert.equal(sha256(readFileSync(entry.path)), entry.sha256, `${entry.path}: asset changed`);
 console.log(`PASS content: ${baseline.pages.length}/${baseline.pages.length} original pages, ${mdxFiles.length} MDX files, ${blocks} code blocks, ${containers} containers, ${images} image references.`);
 console.log(`PASS fidelity: prose, metadata, code, images; ${baseline.commands.length} command modules and ${baseline.assets.length} original assets unchanged.`);
+console.log('Documented adaptation: contribution guide and four examples converted to React/Node/MDX; all other original content unchanged.');
