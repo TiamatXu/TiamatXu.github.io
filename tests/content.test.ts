@@ -1,0 +1,28 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { assertReactContent, codeFingerprints, parseContent, proseFingerprint } from '../scripts/content-utils';
+
+test('MDX fingerprints preserve literal tags and expressions inside code blocks', () => {
+  const code = '```tsx\nconst value = { id: "a" };\n<Component value={value} />\n```';
+  const wrapped = `<Accordions>\n<Accordion title="示例">\n\n${code}\n\n</Accordion>\n</Accordions>`;
+  assert.deepEqual(codeFingerprints(parseContent(wrapped).tree), codeFingerprints(parseContent(code).tree));
+});
+
+test('fidelity checker detects removed prose and code examples', () => {
+  const original = parseContent('正文\n\n更多内容\n\n```java\nclass Example {}\n```').tree;
+  const removed = parseContent('正文').tree;
+  assert.notEqual(proseFingerprint(original), proseFingerprint(removed));
+  assert.notDeepEqual(codeFingerprints(original), codeFingerprints(removed));
+});
+
+test('invalid MDX and leftover Vue setup markup are rejected explicitly', () => {
+  assert.throws(() => parseContent('正文 {invalid expression}'));
+  assert.throws(() => parseContent('<Callout>\n\n正文'));
+  assert.throws(() => assertReactContent(parseContent('<script setup>\nconst value = 1\n</script>').tree));
+  assert.throws(() => assertReactContent(parseContent('<div style="width: 20%" />').tree));
+});
+
+test('nested React containers parse without hiding the inner content', () => {
+  const tree = parseContent('<Callout type="warning" title="警告">\n\n外层内容\n\n<Accordions>\n<Accordion title="详情">\n\n内层内容\n\n</Accordion>\n</Accordions>\n\n</Callout>').tree;
+  assert.equal(proseFingerprint(tree), proseFingerprint(parseContent('外层内容\n\n内层内容').tree));
+});

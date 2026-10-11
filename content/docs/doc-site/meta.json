@@ -1,0 +1,7 @@
+{
+  "title": "站点构建",
+  "pages": [
+    "---文档型网站---",
+    "vitepress-deployment-guide"
+  ]
+}

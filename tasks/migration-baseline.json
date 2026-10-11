@@ -1,0 +1,2284 @@
+{
+  "originalCommit": "5b8146a",
+  "pages": [
+    {
+      "original": "docs/AI/RAG/boolean-retrieval.md",
+      "path": "content/docs/ai/rag/boolean-retrieval.mdx",
+      "metadata": {},
+      "proseSha256": "6f750e4f9b879390866661aa76d946996a25e0ded0b4402b9f895efafab3e831",
+      "codes": [
+        {
+          "language": "text",
+          "sha256": "b115827bf4cb3cc9a59bf4652fc44f57ca24f3a29ddd1c0ab22b88efaf01e211"
+        },
+        {
+          "language": "python",
+          "sha256": "9ad28295c0d1eb76cc6b817ae3f8070d92fad4c75d3171f28ffb2098ac0077b0"
+        }
+      ],
+      "images": [],
+      "containers": [
+        {
+          "type": "details",
+          "title": "e.g. 法律条文检索场景"
+        }
+      ]
+    },
+    {
+      "original": "docs/AI/RAG/chunking-in-practice.md",
+      "path": "content/docs/ai/rag/chunking-in-practice.mdx",
+      "metadata": {},
+      "proseSha256": "563f7b9c8d4495fc0de20581ef4a8638a12b3cdee77865a95ec1545570cf90c4",
+      "codes": [
+        {
+          "language": "python",
+          "sha256": "4c6ff440c5be44f839b649eabee1db31167704b57ab59dff4a67cfdc345a79e1"
+        },
+        {
+          "language": "python",
+          "sha256": "d04a13ad433d691329b2ca97e0f59996f863d3cc60f8cd9f0bb128231944ba21"
+        },
+        {
+          "language": "python",
+          "sha256": "1ec3e87604a1d2de36718338c7e288b6800249fbca137ee0432538fd10cd4d3b"
+        },
+        {
+          "language": "python",
+          "sha256": "66119665b6f19436030986152754a206cef7f087d214496c1dd9610c55bdf088"
+        },
+        {
+          "language": "python",
+          "sha256": "f9e33547f78a0f9438f413f11054ba4f1c3c16e913cba88fd898731fc9956978"
+        },
+        {
+          "language": "python",
+          "sha256": "0159fbd1c3b96cf08ea3fa4911aff3addbb0906cdc96ff82f22a1085ea282527"
+        },
+        {
+          "language": "python",
+          "sha256": "d1397b379a50d78a1169b49ac3b6468bcff56d360a1d88f46b8d2639137800bd"
+        }
+      ],
+      "images": [],
+      "containers": []
+    },
+    {
+      "original": "docs/AI/RAG/document-parsing.md",
+      "path": "content/docs/ai/rag/document-parsing.mdx",
+      "metadata": {},
+      "proseSha256": "414b2e83dc79760339aba069ed52b0e5f89da45d5508130f0ee8a597e7062254",
+      "codes": [
+        {
+          "language": "python",
+          "sha256": "64e4f3c402c9e33e81988bb292b117afadcdc14c6e515409c1bb3cea8335e1ad"
+        },
+        {
+          "language": "python",
+          "sha256": "03b8aee3cfc1b82819e58e8b0275d24d297d109d2623916d44f192427ea68a26"
+        },
+        {
+          "language": "python",
+          "sha256": "6ed47ab3d506405aff7f3b7a5ac819b59ab46718f8d4e4dacc4e6ec3ca842bdb"
+        },
+        {
+          "language": "python",
+          "sha256": "483a385be0c6d1e6cbf7dbf40d7297302a73a9d3b8aac4dcf0413f2b389a6b72"
+        },
+        {
+          "language": "python",
+          "sha256": "613b554c12c2bb24919ff1a05df7cfd7ed7078c7279527d9c97a982dec0eb58b"
+        },
+        {
+          "language": "python",
+          "sha256": "defe940fab3433a57a5cf6d547103cb1d69b311f348217e0932b3723267c72b6"
+        }
+      ],
+      "images": [],
+      "containers": [
+        {
+          "type": "details",
+          "title": "e.g. 财务知识库的解析管线"
+        }
+      ]
+    },
+    {
+      "original": "docs/AI/RAG/evaluation.md",
+      "path": "content/docs/ai/rag/evaluation.mdx",
+      "metadata": {},
+      "proseSha256": "97cb5365682dd4abd3458c1266f5a97e0646b8b4a8cd11973c5a55e73bcd0047",
+      "codes": [
+        {
+          "language": "python",
+          "sha256": "d6657cf71a61968a102c60c4746eb97c03a7b267ee2ffce3dfd093e49c802714"
+        }
+      ],
+      "images": [],
+      "containers": [
+        {
+          "type": "details",
+          "title": "e.g. 一次真实的优化决策"
+        }
+      ]
+    },
+    {
+      "original": "docs/AI/RAG/generation.md",
+      "path": "content/docs/ai/rag/generation.mdx",
+      "metadata": {},
+      "proseSha256": "0a5e7f3e6e47b01437aac8d53f8fb5013c0fcec3c2bbc0e43fe219824eba0daf",
+      "codes": [
+        {
+          "language": "python",
+          "sha256": "b3ef5b20371dd6238c81c72c286447aaa3a4e8b028fcbfdd51b58c40092cbc03"
+        },
+        {
+          "language": "python",
+          "sha256": "2eb9ce5fa1d877f6342c55e7fee783ed5a7f59e45aa195c2d4cd2669bbc93a75"
+        }
+      ],
+      "images": [],
+      "containers": [
+        {
+          "type": "details",
+          "title": "e.g. 财务报告问答的生成链路"
+        }
+      ]
+    },
+    {
+      "original": "docs/AI/RAG/indexing-optimization.md",
+      "path": "content/docs/ai/rag/indexing-optimization.mdx",
+      "metadata": {},
+      "proseSha256": "17ea6682b88cd408ef23f8a571857fd97842acfb9757be0dfd28624b7e01c3e7",
+      "codes": [
+        {
+          "language": "text",
+          "sha256": "4c65e550cd480fce808ad3e5bc047873088969f20f0e1d0e80f82aec597ddd7d"
+        }
+      ],
+      "images": [],
+      "containers": [
+        {
+          "type": "details",
+          "title": "e.g. 财务知识库的组合拳"
+        }
+      ]
+    },
+    {
+      "original": "docs/AI/RAG/indexing.md",
+      "path": "content/docs/ai/rag/indexing.mdx",
+      "metadata": {},
+      "proseSha256": "ff52935eb75cc74c07624b3ef4879a612c4109f8dec0845fc733fb8766b020fd",
+      "codes": [
+        {
+          "language": "text",
+          "sha256": "d86014893438067f5e588caa3ff1076e28b4fa52118c4bc6d18039e598910360"
+        },
+        {
+          "language": "python",
+          "sha256": "b46456ff70648da73e57809bfbcf2356a1c7cbc0dd5224a7d88471f5bce5f25e"
+        }
+      ],
+      "images": [],
+      "containers": [
+        {
+          "type": "details",
+          "title": "e.g. 财务问答 Agent 的索引决策"
+        }
+      ]
+    },
+    {
+      "original": "docs/AI/RAG/introduction.md",
+      "path": "content/docs/ai/rag/introduction.mdx",
+      "metadata": {},
+      "proseSha256": "425fe8dbffe00dd527c4787760437360f172e3470c3be8c603ece837438d42c3",
+      "codes": [
+        {
+          "language": "text",
+          "sha256": "2fa505361afcf8ca0f88cbd9bce68f0ed2ece73f331e6f627a0acf588b0e3dbd"
+        }
+      ],
+      "images": [],
+      "containers": [
+        {
+          "type": "details",
+          "title": "e.g. 一个典型的企业级场景"
+        }
+      ]
+    },
+    {
+      "original": "docs/AI/RAG/knowledge-graph-retrieval.md",
+      "path": "content/docs/ai/rag/knowledge-graph-retrieval.mdx",
+      "metadata": {},
+      "proseSha256": "94551fa0cdf0b1bf4c4bcb361c51b22b20077f7e15f28a9bbe280c0442580fa0",
+      "codes": [
+        {
+          "language": "cypher",
+          "sha256": "0d19d48d778468d6af9bff67eddb5d7458c452bade952e0ef9eecebb7427b98d"
+        }
+      ],
+      "images": [],
+      "containers": [
+        {
+          "type": "details",
+          "title": "e.g. 金融风控场景"
+        }
+      ]
+    },
+    {
+      "original": "docs/AI/RAG/multimodal-rag.md",
+      "path": "content/docs/ai/rag/multimodal-rag.mdx",
+      "metadata": {},
+      "proseSha256": "eb60d218593a2b9210aaa53e3de1200fc40f0bfef724a2f679936fa63cad56bc",
+      "codes": [
+        {
+          "language": "python",
+          "sha256": "a46019ef4c28a05849563cc4161cc99d9f9e59bd3ac6343845cafbd22a725dd9"
+        }
+      ],
+      "images": [],
+      "containers": [
+        {
+          "type": "details",
+          "title": "e.g. 财报图表问答"
+        }
+      ]
+    },
+    {
+      "original": "docs/AI/RAG/query-optimization.md",
+      "path": "content/docs/ai/rag/query-optimization.mdx",
+      "metadata": {},
+      "proseSha256": "72cb9ef8374e6786bc3140181c1b688a5c2a18b77463ab8bd7ce03bbca463574",
+      "codes": [
+        {
+          "language": "python",
+          "sha256": "7ca9b4947fa531af529ce3fadfc6124f1b4f49c711d5cddab4ce89459ee7f7a7"
+        },
+        {
+          "language": "python",
+          "sha256": "6f570918f2b7a98a4fed91298cbf58c6167abd2887267b23b237cc7e25887387"
+        }
+      ],
+      "images": [],
+      "containers": [
+        {
+          "type": "details",
+          "title": "e.g. 财务问答 Agent 的查询优化"
+        }
+      ]
+    },
+    {
+      "original": "docs/AI/RAG/retrieval-evaluation.md",
+      "path": "content/docs/ai/rag/retrieval-evaluation.mdx",
+      "metadata": {},
+      "proseSha256": "ef2c57c3a890735ad7283ee6e2c62af023b9781e0edd4b1ee9d14766a5b1435b",
+      "codes": [
+        {
+          "language": "python",
+          "sha256": "1b19877809413e8c3cd4ed841c44cedffc3a79f40b3af50c3784617a9921bf8a"
+        },
+        {
+          "language": "python",
+          "sha256": "a3486cc4bdae820e7c3231a0b91c1d86f34f59d6971d22866379f8a10cecbfcb"
+        },
+        {
+          "language": "python",
+          "sha256": "54fd8096fccd2b4e35e54eeb8fe7a1b7a062ad046896c58fdfca0bf725796008"
+        },
+        {
+          "language": "python",
+          "sha256": "2ca5d9362bfd4d0ee553d312e32f44db560f27dec2a6f05060d2ba7a3b2194b8"
+        },
+        {
+          "language": "python",
+          "sha256": "1b23986d9a7e413557fdc9bc8655ef6ecd0c63632cc831184886ee751c6198ce"
+        }
+      ],
+      "images": [],
+      "containers": []
+    },
+    {
+      "original": "docs/AI/RAG/retrieval-in-practice.md",
+      "path": "content/docs/ai/rag/retrieval-in-practice.mdx",
+      "metadata": {},
+      "proseSha256": "e78730c23355f184dfc1945721f3a7ba15c410c989d5faa6b5ea776695d288cb",
+      "codes": [
+        {
+          "language": "python",
+          "sha256": "72e5a14a1e9d87411d0e3610cf1648b8fcbd6ca09e1120789e8f9e85a89981d6"
+        },
+        {
+          "language": "python",
+          "sha256": "6e198cbb96aa33dcfe815b7afa1e4c0cbd19103175618331fad1f29623b54d41"
+        },
+        {
+          "language": "python",
+          "sha256": "39a55ea18b8649942a0d29c65be5d9377d8eee3e498fbc25b63e7d56700129a7"
+        },
+        {
+          "language": "python",
+          "sha256": "25ba0567cf5a237ac3b357aef7238a55ff51140ad23f3438f3d6049b0f18e69f"
+        },
+        {
+          "language": "python",
+          "sha256": "58ed7647e9bad481f65661fc612dc5dd9e82610ada78c8e912dfbc542fbb95fa"
+        }
+      ],
+      "images": [],
+      "containers": [
+        {
+          "type": "details",
+          "title": "e.g. 一次线上 bad case 的排查"
+        }
+      ]
+    },
+    {
+      "original": "docs/AI/RAG/retrieval.md",
+      "path": "content/docs/ai/rag/retrieval.mdx",
+      "metadata": {},
+      "proseSha256": "206af756a13db349d56b0a73d51127ec9f9ef0808b023f446ef62443c5630d09",
+      "codes": [
+        {
+          "language": "text",
+          "sha256": "0bae9806161effd248ac23f367a9a49514783251302105d348673c2400f4f702"
+        },
+        {
+          "language": "python",
+          "sha256": "727d87538cebd5a134b03b950be10816c8fd7a428a697836e7ef8ac0c44c0b3b"
+        },
+        {
+          "language": "python",
+          "sha256": "b2a4d5817a4fa503310118898929462679ad588d078233740389b77d8d016770"
+        }
+      ],
+      "images": [],
+      "containers": [
+        {
+          "type": "details",
+          "title": "e.g. 财务问答 Agent 的检索链路"
+        }
+      ]
+    },
+    {
+      "original": "docs/AI/RAG/routing-query-construction.md",
+      "path": "content/docs/ai/rag/routing-query-construction.mdx",
+      "metadata": {},
+      "proseSha256": "463f8cbdda5a7f2d370c11f9e20a2ef608195936cb086c0e26d14e8c8f76aac8",
+      "codes": [
+        {
+          "language": "python",
+          "sha256": "102f59ac08e0883e0ac54dce45caeded0dcea7942bca763c96667f14a131f69c"
+        },
+        {
+          "language": "sql",
+          "sha256": "b16482925c8f5e7a13831d674d4564339a414ca3dfaddcf333eee83e3ed2039f"
+        },
+        {
+          "language": "python",
+          "sha256": "2d5152a6d51a55f43c51b68088cda5a196684ff5830ef23c454f8d1eba3f28df"
+        }
+      ],
+      "images": [],
+      "containers": [
+        {
+          "type": "details",
+          "title": "e.g. 财务系统的一次路由决策"
+        }
+      ]
+    },
+    {
+      "original": "docs/AI/RAG/rule-based-retrieval.md",
+      "path": "content/docs/ai/rag/rule-based-retrieval.mdx",
+      "metadata": {},
+      "proseSha256": "c22b9169a1c3c6ce1be9ace335ded90d73004b8cc273e3be20adbd44b7c1cfca",
+      "codes": [
+        {
+          "language": "python",
+          "sha256": "62ee9144785d1530a7c5d594c7992ee00429969cc66387b6c296b2284f13d2c3"
+        },
+        {
+          "language": "text",
+          "sha256": "e37cc86d6a2c761c41f0c0d0d57c6c194d6e28f508aeba9d42091def76d3bab0"
+        }
+      ],
+      "images": [],
+      "containers": [
+        {
+          "type": "details",
+          "title": "e.g. 多租户 SaaS 知识库"
+        }
+      ]
+    },
+    {
+      "original": "docs/AI/RAG/sophisticated-rag.md",
+      "path": "content/docs/ai/rag/sophisticated-rag.mdx",
+      "metadata": {},
+      "proseSha256": "ed5d991d60db3256908d19d84865db9c5c1e1ae6c20af0e5d625373e3a47c10c",
+      "codes": [
+        {
+          "language": "text",
+          "sha256": "1b2c2e102e23bde665107bf2de67d075d8e31bc35e5743525568c3a52a258c2c"
+        }
+      ],
+      "images": [],
+      "containers": [
+        {
+          "type": "details",
+          "title": "e.g. 财务合规检查场景"
+        }
+      ]
+    },
+    {
+      "original": "docs/AI/RAG/vector-retrieval.md",
+      "path": "content/docs/ai/rag/vector-retrieval.mdx",
+      "metadata": {},
+      "proseSha256": "39e9c5a0171ffda064fc19a4734682df5697d8447cd7270d45dc1b6a81eab6e2",
+      "codes": [
+        {
+          "language": "python",
+          "sha256": "7a614a51f61528dad95c4d233b9a4be0a8cd731def8818facda3255f36e92632"
+        }
+      ],
+      "images": [],
+      "containers": [
+        {
+          "type": "details",
+          "title": "e.g. 语义命中 vs 精确漏检"
+        }
+      ]
+    },
+    {
+      "original": "docs/AI/agent/agent-harness.md",
+      "path": "content/docs/ai/agent/agent-harness.mdx",
+      "metadata": {},
+      "proseSha256": "a0ba8a2753b15d60fa963eb4d34bf1c9452446a41cd97966c91641d7ba7ed351",
+      "codes": [
+        {
+          "language": "python",
+          "sha256": "1b723597718740e4a0d3bcc808023d832cb689ad09175c62048243beb86bb218"
+        },
+        {
+          "language": "text",
+          "sha256": "3dc2440d8b53e299edd729737b07e2342b2003bcb49b3d345d146e23d38f8f60"
+        }
+      ],
+      "images": [],
+      "containers": [
+        {
+          "type": "details",
+          "title": "e.g. 同一模型、两种 Harness 的差距"
+        }
+      ]
+    },
+    {
+      "original": "docs/AI/agent/agent-skills.md",
+      "path": "content/docs/ai/agent/agent-skills.mdx",
+      "metadata": {},
+      "proseSha256": "7434e90e83d79ba4e8f457341b7d005f0a43cb0dc2a63ef9cbfba913be09e562",
+      "codes": [
+        {
+          "language": "text",
+          "sha256": "f60fca63554396b17162e3bf0162518e0061d0cb79ad88c22c13115129cb51e6"
+        },
+        {
+          "language": "markdown",
+          "sha256": "53cc45ee0ed2f87740435b39709038a5791ba51839a68bec04467189e5b7d5cf"
+        }
+      ],
+      "images": [],
+      "containers": [
+        {
+          "type": "details",
+          "title": "e.g. 一个团队的 Skills 化改造"
+        }
+      ]
+    },
+    {
+      "original": "docs/AI/agent/codeact.md",
+      "path": "content/docs/ai/agent/codeact.mdx",
+      "metadata": {},
+      "proseSha256": "8b5ac63e5e97df0dc220735c07f06c813eead6eea61320bd3e74cdd0a5c1740b",
+      "codes": [
+        {
+          "language": "python",
+          "sha256": "16345107c5c019ecce405c1dc3302b8a0dece16da01ee8359ddd539aef1ed957"
+        },
+        {
+          "language": "text",
+          "sha256": "088e3e0904852fff441f882624d4070a36f66dba3284c371e018dd27f99befd8"
+        }
+      ],
+      "images": [],
+      "containers": [
+        {
+          "type": "details",
+          "title": "e.g. 数据分析 Agent 的范式切换"
+        }
+      ]
+    },
+    {
+      "original": "docs/AI/agent/context-engineering.md",
+      "path": "content/docs/ai/agent/context-engineering.mdx",
+      "metadata": {},
+      "proseSha256": "63b715aa9365d6dc2814a552530fe6fecb31f7df88bc58dfab270b160583be46",
+      "codes": [
+        {
+          "language": "text",
+          "sha256": "4071d509be6ca20f94a7dfcbd16ee86d720d36c35b3bde9dd2b4ae1b9dfeb74a"
+        },
+        {
+          "language": "python",
+          "sha256": "b2513e681e4f0f6cb1bcfd999a05bf647fecb2dfd89418bff07e56d117eb40ed"
+        }
+      ],
+      "images": [],
+      "containers": [
+        {
+          "type": "details",
+          "title": "e.g. 一次代码重构任务的上下文管理"
+        }
+      ]
+    },
+    {
+      "original": "docs/AI/agent/evaluation-observability.md",
+      "path": "content/docs/ai/agent/evaluation-observability.mdx",
+      "metadata": {},
+      "proseSha256": "37674c5819d8eda774b544477739f4f3e26bf4c829670cd9a73bc8fc73fc4f49",
+      "codes": [
+        {
+          "language": "text",
+          "sha256": "ec653f3145ef0223b41c12ac24927cb24765b1928e3751da545ea78f01f55838"
+        },
+        {
+          "language": "python",
+          "sha256": "9c6e6a0b67b01f363e7c0ec98bff71229ca8d4a2ba48b44221883169fc1f1c25"
+        },
+        {
+          "language": "python",
+          "sha256": "23417dad3e7f8b6ccd8c6d7ea4fb1e6400e9bc8fb921281dc452a066c0744dca"
+        }
+      ],
+      "images": [],
+      "containers": [
+        {
+          "type": "details",
+          "title": "e.g. 一次“成本异常”的排查"
+        }
+      ]
+    },
+    {
+      "original": "docs/AI/agent/introduction.md",
+      "path": "content/docs/ai/agent/introduction.mdx",
+      "metadata": {},
+      "proseSha256": "4a64970c67fc828fe5041727b4ee18f1bd78ef63549c8a1fc0d76988c14e4e93",
+      "codes": [
+        {
+          "language": "text",
+          "sha256": "c00282225e5e56a7400fbc222cb88e2bd03e4096905508916aadc204368b6b02"
+        }
+      ],
+      "images": [],
+      "containers": [
+        {
+          "type": "details",
+          "title": "e.g. 一个最小 Agent 的一次任务"
+        }
+      ]
+    },
+    {
+      "original": "docs/AI/agent/mcp.md",
+      "path": "content/docs/ai/agent/mcp.mdx",
+      "metadata": {},
+      "proseSha256": "9c54f90add55ef511d5178aee3ee77c1d1bb0514a2d18a648b7e95d37b51ef0c",
+      "codes": [
+        {
+          "language": "text",
+          "sha256": "8251ee9bb807024c378dbd9a0b394d714caf49ce6a099180dca5f50add727d52"
+        },
+        {
+          "language": "json",
+          "sha256": "e504ac0cf3ca074432d1942a4b772d8e4ffd8466f5ee488aee1844e868901f8b"
+        },
+        {
+          "language": "python",
+          "sha256": "fba6602722c07e96f52ea4b200f27a1af63d715562e37508ced10d38569d3a14"
+        }
+      ],
+      "images": [],
+      "containers": []
+    },
+    {
+      "original": "docs/AI/agent/memory.md",
+      "path": "content/docs/ai/agent/memory.mdx",
+      "metadata": {},
+      "proseSha256": "31fd0b844a4ac7e41618992e33cea24faa9fdf6595d2bbef7ae1bc647539b84c",
+      "codes": [
+        {
+          "language": "python",
+          "sha256": "bc315e57b8e37c0c5e93389b58a0a6f4fbb4c24c47108fd8e81c3544677e632f"
+        }
+      ],
+      "images": [],
+      "containers": [
+        {
+          "type": "details",
+          "title": "e.g. 编码 Agent 的记忆生长过程"
+        }
+      ]
+    },
+    {
+      "original": "docs/AI/agent/multi-agent.md",
+      "path": "content/docs/ai/agent/multi-agent.mdx",
+      "metadata": {},
+      "proseSha256": "677941a864705bbbccd6d015cce377aa101bd6da3d2650703f87bf0ef3b7e057",
+      "codes": [
+        {
+          "language": "text",
+          "sha256": "13b29ba2b7c587166118edc1807617926bd0d4b26369a19f982d19a9d655e533"
+        }
+      ],
+      "images": [],
+      "containers": [
+        {
+          "type": "details",
+          "title": "e.g. 一次深度调研任务的编排"
+        }
+      ]
+    },
+    {
+      "original": "docs/AI/agent/react-planning.md",
+      "path": "content/docs/ai/agent/react-planning.mdx",
+      "metadata": {},
+      "proseSha256": "1567dff943a156b701ef0b28eedbc08c26544dec7ec2d0c9e513059422d16d2e",
+      "codes": [
+        {
+          "language": "text",
+          "sha256": "4f7fc89f04987760051aec2d067bfca314cfb62e01b9e92894d24dda3a2815ae"
+        },
+        {
+          "language": "text",
+          "sha256": "d41868e483dfc0292cb2e684e70be8830bca257714a037873f366055189294ac"
+        }
+      ],
+      "images": [],
+      "containers": [
+        {
+          "type": "details",
+          "title": "e.g. 编码 Agent 的规划实践"
+        }
+      ]
+    },
+    {
+      "original": "docs/AI/agent/safety-guardrails.md",
+      "path": "content/docs/ai/agent/safety-guardrails.mdx",
+      "metadata": {},
+      "proseSha256": "6f880bb1aad0288fa0f991e4f74c02f7ebc20cf8ce1a1c2f0d9280587c77f2ae",
+      "codes": [
+        {
+          "language": "text",
+          "sha256": "ebc4f7df6c44be77c0e4ea47cee8d22777e2552da6509fa2369c77fb8d974ac5"
+        },
+        {
+          "language": "python",
+          "sha256": "f16790a4d315e1b11915b40636ebc42f582e2889af8f7fd82937a2bfdb802234"
+        }
+      ],
+      "images": [],
+      "containers": [
+        {
+          "type": "details",
+          "title": "e.g. 一次被拦下的间接注入"
+        }
+      ]
+    },
+    {
+      "original": "docs/AI/agent/tool-use.md",
+      "path": "content/docs/ai/agent/tool-use.mdx",
+      "metadata": {},
+      "proseSha256": "b3e9632726010e80041156f15fd4daf469ed88fadedc2cdff1da68a50f25dc68",
+      "codes": [
+        {
+          "language": "text",
+          "sha256": "02203a189afa96049ee11a7a207edb574dc75cc01e365d03d060357ad65f6cbc"
+        },
+        {
+          "language": "python",
+          "sha256": "8a3340aa5f3881ffdffca319c7bd60c1b9ab77e215a68e35bd58e97ec06076d8"
+        }
+      ],
+      "images": [],
+      "containers": [
+        {
+          "type": "details",
+          "title": "e.g. 客服退款 Agent 的工具边界"
+        }
+      ]
+    },
+    {
+      "original": "docs/AI/coding/claude-code-guide.md",
+      "path": "content/docs/ai/coding/claude-code-guide.mdx",
+      "metadata": {},
+      "proseSha256": "2b13fc6c74179de3354899c8f05395b06295f0f6d360c7ad1a9a18f8d5a34f0f",
+      "codes": [
+        {
+          "language": "bash",
+          "sha256": "68fc403a35e87a40d40fa8f8366013a4573e0d751a356d4a0b400b8f2de0fbfe"
+        },
+        {
+          "language": "bash",
+          "sha256": "563de0cae4f235a4293b8b34710559bb5e1f6692508e0e8d2e8008da26d6e5db"
+        },
+        {
+          "language": "bash",
+          "sha256": "8d65dcbe1b710168dd182257e71b32bf8c2570bda85628aba763aec50205eb07"
+        },
+        {
+          "language": "bash",
+          "sha256": "44148e25972af6043069b2b3188d6e63ab37baf12876732e2ec8bc271dc4da9c"
+        }
+      ],
+      "images": [
+        "https://site-bucket.tiamatxu.dpdns.org/2026/04/Snipaste_2026-04-23_16-23-09.png"
+      ],
+      "containers": []
+    },
+    {
+      "original": "docs/AI/core-knowledge/index.md",
+      "path": "content/docs/ai/core-knowledge/index.mdx",
+      "metadata": {},
+      "proseSha256": "71158a68659da6e8d82ef2151e69208fcb42e9188b631090e21c56937ab5dde1",
+      "codes": [],
+      "images": [],
+      "containers": [
+        {
+          "type": "tip",
+          "title": "提醒"
+        }
+      ]
+    },
+    {
+      "original": "docs/AI/trends/hot-ai-projects.md",
+      "path": "content/docs/ai/trends/hot-ai-projects.mdx",
+      "metadata": {},
+      "proseSha256": "fa0d5372059469afff1e4368722f34324aec79e1e540a369187bad48c45a083f",
+      "codes": [],
+      "images": [],
+      "containers": []
+    },
+    {
+      "original": "docs/about/author.md",
+      "path": "content/docs/about/author.mdx",
+      "metadata": {
+        "page": true,
+        "title": "关于作者"
+      },
+      "proseSha256": "264982f68e22019d0dfaa6bd6b40ae00e1158cef6e87058041a9878586cc0826",
+      "codes": [],
+      "images": [],
+      "containers": []
+    },
+    {
+      "original": "docs/about/website.md",
+      "path": "content/docs/about/website.mdx",
+      "metadata": {
+        "page": true,
+        "title": "关于本站"
+      },
+      "proseSha256": "8db3da61ad9e759b49344d88362d0b38c65d2f9208c2fb114cfb1effae041bee",
+      "codes": [],
+      "images": [],
+      "containers": []
+    },
+    {
+      "original": "docs/bash-builder/index.md",
+      "path": "content/docs/bash-builder/index.mdx",
+      "metadata": {
+        "title": "Linux Bash Builder",
+        "page": true,
+        "footer": true
+      },
+      "proseSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "codes": [],
+      "images": [],
+      "containers": []
+    },
+    {
+      "original": "docs/doc-site/vitepress-deployment-guide.md",
+      "path": "content/docs/doc-site/vitepress-deployment-guide.mdx",
+      "metadata": {},
+      "proseSha256": "23da92d0993a81a4d0df7663a382a094fb613e589a5be13c2eaeaa45eda8a186",
+      "codes": [
+        {
+          "language": "text",
+          "sha256": "e88a09f907dc903233780f5dc6f9aaef2fef6d3e17ecb894e4fe5cc154f63c86"
+        },
+        {
+          "language": "json",
+          "sha256": "984d849d8fac1fc859f52d1e0dd42925b6a280a1d9ec7e4aee6f7ac1e359c6c1"
+        },
+        {
+          "language": "json",
+          "sha256": "ecdfce4bf5e982516c0ab453e115ca5539621eda08ab37a6217a7430aa68e4c0"
+        },
+        {
+          "language": "typescript",
+          "sha256": "2fa3ded0ce7a4d5d02905398d291fec1ccd07198a2f0b457aa56e4ed5d549d5d"
+        },
+        {
+          "language": "typescript",
+          "sha256": "0d4c52243c826db5c9ddb25f84a78cc1480ab72edfb7303af2f9222a96bcc77d"
+        },
+        {
+          "language": "markdown",
+          "sha256": "11a583ea53e6b2c0dbaf184abafdd56ea0393927cc57f485bbd9e85cabe0094f"
+        },
+        {
+          "language": "yaml",
+          "sha256": "0f20ec92991629fd1dff09a8ad32050af632eb3266395365b8bcc6e499710a1b"
+        }
+      ],
+      "images": [],
+      "containers": []
+    },
+    {
+      "original": "docs/index.md",
+      "path": "content/site/index.mdx",
+      "metadata": {
+        "page": true,
+        "title": "Tiamat 个人网站"
+      },
+      "proseSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "codes": [],
+      "images": [],
+      "containers": []
+    },
+    {
+      "original": "docs/linux/global-zsh-configuration.md",
+      "path": "content/docs/linux/global-zsh-configuration.mdx",
+      "metadata": {},
+      "proseSha256": "beae6e645342beb36f79d854082e6890ba11fa5e1ba442059626878f4fb1e9ed",
+      "codes": [
+        {
+          "language": "bash",
+          "sha256": "01e3ae7c507cebc9009177c65f1acbbc6355a3284279a4af2607802938cdd0b2"
+        },
+        {
+          "language": "bash",
+          "sha256": "6c86d28e078d438f0307aacb4ca18a66a9f58cd27c2f8641033754c68d928493"
+        },
+        {
+          "language": "bash",
+          "sha256": "5f64e3aac41da961e84ff95c6c873e0b506ca8211ee8d03898e8968986c1d092"
+        },
+        {
+          "language": "bash",
+          "sha256": "0fe74151aaf3d01f9a791e878e1eb1a131bbf8cf1c723dd7893970f10d2cd8ab"
+        },
+        {
+          "language": "bash",
+          "sha256": "019a71eebd3442a655f9bbcf8a00cec5ed7b944ea4b9c660945f548c2ce6f653"
+        },
+        {
+          "language": "bash",
+          "sha256": "113a32656f95e515b8618ad5a0080e92b3e4a2acdfe35405507272b4e0cd1dd4"
+        },
+        {
+          "language": "bash",
+          "sha256": "d5d2a1f065c9e2812c5f1bcf700cb3ad37942012c38145091fcde09da9f74e73"
+        },
+        {
+          "language": "bash",
+          "sha256": "1aeefbca3f7a548775d1b59bbf2750b89b8fe89ff9e05bf5f4172d7158e8de63"
+        },
+        {
+          "language": "bash",
+          "sha256": "480df1b3a0954e49051229b05268ebe2d18cfcd363320e4b45b2d29108562e99"
+        },
+        {
+          "language": "bash",
+          "sha256": "d023bf4bb07233a3adaf2e16feb63ed61ddf6a42952a55f23310d6d11aee19e9"
+        },
+        {
+          "language": "bash",
+          "sha256": "047a25dc7bcf7b47372b91e45f1bd22d455edcf2c8b9119c9ee0ca828edf71fe"
+        },
+        {
+          "language": "bash",
+          "sha256": "104a7ed9b5522a4e2b5b613dd2e108ec45d06bb9d19718765d1beeb423a952cf"
+        },
+        {
+          "language": "bash",
+          "sha256": "ce4ee5432fefda202a8aeff29aa294ea5e1475e4a2a7e0c46e3c2f0ba058425d"
+        },
+        {
+          "language": "bash",
+          "sha256": "1f4bb9379d3e23b6c28ed3ee07ead7929f89c56e4aff2e51992c3a9013b0c7fb"
+        },
+        {
+          "language": "bash",
+          "sha256": "b2ddc2554b267ad2de333393e411690c61a0390e7c7d75add18294b7c1c412cc"
+        },
+        {
+          "language": "bash",
+          "sha256": "65fbefb6504eed8f69923ac982180ed6ecba06384ce2d129ad43e74612b93a6e"
+        }
+      ],
+      "images": [],
+      "containers": []
+    },
+    {
+      "original": "docs/linux/zookeeper-docker-arrangement.md",
+      "path": "content/docs/linux/zookeeper-docker-arrangement.mdx",
+      "metadata": {},
+      "proseSha256": "53e8692465d5116b91c176498a29bf899e526b812817e9afcd06cdfa58faafbb",
+      "codes": [
+        {
+          "language": "yaml",
+          "sha256": "acd87186d729c58dd8c63121878c1fe9bd665a25cf3d2e743b4a96da360df75b"
+        },
+        {
+          "language": "dotenv",
+          "sha256": "aef9e3280b3d4537e7058c140c36f476289ca9f210f74e303e28c6bddec4f0d4"
+        }
+      ],
+      "images": [],
+      "containers": []
+    },
+    {
+      "original": "docs/memo/exam-tutorial.md",
+      "path": "content/docs/memo/exam-tutorial.mdx",
+      "metadata": {
+        "footer": false,
+        "editLink": false
+      },
+      "proseSha256": "8d125a216a0383427c4609e455dc33c37e59ddb8d390471ee9a1508647d0bc5a",
+      "codes": [],
+      "images": [],
+      "containers": []
+    },
+    {
+      "original": "docs/memo/introduction.md",
+      "path": "content/docs/memo/introduction.mdx",
+      "metadata": {
+        "footer": false,
+        "outline": false,
+        "editLink": false,
+        "lastUpdated": true
+      },
+      "proseSha256": "883ccc60e33f3d287b2b63b20f7992dba1387e17ac060249bf928f191c610792",
+      "codes": [],
+      "images": [
+        "https://site-bucket.tiamatxu.dpdns.org/2026/02/20260228194702990.png",
+        "https://site-bucket.tiamatxu.dpdns.org/2026/02/20260228194902009.png",
+        "https://site-bucket.tiamatxu.dpdns.org/2026/02/20260228194925302.png",
+        "https://site-bucket.tiamatxu.dpdns.org/2026/02/github.jpg"
+      ],
+      "containers": []
+    },
+    {
+      "original": "docs/memo/java/basic.md",
+      "path": "content/docs/memo/java/basic.mdx",
+      "metadata": {},
+      "proseSha256": "b078aed611e71e15639e3924fe9662e589cea9dc1a0422c06568d61458233006",
+      "codes": [
+        {
+          "language": "java",
+          "sha256": "3a6d7641cbc98398994c93c1e9c3e6c969c85696fce71724baa724a2f2c0c710"
+        },
+        {
+          "language": "java",
+          "sha256": "79fda2d3d1e83dea022b8b2692314b93d12a1d41f2fd7a5f7cbed9f98303c676"
+        },
+        {
+          "language": "java",
+          "sha256": "727efe7c91602c022286bee905903d41c7e8d38f1ffd8e9d03e2a320c6ebdfb1"
+        },
+        {
+          "language": "java",
+          "sha256": "54315255ef1b139ef24dd82818898278f482b9de21c0a357e2e032c0784a35b4"
+        }
+      ],
+      "images": [],
+      "containers": [
+        {
+          "type": "info",
+          "title": "知识点"
+        },
+        {
+          "type": "info",
+          "title": "知识点"
+        },
+        {
+          "type": "code-group",
+          "title": ""
+        },
+        {
+          "type": "info",
+          "title": "知识点"
+        },
+        {
+          "type": "info",
+          "title": "知识点"
+        },
+        {
+          "type": "info",
+          "title": "知识点"
+        },
+        {
+          "type": "info",
+          "title": "知识点"
+        },
+        {
+          "type": "info",
+          "title": "知识点"
+        },
+        {
+          "type": "info",
+          "title": "知识点"
+        },
+        {
+          "type": "info",
+          "title": "知识点"
+        },
+        {
+          "type": "info",
+          "title": "知识点"
+        },
+        {
+          "type": "info",
+          "title": "知识点"
+        },
+        {
+          "type": "info",
+          "title": "知识点"
+        },
+        {
+          "type": "code-group",
+          "title": ""
+        }
+      ]
+    },
+    {
+      "original": "docs/memo/java/concurrent.md",
+      "path": "content/docs/memo/java/concurrent.mdx",
+      "metadata": {},
+      "proseSha256": "7d358b5a0895117c6e5e6cdc44fd7bc133fd57aba4f93e314a7937b6553836e2",
+      "codes": [],
+      "images": [],
+      "containers": [
+        {
+          "type": "info",
+          "title": "知识点"
+        },
+        {
+          "type": "info",
+          "title": "知识点"
+        },
+        {
+          "type": "info",
+          "title": "知识点"
+        },
+        {
+          "type": "info",
+          "title": "知识点"
+        },
+        {
+          "type": "info",
+          "title": "知识点"
+        },
+        {
+          "type": "info",
+          "title": "知识点"
+        },
+        {
+          "type": "info",
+          "title": "知识点"
+        },
+        {
+          "type": "info",
+          "title": "知识点"
+        }
+      ]
+    },
+    {
+      "original": "docs/memo/java/distributed-cache.md",
+      "path": "content/docs/memo/java/distributed-cache.mdx",
+      "metadata": {},
+      "proseSha256": "14d0386e578bc1530efd639458cb4148e8f2656675e9ce8100af4db186cbaaf7",
+      "codes": [],
+      "images": [],
+      "containers": [
+        {
+          "type": "info",
+          "title": "知识点"
+        },
+        {
+          "type": "info",
+          "title": "知识点"
+        },
+        {
+          "type": "info",
+          "title": "知识点"
+        },
+        {
+          "type": "info",
+          "title": "知识点"
+        },
+        {
+          "type": "info",
+          "title": "知识点"
+        },
+        {
+          "type": "info",
+          "title": "知识点"
+        },
+        {
+          "type": "info",
+          "title": "知识点"
+        }
+      ]
+    },
+    {
+      "original": "docs/memo/java/jvm.md",
+      "path": "content/docs/memo/java/jvm.mdx",
+      "metadata": {},
+      "proseSha256": "8ee8b5f538274253f5eb9565178e39cff4a08a8ef870c5d6ae4f388f6a30ba50",
+      "codes": [],
+      "images": [],
+      "containers": [
+        {
+          "type": "info",
+          "title": "知识点"
+        },
+        {
+          "type": "info",
+          "title": "知识点"
+        },
+        {
+          "type": "info",
+          "title": "知识点"
+        },
+        {
+          "type": "info",
+          "title": "知识点"
+        },
+        {
+          "type": "info",
+          "title": "知识点"
+        },
+        {
+          "type": "info",
+          "title": "知识点"
+        }
+      ]
+    },
+    {
+      "original": "docs/memo/java/mservie.md",
+      "path": "content/docs/memo/java/mservie.mdx",
+      "metadata": {},
+      "proseSha256": "c3d6e0a97de7580d5c7838b1426f0d7cf6623e4630d3c46c4a6df3c5e6deb139",
+      "codes": [],
+      "images": [],
+      "containers": [
+        {
+          "type": "info",
+          "title": "知识点"
+        },
+        {
+          "type": "info",
+          "title": "知识点"
+        },
+        {
+          "type": "info",
+          "title": "知识点"
+        },
+        {
+          "type": "info",
+          "title": "知识点"
+        }
+      ]
+    },
+    {
+      "original": "docs/memo/java/msg-queue.md",
+      "path": "content/docs/memo/java/msg-queue.mdx",
+      "metadata": {},
+      "proseSha256": "16a530d5e23da14751381871a15aa117a82d6fcb1d305bdb6942b7563be20b82",
+      "codes": [],
+      "images": [],
+      "containers": [
+        {
+          "type": "info",
+          "title": "知识点"
+        },
+        {
+          "type": "info",
+          "title": "知识点"
+        },
+        {
+          "type": "info",
+          "title": "知识点"
+        },
+        {
+          "type": "info",
+          "title": "知识点"
+        },
+        {
+          "type": "info",
+          "title": "知识点"
+        }
+      ]
+    },
+    {
+      "original": "docs/memo/java/spring.md",
+      "path": "content/docs/memo/java/spring.mdx",
+      "metadata": {},
+      "proseSha256": "9a971cbec98346eed27f0bd69ec7b3ddbe3af59de791db68841919d8d2fc6b7d",
+      "codes": [],
+      "images": [],
+      "containers": [
+        {
+          "type": "info",
+          "title": "知识点"
+        },
+        {
+          "type": "info",
+          "title": "知识点"
+        },
+        {
+          "type": "info",
+          "title": "知识点"
+        },
+        {
+          "type": "info",
+          "title": "知识点"
+        },
+        {
+          "type": "info",
+          "title": "知识点"
+        },
+        {
+          "type": "info",
+          "title": "知识点"
+        }
+      ]
+    },
+    {
+      "original": "docs/project/contribution-graph/guide.md",
+      "path": "content/docs/project/contribution-graph/guide.mdx",
+      "metadata": {
+        "title": "GitHub 贡献图组件集成教程"
+      },
+      "proseSha256": "2703db7d67c6250f0f96e04b38321bc322b8353434f965717246bd195e756a83",
+      "codes": [
+        {
+          "language": "bash",
+          "sha256": "a58c417d6e400bed1fba923f8ca6dcf1b960564699094165752804879afa84e3"
+        },
+        {
+          "language": "typescript",
+          "sha256": "58bd8ea1bf36c12010a1114498d8c894ab495f29006f0b0f8d055dd9f4afee4b"
+        },
+        {
+          "language": "bash",
+          "sha256": "099a8ce7772c4e291641f71488180ac362fbe1bb1ced69d6753f14ea3aba5cb9"
+        },
+        {
+          "language": "vue",
+          "sha256": "eb486c6ce0f01a648a83a4c04089a6d4be624ff1c00b92f22e517707f7fab4da"
+        },
+        {
+          "language": "yaml",
+          "sha256": "cc01cd579a9aca9e2d1615f6e4a5354bd6527a4a7ea0aa8ec4e6f1a197acbfce"
+        }
+      ],
+      "images": [],
+      "containers": [
+        {
+          "type": "details",
+          "title": "查看脚本内容"
+        }
+      ]
+    },
+    {
+      "original": "docs/project/contribution-graph/index.md",
+      "path": "content/docs/project/contribution-graph/index.mdx",
+      "metadata": {
+        "page": true,
+        "footer": true
+      },
+      "proseSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "codes": [],
+      "images": [],
+      "containers": []
+    },
+    {
+      "original": "docs/showcase/icons.md",
+      "path": "content/docs/showcase/icons.mdx",
+      "metadata": {},
+      "proseSha256": "05b4bec35fbd42e45037af43ee0b7955ed990b3fd03ededd514f5c8f415181e6",
+      "codes": [],
+      "images": [],
+      "containers": []
+    },
+    {
+      "original": "docs/todo/1-distributed-task-scheduling.md",
+      "path": "content/docs/todo/1-distributed-task-scheduling.mdx",
+      "metadata": {},
+      "proseSha256": "59b58aa30718543c14258827fc7a8de3f21e1551fa74f8839571b8e3ad0adbc6",
+      "codes": [],
+      "images": [],
+      "containers": []
+    },
+    {
+      "original": "docs/todo/2-real-time-data-processing.md",
+      "path": "content/docs/todo/2-real-time-data-processing.mdx",
+      "metadata": {
+        "outline": "deep"
+      },
+      "proseSha256": "653c70d061ac6bfae26ea0441b62e7e53d75c9cc0dcdf69856d47cd103041f66",
+      "codes": [],
+      "images": [],
+      "containers": []
+    },
+    {
+      "original": "docs/todo/3-cross-language-recommendation-engine.md",
+      "path": "content/docs/todo/3-cross-language-recommendation-engine.mdx",
+      "metadata": {},
+      "proseSha256": "84b538c1594c0ccf90fe72dc7c93b67f9a71c981ae589cd09ffaa2153e407cba",
+      "codes": [],
+      "images": [],
+      "containers": []
+    },
+    {
+      "original": "docs/todo/4-online-multiplayer-game-backend.md",
+      "path": "content/docs/todo/4-online-multiplayer-game-backend.mdx",
+      "metadata": {},
+      "proseSha256": "1bb871207818fdfb2df3b6d34d5069dbbeb742f8bd19602a817d2473680c0106",
+      "codes": [],
+      "images": [],
+      "containers": []
+    },
+    {
+      "original": "docs/todo/5-cross-language-data-pipeline-task-center.md",
+      "path": "content/docs/todo/5-cross-language-data-pipeline-task-center.mdx",
+      "metadata": {},
+      "proseSha256": "38ed51f556074e45ad310c7afb8cdc85b657ef07b88ef91f47de437f005ec956",
+      "codes": [],
+      "images": [],
+      "containers": []
+    },
+    {
+      "original": "docs/todo/reference.md",
+      "path": "content/docs/todo/reference.mdx",
+      "metadata": {},
+      "proseSha256": "64397ab74e4831693afd29a26a63bf084e7eb5456ceabc9d98bb8a7e24834aef",
+      "codes": [],
+      "images": [],
+      "containers": []
+    },
+    {
+      "original": "docs/todo/todolists.md",
+      "path": "content/docs/todo/todolists.mdx",
+      "metadata": {},
+      "proseSha256": "d794988c5f6028a04aff65e7369b7ad1bdba698294f557f297c94f5ff57d2856",
+      "codes": [],
+      "images": [],
+      "containers": []
+    },
+    {
+      "original": "docs/windows-os-bug/bug.md",
+      "path": "content/docs/windows-os-bug/bug.mdx",
+      "metadata": {},
+      "proseSha256": "222e371ceab94036dcb9e8ca6104218aaa96224bfb8bd7facab8c5f4eae2805b",
+      "codes": [],
+      "images": [],
+      "containers": []
+    }
+  ],
+  "commands": [
+    {
+      "path": "src/features/bash/commands/archive/7z.ts",
+      "sha256": "b60d00e468d2f3a961e889f99c9bc8cc99df12b8760dfdbd42594ff8f74d8b05"
+    },
+    {
+      "path": "src/features/bash/commands/archive/ar.ts",
+      "sha256": "4b68cfdcbd0d33333f8844669033ba13b267c8f12346fda80820f972b1f02f87"
+    },
+    {
+      "path": "src/features/bash/commands/archive/bunzip2.ts",
+      "sha256": "540ac40820b8811bc01040710353fcea33fc2955fdc7e436db12ca3aa84d8fc9"
+    },
+    {
+      "path": "src/features/bash/commands/archive/bzip2.ts",
+      "sha256": "d194ac6f5ef1e9c46d48579e388502d4229e52b1d41791fe76298d049d430c45"
+    },
+    {
+      "path": "src/features/bash/commands/archive/cpio.ts",
+      "sha256": "1bd01a1530d1e5eeae6c8e7c8c12dc012323aca1892ae0e3f67368e0d2c91f34"
+    },
+    {
+      "path": "src/features/bash/commands/archive/gunzip.ts",
+      "sha256": "803f14bf0e8c647b61ff95d869bdd900380a10a75681c85d9d3a5cbb11e0e558"
+    },
+    {
+      "path": "src/features/bash/commands/archive/gzip.ts",
+      "sha256": "92c6326ef777116f81438b0132a5fe4a34a2c10fb97fab9e39d22e832b287306"
+    },
+    {
+      "path": "src/features/bash/commands/archive/tar.ts",
+      "sha256": "6f0194e3d509f9ebfdb31bc2a115ebaa3c7fe2f7d0610ce4e368bef7a253954c"
+    },
+    {
+      "path": "src/features/bash/commands/archive/unrar.ts",
+      "sha256": "ec378f443ffedb1431c00739d552c87636fb836b4243757806edc2ddb172a619"
+    },
+    {
+      "path": "src/features/bash/commands/archive/unxz.ts",
+      "sha256": "233ec06f00658e52384fddf9adc2ad434d72f8ff95ae3f84a04b6c0f485600e7"
+    },
+    {
+      "path": "src/features/bash/commands/archive/unzip.ts",
+      "sha256": "fa80fd4da5310bab4153dd3e159609ec6b6b3db7cad1fec80367673695f439ca"
+    },
+    {
+      "path": "src/features/bash/commands/archive/xz.ts",
+      "sha256": "778edec444885d8b4dc52ce2cbdf5366a1c64db1dd607d4c0cb91150772d7b97"
+    },
+    {
+      "path": "src/features/bash/commands/archive/zip.ts",
+      "sha256": "85584e00822970a202365d2b06a253f322c51114e965d87b266cc582db652faa"
+    },
+    {
+      "path": "src/features/bash/commands/archive/zstd.ts",
+      "sha256": "6943379dafab2eb1a20fc56dfb44a7bc509860cc07f2212302002b80270ac406"
+    },
+    {
+      "path": "src/features/bash/commands/container/docker-compose.ts",
+      "sha256": "f873033550ae335f9dfbc4d451f5543e951afb0934533a84636b3c35f94fefda"
+    },
+    {
+      "path": "src/features/bash/commands/container/docker.ts",
+      "sha256": "2fd1e1bf0b5fe40a353873d3042bebd132157242405c9f6e54a92c5cbe3c97ab"
+    },
+    {
+      "path": "src/features/bash/commands/container/helm.ts",
+      "sha256": "5422d2d0b5935971cf68d6776901d3b4c0fdca02f89a9f64ef61f071a35cef32"
+    },
+    {
+      "path": "src/features/bash/commands/container/kubectl.ts",
+      "sha256": "59f8f42232dcea52ba7c6a4be656f6616eb37ec7e2da2a66a38d94b5ae972afc"
+    },
+    {
+      "path": "src/features/bash/commands/database/mongosh.ts",
+      "sha256": "8f3bba9fa4bf06751815b7bea1e28b0b5e1478d5f2af34e23cc6b46bcec4bc62"
+    },
+    {
+      "path": "src/features/bash/commands/database/mysql.ts",
+      "sha256": "2269dd91dcb351a25e72a80a3237a16c600f014c9574cdce6b21b433f9ecc4c1"
+    },
+    {
+      "path": "src/features/bash/commands/database/psql.ts",
+      "sha256": "7d06ac860f30abc67c079e599f7f290f2318b7016f113cc7609e008d680076c2"
+    },
+    {
+      "path": "src/features/bash/commands/database/redis-cli.ts",
+      "sha256": "203c85618e2e86a6df701f9885c5df654287f7c6e1134b412669f9bf14320ce6"
+    },
+    {
+      "path": "src/features/bash/commands/database/sqlite3.ts",
+      "sha256": "5830b0d083cc8376e36f90b0d633b6062f0859aee47745f53357fa93b212b38e"
+    },
+    {
+      "path": "src/features/bash/commands/filesystem/basename.ts",
+      "sha256": "9d8da1e6e8c7b8dc405b604b25f573b12d4a8effdcaea68708e67a8615b5c0e1"
+    },
+    {
+      "path": "src/features/bash/commands/filesystem/cd.ts",
+      "sha256": "e8ea03810e61ab46b633cb3720dd969e40fdc5264234e20aa2c21504296c2552"
+    },
+    {
+      "path": "src/features/bash/commands/filesystem/chgrp.ts",
+      "sha256": "75f61bab30b28e24e1246605660e143026308a926c7e8be7df9a16b440be01e0"
+    },
+    {
+      "path": "src/features/bash/commands/filesystem/chmod.ts",
+      "sha256": "00a953c90caee720c9ef4a60d99e5339c8339745117496f83a6bd7f8922b6424"
+    },
+    {
+      "path": "src/features/bash/commands/filesystem/chown.ts",
+      "sha256": "7480793586c69174f4b1d6992ce1d2430df4e60db866bdec4d6ee9f9098d5fe5"
+    },
+    {
+      "path": "src/features/bash/commands/filesystem/cp.ts",
+      "sha256": "cd36cbd18b8a8f6b5c2a26d7a8856ee94ffbcd960f547154cd4a9103819b2442"
+    },
+    {
+      "path": "src/features/bash/commands/filesystem/df.ts",
+      "sha256": "921c773d75e99c02e450b70dfa17f6707e685da6fda20d1ddbfb60123a50ffc5"
+    },
+    {
+      "path": "src/features/bash/commands/filesystem/dirname.ts",
+      "sha256": "f0a15eff2a9e9b2948ea0d9dc6876389f10f47bfe1e5f36cb066e7e959eb513d"
+    },
+    {
+      "path": "src/features/bash/commands/filesystem/du.ts",
+      "sha256": "b60ec2ed763cd0a5182abca17570244be1c467d0dbbc8ed40b09f17db16171d4"
+    },
+    {
+      "path": "src/features/bash/commands/filesystem/file.ts",
+      "sha256": "e06b892817f7a02f56061c99c99aa54ced408e26541c2597076526f463dde3c7"
+    },
+    {
+      "path": "src/features/bash/commands/filesystem/find.ts",
+      "sha256": "5c0fef6ad89fd96802c1114e1a8631a683472b1daac512835788cb903874ed0b"
+    },
+    {
+      "path": "src/features/bash/commands/filesystem/ln.ts",
+      "sha256": "37f53677cfdf0326db990a88ac433a3e47da5fd8cdb8bb145034dfa22c1e2843"
+    },
+    {
+      "path": "src/features/bash/commands/filesystem/ls.ts",
+      "sha256": "3eb206ab2824775d0e224d824bbbe48b8b7b0ea268d070bb8c57feb772d58e5b"
+    },
+    {
+      "path": "src/features/bash/commands/filesystem/mkdir.ts",
+      "sha256": "f6d5ce6cf8ba4c844493255fcf6161881f027d51a10e9c0ee9b8a47630a9a4ea"
+    },
+    {
+      "path": "src/features/bash/commands/filesystem/mktemp.ts",
+      "sha256": "fd21c26656b078be8e19a311c42a76f1d5d132a3ec35e2d171e17dfcde205c65"
+    },
+    {
+      "path": "src/features/bash/commands/filesystem/mount.ts",
+      "sha256": "c88f8652f5fb0cbb255df87e55cf10abfe1342c80d6b3578be9238b520ae5a2f"
+    },
+    {
+      "path": "src/features/bash/commands/filesystem/mv.ts",
+      "sha256": "09a8c9eecaf736c6d18095cda6952b04eb2ebeaeb5888e0d2f0768ff574b7083"
+    },
+    {
+      "path": "src/features/bash/commands/filesystem/pwd.ts",
+      "sha256": "7c45609fc47983549c5f6b096b2093ba333e096bbaafa9e84b55f9518b710e83"
+    },
+    {
+      "path": "src/features/bash/commands/filesystem/readlink.ts",
+      "sha256": "24a1b4238111078a3998d274140d47acad1c1227eb570bcd1bbb1ff13517651e"
+    },
+    {
+      "path": "src/features/bash/commands/filesystem/realpath.ts",
+      "sha256": "e60fc221c933127c33d9cc212c4373ba04609ff77f4f7b200710bdd2f5a3d2f5"
+    },
+    {
+      "path": "src/features/bash/commands/filesystem/rm.ts",
+      "sha256": "73680f09cf5208a45240c873687e587aac844cacab4a4f49fb3cbe52406494c6"
+    },
+    {
+      "path": "src/features/bash/commands/filesystem/rmdir.ts",
+      "sha256": "229e96ca6b523768991ffb953f3ddae5bd0d4846c5c3ebf6ebc5a43fce567676"
+    },
+    {
+      "path": "src/features/bash/commands/filesystem/shred.ts",
+      "sha256": "114195b0e87065f853bd445bb7813ee59e816d8c450e9adc9a66bbc72adb119e"
+    },
+    {
+      "path": "src/features/bash/commands/filesystem/stat.ts",
+      "sha256": "1ba84eb13e1079f736d286035f944b76708bf493d536270f605bcbf84d406efe"
+    },
+    {
+      "path": "src/features/bash/commands/filesystem/touch.ts",
+      "sha256": "f3fd71bb560c4265c5841fdd017bfd0b77a018d5ac48971a087ad262150f1bbe"
+    },
+    {
+      "path": "src/features/bash/commands/filesystem/truncate.ts",
+      "sha256": "937bf9ef4492b9f29b86ea8ebc8f97180460c502169bc5275c424b972ed0ba91"
+    },
+    {
+      "path": "src/features/bash/commands/filesystem/umask.ts",
+      "sha256": "6d329dbba967fc3ab99a415e562e05ebb2a719912dc13a5bf2d26cb74b85d1be"
+    },
+    {
+      "path": "src/features/bash/commands/filesystem/umount.ts",
+      "sha256": "facff2ab543d45c7c350f5c27192b32b3115184f31d482cebffa8c0adeee3c44"
+    },
+    {
+      "path": "src/features/bash/commands/middleware/zkCli.sh.ts",
+      "sha256": "fddf15d292fc46382daa5f3747e362f88549b94a040c035cba19c113576d2043"
+    },
+    {
+      "path": "src/features/bash/commands/network/arp.ts",
+      "sha256": "a00ec942536ed3d76507ba759a0c570fa1351566cf353485bd7c94ff24d2fa27"
+    },
+    {
+      "path": "src/features/bash/commands/network/curl.ts",
+      "sha256": "7117d3bafdd99341387d72977914d9c8e55b3536e9bc2767680cc3a118791189"
+    },
+    {
+      "path": "src/features/bash/commands/network/dig.ts",
+      "sha256": "bd943c248b52b9f114c30aff20a5250f08938cd12f95559958faef7a0fe5910e"
+    },
+    {
+      "path": "src/features/bash/commands/network/ftp.ts",
+      "sha256": "9228e7bdbdc17f62d6528514138fbe09c3f876283be8f5955b2a94f2412d9ed7"
+    },
+    {
+      "path": "src/features/bash/commands/network/host.ts",
+      "sha256": "37d28d68cb7075f0c26b5f0e41befb44c0c62dd0c2a648e53cbced35dd44185d"
+    },
+    {
+      "path": "src/features/bash/commands/network/ifconfig.ts",
+      "sha256": "756c591405784e06fd1d53fd4259ec64d245b62ee38e0a23df9383b11ad722f2"
+    },
+    {
+      "path": "src/features/bash/commands/network/ip.ts",
+      "sha256": "69180f51226a7927874de5066f3f6ef126e2e275ecd0fc4cbc66a10181b065a7"
+    },
+    {
+      "path": "src/features/bash/commands/network/iptables.ts",
+      "sha256": "4fd38a34d8ec08ba656a7a63627e8dc7f35666ac4b4c7a8359e213bc51bc66b6"
+    },
+    {
+      "path": "src/features/bash/commands/network/nc.ts",
+      "sha256": "0cf85e4bdf1698836741993f1f3b6376ceaefbf6748f47c51e66a14b13acea53"
+    },
+    {
+      "path": "src/features/bash/commands/network/netstat.ts",
+      "sha256": "6bc64c3612c197d33e7ffc0480c7d1eb740c94e00a3fba55f3895403a441ce19"
+    },
+    {
+      "path": "src/features/bash/commands/network/nmap.ts",
+      "sha256": "f8bbb0c64931e7e873ed1faaa264374a1f7a2de7c37407f95710416b2c77d4f5"
+    },
+    {
+      "path": "src/features/bash/commands/network/nslookup.ts",
+      "sha256": "7d8e0137eed04958ca86e4b441b3f20ae0d1919c8fda7af645d785359bc87002"
+    },
+    {
+      "path": "src/features/bash/commands/network/pfctl.ts",
+      "sha256": "290f85217864a50d79123b265ba85111c597f14b9a93046c7e8f0789396c04a6"
+    },
+    {
+      "path": "src/features/bash/commands/network/ping.ts",
+      "sha256": "d133a198a74e8268ce16289ce17745c2f9056b21e8846fdc23d850f9950a5a60"
+    },
+    {
+      "path": "src/features/bash/commands/network/route.ts",
+      "sha256": "7d3e6817e9de3e1b788dde0cb84d855ae5b132d07678fdbc7c88b717ec8d274c"
+    },
+    {
+      "path": "src/features/bash/commands/network/rsync.ts",
+      "sha256": "8bacbae57f6746c26efc4729562ac6f97be75070ed601e49cbb0ec156f7efcd5"
+    },
+    {
+      "path": "src/features/bash/commands/network/scp.ts",
+      "sha256": "d574dd5b25a10702adfe9ad7b18bde03b222e9a3ffc2bdd05739dbacc700bf6c"
+    },
+    {
+      "path": "src/features/bash/commands/network/sftp.ts",
+      "sha256": "2ad427593c8e0e005a1d1845a5f0a23f6aee1c0b869a699761b7bdb7c3cfb69e"
+    },
+    {
+      "path": "src/features/bash/commands/network/ss.ts",
+      "sha256": "1e696954632233b295803d55ced9c526663ad4c07f58a5f490bf2044ccf05332"
+    },
+    {
+      "path": "src/features/bash/commands/network/ssh.ts",
+      "sha256": "ba6c31616e31b3e05e51820943ef2992f4203e3bcdcb318af365fbfde70dcde0"
+    },
+    {
+      "path": "src/features/bash/commands/network/tcpdump.ts",
+      "sha256": "33ec1b2588b05a1c2984cb72cd9b4b395c695cc5d16f9cd41d33b291771dfa65"
+    },
+    {
+      "path": "src/features/bash/commands/network/telnet.ts",
+      "sha256": "d0664e09d766e510de877562ece02fabcfeab2c79e5631aaa266e746f17b1729"
+    },
+    {
+      "path": "src/features/bash/commands/network/traceroute.ts",
+      "sha256": "edfa90cdd0efdabb887f8ce18c4b688858086d0a07b243a2c850ab427a21ee31"
+    },
+    {
+      "path": "src/features/bash/commands/network/ufw.ts",
+      "sha256": "237d2d5c0fbde51211193a277141fbea45b594704c64969987a6759ce2baf7b7"
+    },
+    {
+      "path": "src/features/bash/commands/network/wget.ts",
+      "sha256": "9b1ba3aa8c8832c19f80a3a2e1dbc3bfd4c3b9ffd8810d4bda7e570e8cc03480"
+    },
+    {
+      "path": "src/features/bash/commands/network/whois.ts",
+      "sha256": "a479ae1b4a69b7907640380b916eb8f12840476b38a546231486fede9fedca20"
+    },
+    {
+      "path": "src/features/bash/commands/other/alias.ts",
+      "sha256": "3a5b8206001454feeaef0336f1fc33f3f23ec35470e6e400a6b376483f63ac44"
+    },
+    {
+      "path": "src/features/bash/commands/other/base64.ts",
+      "sha256": "715c85aa3963e5af9f4c135965aa0c6330663f26b871170ea2e98ea98b3428bc"
+    },
+    {
+      "path": "src/features/bash/commands/other/bc.ts",
+      "sha256": "f0dfabc52d6b4f564ee90088033e42438e649dffcf3784f0f95737eb2c589625"
+    },
+    {
+      "path": "src/features/bash/commands/other/clear.ts",
+      "sha256": "ba4a7c87ffb9ed69d76f0d51f287fb69e3b4e340d5f9de195f94bc932330615f"
+    },
+    {
+      "path": "src/features/bash/commands/other/cmp.ts",
+      "sha256": "dd0358647af1de796969c31f54aff79e305b4753d0cb6fcd4dfc3e8cdda78771"
+    },
+    {
+      "path": "src/features/bash/commands/other/echo.ts",
+      "sha256": "031fa2710d98cce4c381f5af0b08577f95ca93364e4f98a7edbe3a631f5abf26"
+    },
+    {
+      "path": "src/features/bash/commands/other/eval.ts",
+      "sha256": "6b651a05d28502606273b58c322683fa03c155631ed95c12076beb2bb1a08af4"
+    },
+    {
+      "path": "src/features/bash/commands/other/export.ts",
+      "sha256": "9db5c99c78d87d29a4d8d61668902208cbfb9f5833c1ed1108f7b2bfa475149e"
+    },
+    {
+      "path": "src/features/bash/commands/other/expr.ts",
+      "sha256": "cd51e6f83bea4798cc13bf83fbda1c60717a29e4d179c2794bb6d76465c94256"
+    },
+    {
+      "path": "src/features/bash/commands/other/getopts.ts",
+      "sha256": "998bbb1191e704356669239888153e7cbf2f0e5e0b48c1716dd28cc004a21bd9"
+    },
+    {
+      "path": "src/features/bash/commands/other/jq.ts",
+      "sha256": "a08b27ec3780e5dd06c5209592225f368d95114f08be2e1c5657d10d92e1e64b"
+    },
+    {
+      "path": "src/features/bash/commands/other/md5sum.ts",
+      "sha256": "4a7ca82cc96fb90e487e595505e17f90fc0b22d3edc5a44b57a648ef6d0bcfc8"
+    },
+    {
+      "path": "src/features/bash/commands/other/openssl.ts",
+      "sha256": "55eaf0cd69b8c28fcb48c8b2ae2528de2aa7f8af51a8a3d55b38e598acdbf04f"
+    },
+    {
+      "path": "src/features/bash/commands/other/printf.ts",
+      "sha256": "cd55c53da0470a5511e405a944eda0dc5f1e677adc48ecb0904bef28f4ac37cd"
+    },
+    {
+      "path": "src/features/bash/commands/other/read.ts",
+      "sha256": "b61e370f7f06bd157e77f538fc78385efff28e772762b93e2668870b89f55688"
+    },
+    {
+      "path": "src/features/bash/commands/other/seq.ts",
+      "sha256": "35cf8035254f23d9ba69fe8cf9714b4a19dab1aab951f27a942a6a359b18489b"
+    },
+    {
+      "path": "src/features/bash/commands/other/sha256sum.ts",
+      "sha256": "c8e9ca4c819a6539da73b6786cb1f40630a65ee43058a432b8c23889b0b1065e"
+    },
+    {
+      "path": "src/features/bash/commands/other/sleep.ts",
+      "sha256": "eb7480dd615c6f9cf2546abd961da4c3e05c2177ae700992f2c52e9e8a3e2ac7"
+    },
+    {
+      "path": "src/features/bash/commands/other/source.ts",
+      "sha256": "bb8d7088e1be1de31ba70ea6db484efb49660fdfd9d609f07d22f08d320a1a88"
+    },
+    {
+      "path": "src/features/bash/commands/other/ssh-keygen.ts",
+      "sha256": "90a5bd30e8f09692cf08fa314cde5cd3fd959293345c24bd9c973b3a7ad66a0b"
+    },
+    {
+      "path": "src/features/bash/commands/other/test.ts",
+      "sha256": "56d44ef1f6525d9e3be854e769c1c5600e08b438fa86e1a7dc384426cc53f006"
+    },
+    {
+      "path": "src/features/bash/commands/other/tput.ts",
+      "sha256": "868a98c8a5b571a444ea93b8679b93915ab6144bb17dd8229fc9a169e318f6f0"
+    },
+    {
+      "path": "src/features/bash/commands/other/trap.ts",
+      "sha256": "f5e2621c79a8772467572c8de197d10684bd06bb3108b8af9c122dc76a862fe1"
+    },
+    {
+      "path": "src/features/bash/commands/other/uuidgen.ts",
+      "sha256": "7d4290f6660eb088e526e130b642921f0080fdf3271a9e4326145b7cfcc8c476"
+    },
+    {
+      "path": "src/features/bash/commands/other/watch.ts",
+      "sha256": "83f3270bf3c2ec6a335e05102aaab9b89a03edbc91cc4b6854a63704d3094bbc"
+    },
+    {
+      "path": "src/features/bash/commands/other/xargs.ts",
+      "sha256": "dea5f2458d46411e3eb2450258203a3f70e31b744c9d0fb5777c3e9d382b55af"
+    },
+    {
+      "path": "src/features/bash/commands/other/yes.ts",
+      "sha256": "58fc064ab61e15df77ac9093b8f64e9c7219e667d793728a92677d6f5119d1dc"
+    },
+    {
+      "path": "src/features/bash/commands/package-management/apk.ts",
+      "sha256": "9ad0c06c9fca6ba2f4491341ddbff595bd548d9f19c87b6527389fd89473bcb4"
+    },
+    {
+      "path": "src/features/bash/commands/package-management/apt-get.ts",
+      "sha256": "db3f203c6319c42385d908886663dd94e6e17058ff165ce7ed4b3d71b85f7bbe"
+    },
+    {
+      "path": "src/features/bash/commands/package-management/apt.ts",
+      "sha256": "0285a54f73baaffbca234590bdd269d315b3b1897b7e3a0892352a45a696c411"
+    },
+    {
+      "path": "src/features/bash/commands/package-management/brew.ts",
+      "sha256": "bdaf5169cb8cee2d66378fb242fa660c69211b1028cace48166184155298e405"
+    },
+    {
+      "path": "src/features/bash/commands/package-management/dnf.ts",
+      "sha256": "f0fce15bfa49c1d9b78024e512553d0015513186eb4bae6b5b789feae9169e97"
+    },
+    {
+      "path": "src/features/bash/commands/package-management/dpkg.ts",
+      "sha256": "30f7029c817643ce0bde2eb3aacb10bcc1404aff59ff77fb32de6a3b7c81c0de"
+    },
+    {
+      "path": "src/features/bash/commands/package-management/flatpak.ts",
+      "sha256": "fcd57ebb14d97153dd2b47b6b582dca9e80dabf43b06959c9d750ec667eb5894"
+    },
+    {
+      "path": "src/features/bash/commands/package-management/pacman.ts",
+      "sha256": "83dbc51a863258badd1dcc7b3c5e386483833468183b846ec7d3d4f32c5df37d"
+    },
+    {
+      "path": "src/features/bash/commands/package-management/port.ts",
+      "sha256": "091604ac02649e6962cf1ca3580dc1e1563799dbbec294f5b8394f483573d8b8"
+    },
+    {
+      "path": "src/features/bash/commands/package-management/rpm.ts",
+      "sha256": "f58e7c0468d2413df75cb4402eaa0dd91e5214b39448c1fb5a4fa041c8afc552"
+    },
+    {
+      "path": "src/features/bash/commands/package-management/snap.ts",
+      "sha256": "d95d740f3b6ea7572f7e94e890053b08192c4b26bbf5267cebb92500c53bbf1c"
+    },
+    {
+      "path": "src/features/bash/commands/package-management/yum.ts",
+      "sha256": "a5c67260d0acfdfbf60489c3038c7de69cb65f285078526c70b3039c50712bb4"
+    },
+    {
+      "path": "src/features/bash/commands/package-management/zypper.ts",
+      "sha256": "de66cf660697d6b17dabc12ba8eb6dcd6c04e0f043bfe4cdfb29511516c4f297"
+    },
+    {
+      "path": "src/features/bash/commands/package-runtime/cargo.ts",
+      "sha256": "4e4320d4265b12bb062bea0c2ecec7e6f9082d89c502701c92ef163b1eebc105"
+    },
+    {
+      "path": "src/features/bash/commands/package-runtime/go.ts",
+      "sha256": "962bb7a7a382be3064371bd88a04165e7c85110aeea562f892e17b07c97fb891"
+    },
+    {
+      "path": "src/features/bash/commands/package-runtime/node.ts",
+      "sha256": "ea9056cd838c0a7b0a2aec568a4f81c1dbf9a247e14c361b9608fed8d6075abf"
+    },
+    {
+      "path": "src/features/bash/commands/package-runtime/npm.ts",
+      "sha256": "da0ed2619f67e8d4a96208d9c5f8cca8d5ca0b76d552f466d4afee2f61cae550"
+    },
+    {
+      "path": "src/features/bash/commands/package-runtime/pip.ts",
+      "sha256": "c80d7be4f607041e0e8f3a351fa98c7ed05f5c74df2bc5803bf06db791964a56"
+    },
+    {
+      "path": "src/features/bash/commands/package-runtime/pnpm.ts",
+      "sha256": "0068a4a1da0bffefef0d7519f18d5a76ddf815bb2f14752b7c5040471047bfed"
+    },
+    {
+      "path": "src/features/bash/commands/package-runtime/python3.ts",
+      "sha256": "e15388f9cb210f7029ee464efa86c68b918b24aa0e74c7433330802ae1cbcd76"
+    },
+    {
+      "path": "src/features/bash/commands/package-runtime/yarn.ts",
+      "sha256": "bcb1f37825af42252f611471f48e48f7f5aa4ed8c1c97be5184d732cb564e117"
+    },
+    {
+      "path": "src/features/bash/commands/process/at.ts",
+      "sha256": "a1de2ce392eb3e55fe5829b6f79b323c320b589f103fc55716c13fc3bddb53db"
+    },
+    {
+      "path": "src/features/bash/commands/process/bg.ts",
+      "sha256": "b174ed7c10a203b0dd8b0d10ec8281158050de3768719c2c0a9e055522d7259e"
+    },
+    {
+      "path": "src/features/bash/commands/process/crontab.ts",
+      "sha256": "458a135427b2eb9bb0cb815d048e5fbc27d20c35d21f20d543a0ff1eb32fb224"
+    },
+    {
+      "path": "src/features/bash/commands/process/disown.ts",
+      "sha256": "00efddc3069a6a7fcd5354330bfc5623fe2db8c05bef71ae2cd7920e3b92bfaa"
+    },
+    {
+      "path": "src/features/bash/commands/process/fg.ts",
+      "sha256": "9248f5043eefd6171df2a9dce3757601b572443fa8618077c3189b88fc7c8363"
+    },
+    {
+      "path": "src/features/bash/commands/process/fuser.ts",
+      "sha256": "b0b78534b4be011d96e2532afd26050de2519f1535ae563481f9b24efa750bae"
+    },
+    {
+      "path": "src/features/bash/commands/process/htop.ts",
+      "sha256": "522e88a4963c032b0cdb9e70264e68238655b92a31fdf019ad9c213d7df6fc9a"
+    },
+    {
+      "path": "src/features/bash/commands/process/jobs.ts",
+      "sha256": "25b63350715c7a1ebcd550543929c7f3167bb248934f2aca708cb01aa3a4b9f9"
+    },
+    {
+      "path": "src/features/bash/commands/process/kill.ts",
+      "sha256": "d2757922a512b882ee9f35c46249b497e506153b27bb63d567af78b0d244085a"
+    },
+    {
+      "path": "src/features/bash/commands/process/killall.ts",
+      "sha256": "75ea743d89ca47285e7ba32e89a24c21a6dc70a02323649b607a68b7e0414bbd"
+    },
+    {
+      "path": "src/features/bash/commands/process/launchctl.ts",
+      "sha256": "e7249bbaedf6eedceff8dc4e6e05fe51478ca5b297d1bce2bd4d85dabb7ca98d"
+    },
+    {
+      "path": "src/features/bash/commands/process/lsof.ts",
+      "sha256": "879a3f832e41486d8d758cf2bf80bebfdf8b9ddbf2fa80a18afb6ef51bab1e8c"
+    },
+    {
+      "path": "src/features/bash/commands/process/nice.ts",
+      "sha256": "ef3d0e8e913547d402671c9d8e3d920dba6530f056749e122c4e8a46facc8adb"
+    },
+    {
+      "path": "src/features/bash/commands/process/nohup.ts",
+      "sha256": "bd84139e19c0289989202bf44c28effebbb3aa3815ef47fadfd2152c93ad55a6"
+    },
+    {
+      "path": "src/features/bash/commands/process/pgrep.ts",
+      "sha256": "290a7c22fd949fc13eadadd39e49b4e47cc6444618ca32b773cca8489ffcf882"
+    },
+    {
+      "path": "src/features/bash/commands/process/pkill.ts",
+      "sha256": "913afea07edfdc68b0dcf45da61cdf3dee7143b30599949274f6c001b719dd96"
+    },
+    {
+      "path": "src/features/bash/commands/process/ps.ts",
+      "sha256": "29cf631801c8fbb548f510b2e6436d08717148734f59061618954971105f5be2"
+    },
+    {
+      "path": "src/features/bash/commands/process/pstree.ts",
+      "sha256": "ebabb413795961ab7ca6d808f9ef96d044f259124babb804ed303cec5d165a76"
+    },
+    {
+      "path": "src/features/bash/commands/process/renice.ts",
+      "sha256": "bb516222c9a99573df66c1bc81e9ce0880bccadc1ea0527fee5df4ce084462d2"
+    },
+    {
+      "path": "src/features/bash/commands/process/screen.ts",
+      "sha256": "6654a83638a7b9428f6ee677d9c300485bef99e948580f4621f75d69f45564f3"
+    },
+    {
+      "path": "src/features/bash/commands/process/service.ts",
+      "sha256": "748a8dbc539d8d0836cf620085b93d9d4dad124a5ad45fef24f14859c3d161da"
+    },
+    {
+      "path": "src/features/bash/commands/process/strace.ts",
+      "sha256": "f48cb43b84ddf747124e8b8aaad98d1cf8aa0ca21625019fea703b19a658af3a"
+    },
+    {
+      "path": "src/features/bash/commands/process/systemctl.ts",
+      "sha256": "262fa21a68f05a8f8778d8176d1ba0aefc0374dfd956c4e8b8d752ea272cf9cf"
+    },
+    {
+      "path": "src/features/bash/commands/process/timeout.ts",
+      "sha256": "6d84638c3a193d1dbb5b96b4d64f50b2001eb05b9afc78521033e1a43c4fc15d"
+    },
+    {
+      "path": "src/features/bash/commands/process/tmux.ts",
+      "sha256": "ed8560d6b03e50dc68c10c8b5bae5946fddc0b17de6141b81e0d34533865b783"
+    },
+    {
+      "path": "src/features/bash/commands/process/top.ts",
+      "sha256": "2a5335523fc5247b1bb889e7c7e79d6ab244265d808a6df9ba1e3ea5e2061a9d"
+    },
+    {
+      "path": "src/features/bash/commands/process/wait.ts",
+      "sha256": "b5599c8f50d98d736f955ee7ba5c9897f2fb7f453ee784362eb3411f8908d6a3"
+    },
+    {
+      "path": "src/features/bash/commands/system-info/arch.ts",
+      "sha256": "ee75d9613669ccb94eee17eb15cf5cee754eb4933b3b0c8453b056638a3e7c75"
+    },
+    {
+      "path": "src/features/bash/commands/system-info/cal.ts",
+      "sha256": "527350433154a228d344aea235fd847dfc4ad99d4008f54e6b3420714f79fe99"
+    },
+    {
+      "path": "src/features/bash/commands/system-info/chattr.ts",
+      "sha256": "ec7ea8c11e28a59c17525d2884ffa7eb7c22ff5fa11c812d2fe9e5d49ee10de4"
+    },
+    {
+      "path": "src/features/bash/commands/system-info/date.ts",
+      "sha256": "b60b2e89f6d8446b7374f91f9f2a4705a4d3aa4fd36cb1fbebe7a466fa461668"
+    },
+    {
+      "path": "src/features/bash/commands/system-info/dmesg.ts",
+      "sha256": "fefb28a96f2962d17a94f5c477660fb2bc00056ed5147186bedb997e5c07fea3"
+    },
+    {
+      "path": "src/features/bash/commands/system-info/env.ts",
+      "sha256": "e561e5c2fd895b22024523a8823360fc0a2d1125590808024c6c94ed89d6e59a"
+    },
+    {
+      "path": "src/features/bash/commands/system-info/free.ts",
+      "sha256": "6d076ddb5a04b267b89991e145a2da036bd2023e8ac0b4a9dfd2502e8bff3a80"
+    },
+    {
+      "path": "src/features/bash/commands/system-info/history.ts",
+      "sha256": "fc96c51e6e8682b44b6edc0a2083d1deb0a6a924253b48f864511449ccbe0e08"
+    },
+    {
+      "path": "src/features/bash/commands/system-info/hostname.ts",
+      "sha256": "fed404e2e2ef191e5c0dc56752222013e6818d0f5e9047d3d17c02b6ea6d9f7e"
+    },
+    {
+      "path": "src/features/bash/commands/system-info/id.ts",
+      "sha256": "671d70f364fe73846e5b6b9e60c610f9b26026bbf3c0e36064416c5095dbc62f"
+    },
+    {
+      "path": "src/features/bash/commands/system-info/last.ts",
+      "sha256": "0c8084cbc63730b7bd6d4941925dc3882be626740ef09f7bf44887152e4401fd"
+    },
+    {
+      "path": "src/features/bash/commands/system-info/locale.ts",
+      "sha256": "4cf10e004162d921324d95a689cd98316c8c4d78459377150da9a1a8fa2c6b76"
+    },
+    {
+      "path": "src/features/bash/commands/system-info/lsb_release.ts",
+      "sha256": "546c494bb3a743d685098cb8932f123924abfd417cac94718ece85d626a2f955"
+    },
+    {
+      "path": "src/features/bash/commands/system-info/lsblk.ts",
+      "sha256": "37fbbe24112b414cd888053c298c63a5a23ca50661bd89525684fc822b70e840"
+    },
+    {
+      "path": "src/features/bash/commands/system-info/lscpu.ts",
+      "sha256": "ee8eb3c0c3cdbcf144098e824021a5e46c751f49322ef966c15bb7b132ea206e"
+    },
+    {
+      "path": "src/features/bash/commands/system-info/lspci.ts",
+      "sha256": "9489976ce6ed8f507433dfabfe2ff337d8fe1e8a9c7873396d97b8fad46993c4"
+    },
+    {
+      "path": "src/features/bash/commands/system-info/lsusb.ts",
+      "sha256": "3f3be7829aa9b885d338bc53d668d82dbffe6f3bfc268551276aa2fa9a3f33fc"
+    },
+    {
+      "path": "src/features/bash/commands/system-info/man.ts",
+      "sha256": "7f3c6f0200ffcecee198aa11321b5023d05a6f7045533b9be48048ab6bfa62d8"
+    },
+    {
+      "path": "src/features/bash/commands/system-info/nproc.ts",
+      "sha256": "80e0d36a7927f2a15865b2b8eca4a542724a38d9e8693c8a33b4a66aad48ceae"
+    },
+    {
+      "path": "src/features/bash/commands/system-info/printenv.ts",
+      "sha256": "eac869ea728e8a5100d2b08eb4f2792c556ab24e6c0c308e868dd30c83eca1c2"
+    },
+    {
+      "path": "src/features/bash/commands/system-info/sw_vers.ts",
+      "sha256": "86e57a968a6626ef5196e784aee252114b7b9b35167da4289666bbc84009b24e"
+    },
+    {
+      "path": "src/features/bash/commands/system-info/sysctl.ts",
+      "sha256": "977a5b2a9689bac95f00394e253c90e0b466c9e51010bb8474e2b368d4b5ad3f"
+    },
+    {
+      "path": "src/features/bash/commands/system-info/system_profiler.ts",
+      "sha256": "22a03269bc33196213784398a2be3f49ed9ef4ef9ba4b693e8673ced7847e348"
+    },
+    {
+      "path": "src/features/bash/commands/system-info/timedatectl.ts",
+      "sha256": "299efb6d29395f99aea9f36f2d5cbc1633a4e84eb8c2207a68ea02aa4e1b60d5"
+    },
+    {
+      "path": "src/features/bash/commands/system-info/uname.ts",
+      "sha256": "2414fb6cc3c0da0543aae95a60fe54c2273860fe659c129597fa2b4b56aa5ee3"
+    },
+    {
+      "path": "src/features/bash/commands/system-info/uptime.ts",
+      "sha256": "be49dae17c7de119c95c10574bc7e36901d5f8cfc95bab373ddc505ab1b2001d"
+    },
+    {
+      "path": "src/features/bash/commands/system-info/vm_stat.ts",
+      "sha256": "4b52467b2ab2d9e81815140df45758900d875235b66d1fa01cd73dff3b0e5963"
+    },
+    {
+      "path": "src/features/bash/commands/system-info/w.ts",
+      "sha256": "0b501e65b13ca4f28cdebb446f6aae16f00661fa70d8d276b49ce348ba4e8971"
+    },
+    {
+      "path": "src/features/bash/commands/system-info/which.ts",
+      "sha256": "1c326feaa0eed161ed224cd57c56f9b678a828afcd1a3eec9b5132fcde9f8b1c"
+    },
+    {
+      "path": "src/features/bash/commands/system-info/who.ts",
+      "sha256": "fa242771ac8c3aa5f6f7f004d93c004d3d27a289733c41fe799063a975c7893f"
+    },
+    {
+      "path": "src/features/bash/commands/system-info/whoami.ts",
+      "sha256": "0271a2538a311f91d2f95470e91645a383ce09647616a9bba6b82d4d25016d12"
+    },
+    {
+      "path": "src/features/bash/commands/text-processing/awk.ts",
+      "sha256": "86705eea33d196ac84ba13a7a95ca4381bcf7e5f601b977eaa61aaa07bd07a15"
+    },
+    {
+      "path": "src/features/bash/commands/text-processing/cat.ts",
+      "sha256": "28670d6ce61698aba7001488133ce9bbb73f6a63c91aca351fbb51baaf18790a"
+    },
+    {
+      "path": "src/features/bash/commands/text-processing/column.ts",
+      "sha256": "ca29a309490149763c874215738c1c9a4eb9d91d959573dbd9e7ef3bf67647ed"
+    },
+    {
+      "path": "src/features/bash/commands/text-processing/comm.ts",
+      "sha256": "b338b94c21791dfa70992e91a1bd89687431a985a39e91cb8f71b6d461821177"
+    },
+    {
+      "path": "src/features/bash/commands/text-processing/csplit.ts",
+      "sha256": "fafee070da1b3db87161927d915620466a0c0944aa6388373a0d729ee9c28e59"
+    },
+    {
+      "path": "src/features/bash/commands/text-processing/cut.ts",
+      "sha256": "00139e3258a730cc735742474cb4eb2ee58d182bff0813aacf8b21f079065ec9"
+    },
+    {
+      "path": "src/features/bash/commands/text-processing/diff.ts",
+      "sha256": "0f6670a3575477dc2424a506b65c1deb2d307be7e5bf22a126186d757318ce58"
+    },
+    {
+      "path": "src/features/bash/commands/text-processing/dos2unix.ts",
+      "sha256": "9599d43afa964691b2a4fc491df8751af7d09fe65d7ee3557b0883562591f3ba"
+    },
+    {
+      "path": "src/features/bash/commands/text-processing/expand.ts",
+      "sha256": "7153307bcc2fef6e2b446a721ee532fee9838052af74a4d5421af333fd5dbceb"
+    },
+    {
+      "path": "src/features/bash/commands/text-processing/fmt.ts",
+      "sha256": "b0bd016f72829c84c15633263f679da7021f7f8181811b671458694b26149c74"
+    },
+    {
+      "path": "src/features/bash/commands/text-processing/fold.ts",
+      "sha256": "1c85dafde44904a6d07d81bbd7ac16537a81fd07579c9aadbe0714a1ec963a5f"
+    },
+    {
+      "path": "src/features/bash/commands/text-processing/grep.ts",
+      "sha256": "af094b1a75efb18999488b55b708c650f15f40e224848487f911dbee07d78ff7"
+    },
+    {
+      "path": "src/features/bash/commands/text-processing/head.ts",
+      "sha256": "1eba1868803dadecec21e364744d21bced6f6c80d8830c664122959e0d639df4"
+    },
+    {
+      "path": "src/features/bash/commands/text-processing/iconv.ts",
+      "sha256": "e22ab4337eb8f054b11d411838e6d7caa4f7de3edc656c0fe742fa1ff25cf466"
+    },
+    {
+      "path": "src/features/bash/commands/text-processing/join.ts",
+      "sha256": "e1ab953980516e792db6dd532fbb2d3eb591bb6a72ffb368bd48e45a7e17ecb1"
+    },
+    {
+      "path": "src/features/bash/commands/text-processing/less.ts",
+      "sha256": "c95b939b9d33d19cbdd249940c4f579f869cf82950665d9493cc8b7c79182b68"
+    },
+    {
+      "path": "src/features/bash/commands/text-processing/nl.ts",
+      "sha256": "114e787406310897f2a87561ecfde5589bf9c74810430722e0d8c63367222bdf"
+    },
+    {
+      "path": "src/features/bash/commands/text-processing/od.ts",
+      "sha256": "c328a8395265d1f5a64db2b71f32f4496212b882fbff819539d6bbba72785540"
+    },
+    {
+      "path": "src/features/bash/commands/text-processing/paste.ts",
+      "sha256": "95f3ae8c7fad4bf0d80c34809ec8438227deaa0fc162ecb80d11c3258cf32b82"
+    },
+    {
+      "path": "src/features/bash/commands/text-processing/patch.ts",
+      "sha256": "5aefdf7fcd870698c43f91adfc4334fd57d678152251fdbc2b5e8f1849d7179d"
+    },
+    {
+      "path": "src/features/bash/commands/text-processing/rev.ts",
+      "sha256": "dfbed2d4d7aa854f46f6fedec46f654185872adea0a54c5c377504f1bd2c5b1e"
+    },
+    {
+      "path": "src/features/bash/commands/text-processing/sed.ts",
+      "sha256": "6f205e53865459f0f5238e890eff2ade4752ecb2535694f19fb4daf4b90ff629"
+    },
+    {
+      "path": "src/features/bash/commands/text-processing/shuf.ts",
+      "sha256": "ff052d3f8e3386fa9360ee87fae22b2ff0da0850b7a79625ec6c5d3c3d11be07"
+    },
+    {
+      "path": "src/features/bash/commands/text-processing/sort.ts",
+      "sha256": "e81cd65aa39d69a8cd65deedf2a6428cdcac40a54baaa07e0be79c9f5e813cd6"
+    },
+    {
+      "path": "src/features/bash/commands/text-processing/split.ts",
+      "sha256": "1ea81fb8951decda4c63548cda724a10a653e75f3d0c9f2ce8189b445568ac27"
+    },
+    {
+      "path": "src/features/bash/commands/text-processing/tac.ts",
+      "sha256": "e1fcaeb63cef295b342a82cbdfaaa5d602f2d0bd422dfc26d3216c86b68a7a08"
+    },
+    {
+      "path": "src/features/bash/commands/text-processing/tail.ts",
+      "sha256": "21791d91a1e8efa9dffc6b2319a833fce449b831bbaa509b776871d54d0b5d02"
+    },
+    {
+      "path": "src/features/bash/commands/text-processing/tee.ts",
+      "sha256": "a35c76ec66e2b1d1ad6d627aad30612aefeac8ac25eb077f42a960498ef3e646"
+    },
+    {
+      "path": "src/features/bash/commands/text-processing/tr.ts",
+      "sha256": "944b24f989850be9fac473b892fa8f8f85f19289771c42f18aa47c2dedf91c6f"
+    },
+    {
+      "path": "src/features/bash/commands/text-processing/uniq.ts",
+      "sha256": "7056a2365293ead0400741a807ef1361b1a2d337af145114d6880fece6542042"
+    },
+    {
+      "path": "src/features/bash/commands/text-processing/wc.ts",
+      "sha256": "d2934e1799b0305d8fb074d7ceac19e7e1791d21620ef9e3a3d5b7745f73e5c5"
+    },
+    {
+      "path": "src/features/bash/commands/text-processing/xxd.ts",
+      "sha256": "d64dc6d8eced9c524b1e737e0cfeba7fdfb1d93a1312391cf4e301f16684fcd0"
+    },
+    {
+      "path": "src/features/bash/commands/version-control/gh.ts",
+      "sha256": "601bae6656dae8eba1d9ac1a7141e241e7cad2b125b2ce22ca4b1089c2c1b8ab"
+    },
+    {
+      "path": "src/features/bash/commands/version-control/git.ts",
+      "sha256": "b8fbd0481957f4561fade6721c882e6abae1c27f1d59808e6568a68df184be86"
+    }
+  ],
+  "assets": [
+    {
+      "path": "public/favicon.ico",
+      "sha256": "41e0e37c09b105385144966f0bfa0a1d52d64c04bf11f09613bde957a0b73a0b"
+    },
+    {
+      "path": "public/logo.png",
+      "sha256": "559d102c2706fe491ff5018e3c712bc39439f69b6a4893c7fcbc796d06cd2263"
+    },
+    {
+      "path": "public/logo.svg",
+      "sha256": "3523b50a8d1336f36671a8c9ffe65fd7d614b31439e82f8915b4479b0f67d4a2"
+    }
+  ]
+}

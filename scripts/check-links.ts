@@ -1,0 +1,53 @@
+import assert from 'node:assert/strict';
+import { readFileSync, existsSync } from 'node:fs';
+import { getTableOfContents } from 'fumadocs-core/content/toc';
+import { navigation } from '../src/lib/site';
+import { filesIn, readMdx, walk } from './content-utils';
+
+const paths = [...filesIn('content/docs', '.mdx'), ...filesIn('content/site', '.mdx')];
+const routes = new Map(paths.map((path) => {
+  const url = path.startsWith('content/site/') ? '/' : '/notes/' + path.replace(/^content\/docs\//, '').replace(/\.mdx$/, '').replace(/(^|\/)index$/, '');
+  return [url.replace(/\/$/, '') || '/', { path, ...readMdx(path) }];
+}));
+let links = 0;
+let images = 0;
+const errors: string[] = [];
+
+function check(href: string, current: string, location: string, image = false) {
+  if (/^(?:https?:|mailto:|tel:|data:|\/\/)/.test(href)) return;
+  const url = new URL(href, `https://local.test${current}`);
+  const pathname = decodeURIComponent(url.pathname).replace(/\/$/, '') || '/';
+  const target = routes.get(pathname);
+  if (image) images++; else links++;
+  if (!target && !existsSync('public' + pathname)) { errors.push(`${location}: missing target ${href}`); return; }
+  if (!target || !url.hash) return;
+  const id = decodeURIComponent(url.hash.slice(1));
+  const anchors = new Set(getTableOfContents(target.content).map((item) => decodeURIComponent(item.url.slice(1))));
+  walk(target.tree, (node) => {
+    const explicit = node.attributes?.find((attribute) => attribute.name === 'id')?.value;
+    if (typeof explicit === 'string') anchors.add(explicit);
+  });
+  if (!anchors.has(id)) errors.push(`${location}: missing anchor ${href}`);
+}
+
+for (const [url, page] of routes) {
+  walk(page.tree, (node) => {
+    const location = `${page.path}:${node.position?.start.line ?? 1}`;
+    if (node.type === 'link' || node.type === 'definition' || node.type === 'image') check(node.url!, url, location, node.type === 'image');
+    for (const attr of node.attributes ?? []) {
+      if ((attr.name === 'href' || attr.name === 'src') && typeof attr.value === 'string') check(attr.value, url, location, attr.name === 'src');
+    }
+  });
+}
+for (const item of navigation) check(item.url, '/', 'navigation');
+for (const path of filesIn('content/docs', '.json')) {
+  const meta = JSON.parse(readFileSync(path, 'utf8'));
+  for (const page of meta.pages ?? []) {
+    if (typeof page !== 'string' || page.startsWith('---') || page === '...') continue;
+    const value = page.replace(/^!/, '');
+    const dir = path.replace(/\/meta\.json$/, '');
+    assert.ok(existsSync(`${dir}/${value}.mdx`) || existsSync(`${dir}/${value}/meta.json`), `${path}: missing sidebar entry ${page}`);
+  }
+}
+assert.deepEqual(errors, [], errors.join('\n'));
+console.log(`PASS links: ${routes.size} routes, ${links} internal links/navigation entries, ${images} local images; all targets and anchors resolve.`);

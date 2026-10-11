@@ -1,0 +1,47 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { filesIn, readMdx, proseFingerprint, codeFingerprints, sha256, walk, assertReactContent } from './content-utils';
+import baseline from '../tasks/migration-baseline.json';
+
+let blocks = 0;
+let images = 0;
+let containers = 0;
+for (const entry of baseline.pages) {
+  const { data, tree } = readMdx(entry.path);
+  assertReactContent(tree, entry.path);
+  assert.ok(typeof data.title === 'string' && data.title.trim(), `${entry.path}: missing title`);
+  for (const [key, value] of Object.entries(entry.metadata)) assert.deepEqual(data[key], value, `${entry.path}: metadata ${key} changed`);
+  assert.equal(proseFingerprint(tree), entry.proseSha256, `${entry.path}: original prose changed`);
+  const codes = codeFingerprints(tree);
+  assert.deepEqual(codes, entry.codes, `${entry.path}: code blocks changed`);
+  blocks += codes.length;
+  const imageUrls: string[] = [];
+  const actualContainers: { type: string; title: string }[] = [];
+  walk(tree, (node) => {
+    assert.ok(node.type !== 'html', `${entry.path}: unconverted HTML`);
+    if (node.type === 'text') assert.ok(!/^\s*:{3,}/m.test(node.value ?? ''), `${entry.path}: unconverted container`);
+    if (node.type === 'image') imageUrls.push(node.url!);
+    if (node.type !== 'mdxJsxFlowElement' && node.type !== 'mdxJsxTextElement') return;
+    assert.ok(node.name !== 'script' && !node.name?.endsWith('.vue'), `${entry.path}: Vue markup`);
+    const attribute = (key: string) => node.attributes?.find((item) => item.name === key)?.value;
+    if (node.name === 'img') imageUrls.push(String(attribute('src')));
+    if (node.name === 'Callout') actualContainers.push({ type: String(attribute('type')), title: String(attribute('title')) });
+    if (node.name === 'Accordion') actualContainers.push({ type: 'details', title: String(attribute('title')) });
+    if (node.name === 'Tabs') actualContainers.push({ type: 'code-group', title: '' });
+  });
+  const expected = entry.containers.map((item) => ({ ...item, type: item.type === 'tip' ? 'idea' : item.type }));
+  assert.deepEqual(actualContainers, expected, `${entry.path}: container content or order changed`);
+  assert.deepEqual(imageUrls.sort(), [...entry.images].sort(), `${entry.path}: images changed`);
+  containers += actualContainers.length;
+  images += imageUrls.length;
+}
+
+const mdxFiles = [...filesIn('content/docs', '.mdx'), ...filesIn('content/site', '.mdx')];
+assert.equal(mdxFiles.length, baseline.pages.length + 1, 'Unexpected document count (original pages plus notes index)');
+assert.equal(filesIn('content', '.md').length, 0, 'Site content still contains Markdown');
+for (const file of mdxFiles) readMdx(file);
+assert.equal(filesIn('src/features/bash/commands', '.ts').length, baseline.commands.length, 'Command count changed');
+for (const entry of baseline.commands) assert.equal(sha256(readFileSync(entry.path)), entry.sha256, `${entry.path}: command data changed`);
+for (const entry of baseline.assets) assert.equal(sha256(readFileSync(entry.path)), entry.sha256, `${entry.path}: asset changed`);
+console.log(`PASS content: ${baseline.pages.length}/${baseline.pages.length} original pages, ${mdxFiles.length} MDX files, ${blocks} code blocks, ${containers} containers, ${images} image references.`);
+console.log(`PASS fidelity: prose, metadata, code, images; ${baseline.commands.length} command modules and ${baseline.assets.length} original assets unchanged.`);

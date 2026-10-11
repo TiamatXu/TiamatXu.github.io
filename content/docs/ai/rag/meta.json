@@ -1,0 +1,28 @@
+{
+  "title": "RAG 检索增强生成",
+  "pages": [
+    "---RAG 全览---",
+    "introduction",
+    "indexing",
+    "retrieval",
+    "generation",
+    "---进阶优化---",
+    "query-optimization",
+    "routing-query-construction",
+    "indexing-optimization",
+    "sophisticated-rag",
+    "---工程实战---",
+    "document-parsing",
+    "chunking-in-practice",
+    "retrieval-in-practice",
+    "retrieval-evaluation",
+    "---检索策略---",
+    "vector-retrieval",
+    "boolean-retrieval",
+    "knowledge-graph-retrieval",
+    "rule-based-retrieval",
+    "multimodal-rag",
+    "---效果评估---",
+    "evaluation"
+  ]
+}
