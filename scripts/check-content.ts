@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
-import { filesIn, readMdx, proseFingerprint, codeFingerprints, sha256, walk, assertReactContent } from './content-utils';
+import { existsSync, readFileSync } from 'node:fs';
+import { filesIn, readMdx, parseContent, proseFingerprint, codeFingerprints, sha256, walk, assertReactContent, type ContentNode } from './content-utils';
+import { standalonePages } from '../src/lib/standalone-pages';
 import baseline from '../tasks/migration-baseline.json';
 import adaptations from '../tasks/migration-adaptations.json';
 
@@ -8,7 +9,14 @@ let blocks = 0;
 let images = 0;
 let containers = 0;
 for (const entry of baseline.pages) {
-  const { data, tree } = readMdx(entry.path);
+  const standalone = Object.values(standalonePages).find(page => page.originalContent === entry.path);
+  if (standalone) {
+    assert.ok(existsSync(standalone.file), `${entry.path}: missing standalone React route`);
+    assert.ok(!existsSync(entry.path), `${entry.path}: standalone page still has an MDX wrapper`);
+  }
+  const { data, tree }: { data: Record<string, unknown>; tree: ContentNode } = standalone
+    ? { data: { ...standalone.metadata, title: standalone.title }, tree: parseContent(standalone.body).tree }
+    : readMdx(entry.path);
   const adaptation = (adaptations as Record<string, { proseSha256: string; codes: { language: string; sha256: string }[] }>)[entry.path];
   assertReactContent(tree, entry.path);
   assert.ok(typeof data.title === 'string' && data.title.trim(), `${entry.path}: missing title`);
@@ -38,13 +46,13 @@ for (const entry of baseline.pages) {
   images += imageUrls.length;
 }
 
-const mdxFiles = [...filesIn('content/docs', '.mdx'), ...filesIn('content/site', '.mdx')];
-assert.equal(mdxFiles.length, baseline.pages.length + 1, 'Unexpected document count (original pages plus notes index)');
+const mdxFiles = filesIn('content/docs', '.mdx');
+assert.equal(mdxFiles.length + Object.keys(standalonePages).length, baseline.pages.length + 1, 'Unexpected page count (original pages plus notes index)');
 assert.equal(filesIn('content', '.md').length, 0, 'Site content still contains Markdown');
-for (const file of mdxFiles) readMdx(file);
+for (const file of mdxFiles) assert.ok(!readMdx(file).data.page, `${file}: standalone page registered as an article`);
 assert.equal(filesIn('src/features/bash/commands', '.ts').length, baseline.commands.length, 'Command count changed');
 for (const entry of baseline.commands) assert.equal(sha256(readFileSync(entry.path)), entry.sha256, `${entry.path}: command data changed`);
 for (const entry of baseline.assets) assert.equal(sha256(readFileSync(entry.path)), entry.sha256, `${entry.path}: asset changed`);
-console.log(`PASS content: ${baseline.pages.length}/${baseline.pages.length} original pages, ${mdxFiles.length} MDX files, ${blocks} code blocks, ${containers} containers, ${images} image references.`);
+console.log(`PASS content: ${baseline.pages.length}/${baseline.pages.length} original pages, ${mdxFiles.length} MDX articles/indexes, ${Object.keys(standalonePages).length} standalone React pages, ${blocks} code blocks, ${containers} containers, ${images} image references.`);
 console.log(`PASS fidelity: prose, metadata, code, images; ${baseline.commands.length} command modules and ${baseline.assets.length} original assets unchanged.`);
 console.log('Documented adaptation: contribution guide and four examples converted to React/Node/MDX; all other original content unchanged.');

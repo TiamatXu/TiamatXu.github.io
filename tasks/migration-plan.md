@@ -1,5 +1,7 @@
 # Next.js / React / Fumadocs 本地迁移
 
+2026-10-15 修正：恢复原顶栏名称与层级；原独立页面改为明确的 React 路由，文章保留 MDX。当前结构和验证见 `tasks/navigation-pages-validation.md`，下文保留初次迁移计划与执行记录。
+
 目标：完整替换 VitePress/Vue，保留 TiamatXu 的 60 篇内容、218 个命令模块、图片、元数据和实际交互。仅在个人站点 master 本地提交，不推送；参考仓库只读。
 
 架构：Next.js App Router，Fumadocs MDX 集合与文档布局。文章进入 `content/docs/`，首页进入 `content/site/`；文章地址统一为 `/notes/...`。仅保留 React 运行时，不添加旧语法解析插件或重定向。

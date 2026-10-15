@@ -25,10 +25,12 @@ pnpm build
 
 ## 内容与组件
 
-- `content/site/index.mdx`：首页内容入口。
+- `src/app/(site)/`：首页、关于作者、关于本站、BashBuilder 和贡献图项目，使用独立 React 页面，共用站点导航与页脚。
 - `content/docs/**/*.mdx`：文章。`index.mdx` 对应目录入口，其余文件对应 `/notes/目录/文件名`。
 - `content/docs/**/meta.json`：文档顺序与侧栏分组。
 - `src/components/`：React 首页、导航、Giscus、贡献图、图标与 BashBuilder。
+- `src/lib/site.ts`：原站顶栏名称、顺序和菜单层级；首页、独立页面和文章使用同一套导航。
+- `src/lib/standalone-pages.ts`：独立页面的地址、正文与原始元数据记录。
 - `src/features/bash/`：218 个命令模块及解析逻辑。
 - `src/styles/tokens.css`：参考站点的蓝灰、铜、金色与字体配置。
 - `public/`：图片与静态资源。
@@ -74,7 +76,11 @@ pnpm fetch-contributions
 
 ## 迁移记录
 
-60 篇原始内容转换为 61 个 MDX 文件（包含新增笔记入口），保留正文、图片、代码和元数据；贡献图教程及示例更新为 React/Node/MDX。`tasks/migration-baseline.json` 和 `tasks/migration-adaptations.json` 保存逐篇校验基线与明确改写。计划与验证见 `tasks/migration-plan.md`、`tasks/migration-validation.md`。
+60 份原始页面保留为 55 篇 MDX 文章和 5 个独立 React 页面；加上新增笔记入口，共 56 个 MDX 和 5 个独立页面。正文、图片、代码和元数据均保留，贡献图教程及示例更新为 React/Node/MDX。`tasks/migration-baseline.json` 和 `tasks/migration-adaptations.json` 保存逐篇校验基线与明确改写。独立页面继续逐项核对原始正文和元数据，不再通过 MDX 或文档布局渲染。
+
+顶栏保持「BashBuilder、备忘录、AI 专栏、项目、关于」及原子菜单分组。「空列表」保留为不可点击的占位项。关于页面地址为 `/about/author`、`/about/website`；工具与项目地址为 `/bash-builder`、`/project/contribution-graph`。
+
+初次迁移记录见 `tasks/migration-plan.md`、`tasks/migration-validation.md`；导航和独立页面修正的验证见 `tasks/navigation-pages-validation.md`。
 
 现存 VitePress 文章属于历史内容，正文保留，但本站不包含 Vue 运行时或旧主题。根目录既有任务笔记是历史记录。
 

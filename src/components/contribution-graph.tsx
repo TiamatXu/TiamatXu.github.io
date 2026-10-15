@@ -45,7 +45,7 @@ export function ContributionGraph({ githubUsername = 'TiamatXu', scale = 1, show
       const day = week.contributionDays.find(item => item.weekday === weekday);
       return <td key={index}>{day && <a data-level={levels[day.contributionLevel]} href={`https://github.com/${githubUsername}?tab=overview&from=${day.date}&to=${day.date}`} target="_blank" rel="noopener noreferrer" aria-label={`${day.date}，${day.contributionCount} 次贡献`} onMouseEnter={event => show(event.currentTarget, day)} onMouseLeave={() => setTooltip(null)} onFocus={event => show(event.currentTarget, day)} onBlur={() => setTooltip(null)} />}</td>;
     })}</tr>)}</tbody></table></div>
-    <div className="contribution-footer">{showGuide && <Link href="/notes/project/contribution-graph">贡献图组件与集成教程</Link>}<div className="contribution-legend"><span>少</span>{[0, 1, 2, 3, 4].map(level => <i aria-hidden key={level} data-level={level} />)}<span>多</span></div></div>
+    <div className="contribution-footer">{showGuide && <Link href="/project/contribution-graph">贡献图组件与集成教程</Link>}<div className="contribution-legend"><span>少</span>{[0, 1, 2, 3, 4].map(level => <i aria-hidden key={level} data-level={level} />)}<span>多</span></div></div>
     {tooltip && createPortal(<div role="tooltip" className="contribution-tooltip" style={{ left: tooltip.x, top: tooltip.y }}>{tooltip.text}</div>, document.body)}
   </div>;
 }

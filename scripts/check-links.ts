@@ -1,14 +1,16 @@
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 import { getTableOfContents } from 'fumadocs-core/content/toc';
-import { navigation } from '../src/lib/site';
-import { filesIn, readMdx, walk } from './content-utils';
+import { navigationLinks } from '../src/lib/site';
+import { standalonePages } from '../src/lib/standalone-pages';
+import { filesIn, parseContent, readMdx, walk } from './content-utils';
 
-const paths = [...filesIn('content/docs', '.mdx'), ...filesIn('content/site', '.mdx')];
+const paths = filesIn('content/docs', '.mdx');
 const routes = new Map(paths.map((path) => {
-  const url = path.startsWith('content/site/') ? '/' : '/notes/' + path.replace(/^content\/docs\//, '').replace(/\.mdx$/, '').replace(/(^|\/)index$/, '');
+  const url = '/notes/' + path.replace(/^content\/docs\//, '').replace(/\.mdx$/, '').replace(/(^|\/)index$/, '');
   return [url.replace(/\/$/, '') || '/', { path, ...readMdx(path) }];
 }));
+for (const page of Object.values(standalonePages)) routes.set(page.url, { path: page.file, ...parseContent(page.body) });
 let links = 0;
 let images = 0;
 const errors: string[] = [];
@@ -39,7 +41,7 @@ for (const [url, page] of routes) {
     }
   });
 }
-for (const item of navigation) check(item.url, '/', 'navigation');
+for (const item of navigationLinks()) check(item.url, '/', 'navigation');
 for (const path of filesIn('content/docs', '.json')) {
   const meta = JSON.parse(readFileSync(path, 'utf8'));
   for (const page of meta.pages ?? []) {

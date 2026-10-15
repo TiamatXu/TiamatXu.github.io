@@ -1,9 +1,10 @@
 import assert from 'node:assert/strict';
 import { filesIn } from './content-utils';
 import { site } from '../src/lib/site';
+import { standalonePages } from '../src/lib/standalone-pages';
 
 const base = new URL(process.env.SITE_CHECK_URL ?? 'http://127.0.0.1:3000');
-const routes = new Set(['/', ...filesIn('content/docs', '.mdx').map(path =>
+const routes = new Set<string>([...Object.values(standalonePages).map(page => page.url), ...filesIn('content/docs', '.mdx').map(path =>
   ('/notes/' + path.replace(/^content\/docs\//, '').replace(/\.mdx$/, '').replace(/(^|\/)index$/, '')).replace(/\/$/, ''),
 )]);
 const documents = new Map<string, { html: string; ids: Set<string> }>();
@@ -26,6 +27,13 @@ for (const route of routes) {
   assert.equal(response.status, 200, `${route}: HTTP ${response.status}`);
   assert.match(response.headers.get('content-type') ?? '', /text\/html/, route);
   const html = await response.text();
+  if (Object.values(standalonePages).some(page => page.url === route)) {
+    assert.doesNotMatch(html, /id="(?:nd-notebook-layout|nd-sidebar|nd-page)"/, `${route}: standalone page is inside the document layout`);
+    if (route !== '/') assert.match(html, /data-page-kind="standalone"/, `${route}: missing standalone page content`);
+  } else {
+    assert.match(html, /id="nd-notebook-layout"/, `${route}: article lost its Fumadocs layout`);
+  }
+  assert.match(html, /aria-label="主导航"/, `${route}: shared site navigation missing`);
   const ids = new Set([...html.matchAll(/<[a-z][^>]*\bid="([^"]+)"[^>]*>/gi)].map(match => decode(match[1])));
   documents.set(route, { html, ids });
 }
@@ -76,4 +84,5 @@ assert.match(await robotsResponse.text(), new RegExp(`Sitemap: ${site.url.replac
 assert.equal((await request('/notes/__migration_missing__')).status, 404);
 
 console.log(`PASS rendered: ${documents.size} pages, ${links} internal links, ${anchors} anchors, ${assets.size} local assets; all HTTP targets resolve.`);
+console.log(`PASS layouts: ${Object.keys(standalonePages).length} standalone React pages without document rails; ${routes.size - Object.keys(standalonePages).length} Fumadocs article/index pages; shared navigation on every page.`);
 console.log(`PASS endpoints: search ${searches.join(', ')}, sitemap ${sitemap.size} URLs, robots, missing-page 404.`);
