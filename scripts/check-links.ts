@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 import { getTableOfContents } from 'fumadocs-core/content/toc';
-import { navigationLinks } from '../src/lib/site';
+import { navigationLinks, site } from '../src/lib/site';
 import { standalonePages } from '../src/lib/standalone-pages';
 import { filesIn, parseContent, readMdx, walk } from './content-utils';
 
@@ -16,8 +16,8 @@ let images = 0;
 const errors: string[] = [];
 
 function check(href: string, current: string, location: string, image = false) {
-  if (/^(?:https?:|mailto:|tel:|data:|\/\/)/.test(href)) return;
-  const url = new URL(href, `https://local.test${current}`);
+  const url = new URL(href, site.url + current);
+  if (url.origin !== site.url) return;
   const pathname = decodeURIComponent(url.pathname).replace(/\/$/, '') || '/';
   const target = routes.get(pathname);
   if (image) images++; else links++;

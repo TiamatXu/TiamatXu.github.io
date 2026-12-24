@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { Check, ArrowUpRight, BookOpen, Terminal, Workflow } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, BookOpen, Brain, Check, FileStack, FileText, ListChecks, ScanSearch, Server, Terminal, Wrench } from 'lucide-react';
 import { allCommands } from '@/features/bash/data';
 import { source } from '@/lib/source';
 import { directoryGroups, site } from '@/lib/site';
@@ -7,29 +7,65 @@ import { ContributionGraph } from './contribution-graph';
 import { HeroPanel } from './hero-panel';
 import { SiteAge } from './site-age';
 
-export function Home() {
-  const pages = source.getPages();
-  const aiCount = pages.filter(page => page.slugs[0] === 'ai').length;
-  const days = Math.floor((Date.now() - new Date(site.createdAt + 'T00:00:00+08:00').getTime()) / 86400000);
+const topics = ['Java', 'TypeScript', 'Linux', 'Docker', 'RAG', 'Agent', '分布式系统'];
+const series = [
+  { name: 'RAG', slug: 'rag', question: '怎样让回答有据可查？', steps: [
+    { title: '索引构建', path: 'indexing', icon: FileStack },
+    { title: '检索', path: 'retrieval', icon: ScanSearch },
+    { title: '生成', path: 'generation', icon: FileText },
+  ] },
+  { name: 'Agent', slug: 'agent', question: '怎样让模型完成一项任务？', steps: [
+    { title: '规划', path: 'react-planning', icon: Brain },
+    { title: '工具调用', path: 'tool-use', icon: Wrench },
+    { title: '评估', path: 'evaluation-observability', icon: ListChecks },
+  ] },
+];
 
-  return <>
-    <HeroPanel>
-      <div className="hero-copy"><h1>{site.title}</h1><p>{site.description}</p>
-        <ul className="hero-topics">{['备忘录', 'AI 专栏', '项目'].map((text, index) => <li key={text} data-accent={index}><Check size={18} aria-hidden />{text}</li>)}</ul>
-        <div className="hero-actions"><Link className="primary-button" href="#sitemap">开始阅读</Link><Link className="secondary-button" href="/project/contribution-graph">看看项目<ArrowUpRight size={16} aria-hidden /></Link></div>
-        <p className="hero-proof"><span>{pages.length} 篇内容</span><span>{aiCount} 篇 AI 专栏</span><span>{allCommands.length} 个命令</span></p>
-      </div>
-      <div className="hero-activity"><span className="hero-beam" aria-hidden /><div className="activity-panel"><div className="activity-heading"><h2>GitHub Contribution Activity</h2><a href={site.github}>TiamatXu <ArrowUpRight size={16} aria-hidden /></a></div><ContributionGraph /></div></div>
-      <div className="site-time"><SiteAge initialDays={days} /><span>持续维护中</span></div>
-    </HeroPanel>
-    <section className="home-strip" aria-label="常用的工具与主题">{['Java', 'TypeScript', 'Linux', 'Docker', 'RAG', 'Agent', '分布式系统'].map(item => <span key={item}>{item}</span>)}</section>
-    <section className="home-section"><div className="section-heading"><h2>所学，所想，所做。</h2><p>从知识片段到工程实践，记录每一步。</p></div><div className="feature-grid">
-      <Link href="/notes/memo/introduction"><BookOpen size={24} aria-hidden /><h3>全栈八股文</h3><p>Java 基础、并发、框架与分布式系统。</p></Link>
-      <Link href="/notes/ai/rag/introduction"><Workflow size={24} aria-hidden /><h3>AI 专栏</h3><p>沿着 RAG 与 Agent 两条主线，记录架构、工具与实践。</p></Link>
-      <Link href="/bash-builder"><Terminal size={24} aria-hidden /><h3>BashBuilder</h3><p>搜索、补全和解释命令，查看 Ubuntu、CentOS 与 macOS 支持情况。</p></Link>
-    </div></section>
-    <section id="sitemap" className="home-section home-directory">
-      <div className="section-heading"><h2>站点目录</h2></div>
+function TopicStrip() {
+  return <section className="home-strip" aria-label="常用的工具与主题">
+    <div className="topic-track">
+      {[0, 1, 2, 3].map(copy => <div key={copy} aria-hidden={copy !== 0}>
+        {topics.map(topic => <span key={topic}>{topic}</span>)}
+      </div>)}
+    </div>
+  </section>;
+}
+
+function ReadingPaths() {
+  return <section className="home-section reading-paths">
+    <h2>AI 专栏</h2>
+    <div className="series-grid">
+      {series.map(({ name, slug, question, steps }) => (
+        <section key={slug}>
+          <h3><Link href={`/notes/ai/${slug}/introduction`}>{name} <ArrowUpRight size={20} aria-hidden /></Link></h3>
+          <p>{question}</p>
+          <ol>
+            {steps.map(({ title, path, icon: Icon }, index) => (
+              <li key={path}>
+                {index > 0 && <ArrowRight size={16} aria-hidden />}
+                <Link href={`/notes/ai/${slug}/${path}`}><Icon size={22} aria-hidden />{title}</Link>
+              </li>
+            ))}
+          </ol>
+        </section>
+      ))}
+    </div>
+  </section>;
+}
+
+function Directory() {
+  const moreNotes = [
+    'todo/1-distributed-task-scheduling', 'ai/trends/hot-ai-projects',
+    'doc-site/vitepress-deployment-guide', 'showcase/icons',
+  ].map(path => {
+    const page = source.getPage(path.split('/'));
+    if (!page) throw new Error(`首页目录缺少文章：${path}`);
+    return page;
+  });
+
+  return <section id="sitemap" className="home-directory">
+    <div className="home-section">
+      <h2>站点目录</h2>
       <div className="directory-grid">
         {directoryGroups().map(group => <section key={group.text}>
           <h3>{group.text}</h3>
@@ -39,7 +75,74 @@ export function Home() {
           </li>)}</ul>
         </section>)}
       </div>
+      <section className="more-notes">
+        <h3>更多笔记</h3>
+        <ul>{moreNotes.map(page => <li key={page.url}>
+          <Link href={page.url}>{page.data.title}<ArrowUpRight size={14} aria-hidden /></Link>
+        </li>)}</ul>
+      </section>
+    </div>
+  </section>;
+}
+
+export function Home() {
+  const pages = source.getPages();
+  const aiCount = pages.filter(page => page.slugs[0] === 'ai').length;
+  const builtAt = new Date();
+  const days = Math.floor((builtAt.getTime() - new Date(site.createdAt + 'T00:00:00+08:00').getTime()) / 86400000);
+  const buildTime = builtAt.toLocaleString('zh-CN', { timeZone: 'Asia/Shanghai', hour12: false });
+
+  return <>
+    <HeroPanel>
+      <div className="hero-copy">
+        <h1>{site.name} <span>个人网站</span></h1>
+        <p>{site.description}</p>
+        <ul className="hero-topics">{['备忘录', 'AI 专栏', '项目'].map(text =>
+          <li key={text}><Check size={16} strokeWidth={3} aria-hidden />{text}</li>
+        )}</ul>
+        <div className="hero-actions">
+          <Link className="primary-button" href="#sitemap">开始阅读</Link>
+          <Link className="secondary-button" href="/project/contribution-graph">看看项目 <ArrowUpRight size={16} aria-hidden /></Link>
+        </div>
+        <p className="hero-proof">
+          <span><strong>{pages.length}</strong> 篇文章</span>
+          <span><strong>{aiCount}</strong> 篇 AI 专栏</span>
+          <span><strong>{allCommands.length}</strong> 个命令</span>
+        </p>
+      </div>
+      <div className="hero-activity">
+        <span className="hero-beam" aria-hidden />
+        <div className="activity-panel">
+          <div className="activity-heading">
+            <h2>GitHub Contribution Activity</h2>
+            <a href={site.github}>TiamatXu <ArrowUpRight size={16} aria-hidden /></a>
+          </div>
+          <ContributionGraph />
+        </div>
+      </div>
+      <div className="site-time">
+        <SiteAge initialDays={days} />
+        <span>构建于 <time dateTime={builtAt.toISOString()}>{buildTime} UTC+8</time> · 持续维护中</span>
+      </div>
+    </HeroPanel>
+    <TopicStrip />
+    <ReadingPaths />
+    <section className="home-section resources">
+      <h2>开发备忘录与工具</h2>
+      <div className="feature-grid">
+        <Link href="/notes/memo/introduction"><BookOpen aria-hidden /><h3>全栈八股文</h3><p>Java 基础、并发、框架与分布式系统。</p></Link>
+        <Link href="/notes/linux/zookeeper-docker-arrangement"><Server aria-hidden /><h3>Linux</h3><p>用 Docker 编排 ZooKeeper 集群，配置 Zsh 和 Oh My Zsh。</p></Link>
+        <Link href="/bash-builder"><Terminal aria-hidden /><h3>BashBuilder</h3><p>补全和解释命令，查看 Ubuntu、CentOS 与 macOS 支持情况。</p></Link>
+      </div>
     </section>
-    <section className="home-section"><div className="closing-panel"><h2>持续学习，也持续实践。</h2><p>{site.description}</p><div className="hero-actions"><Link className="primary-button" href="/notes/ai/rag/introduction">阅读 AI 专栏</Link><a className="secondary-button" href={site.github}>GitHub <ArrowUpRight size={16} aria-hidden /></a></div></div></section>
+    <Directory />
+    <section className="closing-panel">
+      <h2>持续学习，也持续实践。</h2>
+      <p>{site.description}</p>
+      <div className="hero-actions">
+        <Link className="primary-button" href="/notes/ai/rag/introduction">阅读 AI 专栏</Link>
+        <a className="secondary-button" href={site.github}>GitHub <ArrowUpRight size={16} aria-hidden /></a>
+      </div>
+    </section>
   </>;
 }
