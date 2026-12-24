@@ -1,16 +1,26 @@
 {
-  "title": "全栈备忘录",
+  "title": "全栈八股文",
+  "root": true,
   "pages": [
-    "---八股文备忘录---",
-    "introduction",
+    "---= 八股文备忘录 =---",
+    "[介绍](/notes/memo/introduction)",
     "exam-tutorial",
     "---Java---",
-    "java/basic",
-    "java/concurrent",
-    "java/jvm",
-    "java/msg-queue",
-    "java/spring",
-    "java/distributed-cache",
-    "java/mservie"
+    "[Java SE](/notes/memo/java/basic)",
+    "[并发编程](/notes/memo/java/concurrent)",
+    "[JVM 虚拟机](/notes/memo/java/jvm)",
+    "[MQ 消息队列](/notes/memo/java/msg-queue)",
+    "[Spring 框架](/notes/memo/java/spring)",
+    "[分布式缓存](/notes/memo/java/distributed-cache)",
+    "---[unpublished]搜索引擎---",
+    "---[unpublished]分布式事务---",
+    "[微服务 RPC](/notes/memo/java/mservie)",
+    "---[unpublished]系统设计---",
+    "---[unpublished]数据库---",
+    "---[unpublished]业务稳定性---",
+    "---[unpublished]海量数据处理---",
+    "---[unpublished]管理---",
+    "---[unpublished]设计模式---",
+    "---[unpublished]容器 K8S---"
   ]
 }

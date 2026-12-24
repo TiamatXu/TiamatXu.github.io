@@ -1,5 +1,6 @@
 {
   "title": "热点观察",
+  "root": true,
   "pages": [
     "---热点观察---",
     "hot-ai-projects"

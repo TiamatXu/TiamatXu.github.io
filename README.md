@@ -27,7 +27,7 @@ pnpm build
 
 - `src/app/(site)/`：首页、关于作者、关于本站、BashBuilder 和贡献图项目，使用独立 React 页面，共用站点导航与页脚。
 - `content/docs/**/*.mdx`：文章。`index.mdx` 对应目录入口，其余文件对应 `/notes/目录/文件名`。
-- `content/docs/**/meta.json`：文档顺序与侧栏分组。
+- `content/docs/**/meta.json` 用 `root: true` 划分独立栏目，左栏和翻页只显示本栏文章。没有独立目录的文章保留本页目录。
 - `src/components/`：React 首页、导航、Giscus、贡献图、图标与 BashBuilder。
 - `src/lib/site.ts`：原站顶栏名称、顺序和菜单层级；首页、独立页面和文章使用同一套导航。
 - `src/lib/standalone-pages.ts`：独立页面的地址、正文与原始元数据记录。
@@ -76,7 +76,9 @@ pnpm fetch-contributions
 
 ## 迁移记录
 
-60 份原始页面保留为 55 篇 MDX 文章和 5 个独立 React 页面；加上新增笔记入口，共 56 个 MDX 和 5 个独立页面。正文、图片、代码和元数据均保留，贡献图教程及示例更新为 React/Node/MDX。`tasks/migration-baseline.json` 和 `tasks/migration-adaptations.json` 保存逐篇校验基线与明确改写。独立页面继续逐项核对原始正文和元数据，不再通过 MDX 或文档布局渲染。
+60 份原始页面保留为 55 篇 MDX 文章和 5 个独立 React 页面。首页目录由顶栏配置生成，不另设笔记汇总页。正文、图片、代码和元数据均保留，贡献图教程及示例更新为 React/Node/MDX。`tasks/migration-baseline.json` 和 `tasks/migration-adaptations.json` 保存逐篇校验基线与明确改写。
+
+全栈八股文、Linux、RAG、Agent、热点观察、文档型网站和 TODO 各有独立目录。原站 Java 目录中未发布的 9 个标题以不可点击的文字显示，不参与翻页。Windows OS Bug、AI 应用核心知识、AI Coding Guide、贡献图教程、图标展示没有左栏。
 
 顶栏保持「BashBuilder、备忘录、AI 专栏、项目、关于」及原子菜单分组。「空列表」保留为不可点击的占位项。关于页面地址为 `/about/author`、`/about/website`；工具与项目地址为 `/bash-builder`、`/project/contribution-graph`。
 

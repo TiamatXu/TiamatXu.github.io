@@ -1,5 +1,6 @@
 {
   "title": "Agent 前沿",
+  "root": true,
   "pages": [
     "---Agent 前沿教程---",
     "introduction",
@@ -14,6 +15,6 @@
     "---架构专题---",
     "agent-harness",
     "agent-skills",
-    "codeact"
+    "[CodeAct 代码执行范式](/notes/ai/agent/codeact)"
   ]
 }

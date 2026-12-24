@@ -1,21 +1,22 @@
 {
-  "title": "RAG 检索增强生成",
+  "title": "RAG (检索增强生成)",
+  "root": true,
   "pages": [
     "---RAG 全览---",
     "introduction",
-    "indexing",
-    "retrieval",
-    "generation",
+    "[索引构建](/notes/ai/rag/indexing)",
+    "[检索](/notes/ai/rag/retrieval)",
+    "[生成](/notes/ai/rag/generation)",
     "---进阶优化---",
-    "query-optimization",
-    "routing-query-construction",
-    "indexing-optimization",
-    "sophisticated-rag",
+    "[查询优化](/notes/ai/rag/query-optimization)",
+    "[路由与查询构建](/notes/ai/rag/routing-query-construction)",
+    "[索引存储优化](/notes/ai/rag/indexing-optimization)",
+    "[高级 RAG 架构](/notes/ai/rag/sophisticated-rag)",
     "---工程实战---",
     "document-parsing",
     "chunking-in-practice",
     "retrieval-in-practice",
-    "retrieval-evaluation",
+    "[检索效果评估](/notes/ai/rag/retrieval-evaluation)",
     "---检索策略---",
     "vector-retrieval",
     "boolean-retrieval",
@@ -23,6 +24,6 @@
     "rule-based-retrieval",
     "multimodal-rag",
     "---效果评估---",
-    "evaluation"
+    "[评估指标与框架](/notes/ai/rag/evaluation)"
   ]
 }

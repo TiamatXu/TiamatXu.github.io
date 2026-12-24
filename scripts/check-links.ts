@@ -46,6 +46,11 @@ for (const path of filesIn('content/docs', '.json')) {
   const meta = JSON.parse(readFileSync(path, 'utf8'));
   for (const page of meta.pages ?? []) {
     if (typeof page !== 'string' || page.startsWith('---') || page === '...') continue;
+    const link = page.match(/^\[[^\]]+\]\(([^)]+)\)$/);
+    if (link) {
+      check(link[1], '/', path);
+      continue;
+    }
     const value = page.replace(/^!/, '');
     const dir = path.replace(/\/meta\.json$/, '');
     assert.ok(existsSync(`${dir}/${value}.mdx`) || existsSync(`${dir}/${value}/meta.json`), `${path}: missing sidebar entry ${page}`);

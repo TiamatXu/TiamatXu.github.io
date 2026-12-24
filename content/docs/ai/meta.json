@@ -1,8 +1,8 @@
 {
   "title": "AI 专栏",
   "pages": [
-    "agent",
     "rag",
+    "agent",
     "core-knowledge",
     "coding",
     "trends"

@@ -47,7 +47,7 @@ for (const entry of baseline.pages) {
 }
 
 const mdxFiles = filesIn('content/docs', '.mdx');
-assert.equal(mdxFiles.length + Object.keys(standalonePages).length, baseline.pages.length + 1, 'Unexpected page count (original pages plus notes index)');
+assert.equal(mdxFiles.length + Object.keys(standalonePages).length, baseline.pages.length, 'Unexpected page count');
 assert.equal(filesIn('content', '.md').length, 0, 'Site content still contains Markdown');
 for (const file of mdxFiles) assert.ok(!readMdx(file).data.page, `${file}: standalone page registered as an article`);
 assert.equal(filesIn('src/features/bash/commands', '.ts').length, baseline.commands.length, 'Command count changed');

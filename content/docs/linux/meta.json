@@ -1,9 +1,10 @@
 {
   "title": "Linux",
+  "root": true,
   "pages": [
     "---环境搭建---",
-    "zookeeper-docker-arrangement",
+    "[Docker-Zookeeper 集群编排](/notes/linux/zookeeper-docker-arrangement)",
     "---系统开荒---",
-    "global-zsh-configuration"
+    "[Zsh 全局配置](/notes/linux/global-zsh-configuration)"
   ]
 }

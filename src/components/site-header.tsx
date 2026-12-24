@@ -6,12 +6,12 @@ import { usePathname } from 'next/navigation';
 import { useTheme } from 'next-themes';
 import { useSearchContext } from 'fumadocs-ui/contexts/search';
 import { Github, Menu, Moon, Search, Sun, X } from 'lucide-react';
-import { navigation, site, type NavigationItem } from '@/lib/site';
+import { isActive, navigation, site, type NavigationItem } from '@/lib/site';
 
 function NavigationItems({ items, pathname }: { items: NavigationItem[]; pathname: string }) {
   return items.map(item => {
     if (item.items) return <div className="nav-group" key={item.text}><span className="nav-group-title">{item.text}</span><NavigationItems items={item.items} pathname={pathname} /></div>;
-    if (item.url) return <Link href={item.url} key={item.text} aria-current={pathname === item.url ? 'page' : undefined} target={item.url.startsWith('https://') ? '_blank' : undefined} rel={item.url.startsWith('https://') ? 'noopener noreferrer' : undefined}>{item.text}</Link>;
+    if (item.url) return <Link href={item.url} key={item.text} aria-current={pathname === item.url ? 'page' : isActive(item, pathname) ? 'location' : undefined} target={item.url.startsWith('https://') ? '_blank' : undefined} rel={item.url.startsWith('https://') ? 'noopener noreferrer' : undefined}>{item.text}</Link>;
     if (item.disabled) return <span className="nav-placeholder" aria-disabled="true" key={item.text}>{item.text}</span>;
     throw new Error(`导航项缺少链接或子菜单：${item.text}`);
   });
@@ -20,7 +20,7 @@ function NavigationItems({ items, pathname }: { items: NavigationItem[]; pathnam
 function Navigation({ pathname }: { pathname: string }) {
   return navigation.map(item => {
     if (!item.items) return <NavigationItems items={[item]} pathname={pathname} key={item.text} />;
-    const active = item.activePaths?.some(path => pathname === path || pathname.startsWith(path + '/'));
+    const active = isActive(item, pathname);
     return <details name="site-navigation" className="nav-dropdown" data-active={active} key={item.text}><summary>{item.text}</summary><div><NavigationItems items={item.items} pathname={pathname} /></div></details>;
   });
 }

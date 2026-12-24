@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { filesIn } from './content-utils';
+import { checkSection, sectionCount, sectionPageCount } from './check-sections';
 import { site } from '../src/lib/site';
 import { standalonePages } from '../src/lib/standalone-pages';
 
@@ -32,6 +33,7 @@ for (const route of routes) {
     if (route !== '/') assert.match(html, /data-page-kind="standalone"/, `${route}: missing standalone page content`);
   } else {
     assert.match(html, /id="nd-notebook-layout"/, `${route}: article lost its Fumadocs layout`);
+    checkSection(route, html);
   }
   assert.match(html, /aria-label="主导航"/, `${route}: shared site navigation missing`);
   const ids = new Set([...html.matchAll(/<[a-z][^>]*\bid="([^"]+)"[^>]*>/gi)].map(match => decode(match[1])));
@@ -82,7 +84,9 @@ const robotsResponse = await request('/robots.txt');
 assert.equal(robotsResponse.status, 200);
 assert.match(await robotsResponse.text(), new RegExp(`Sitemap: ${site.url.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}/sitemap.xml`));
 assert.equal((await request('/notes/__migration_missing__')).status, 404);
+assert.equal((await request('/notes')).status, 404);
 
 console.log(`PASS rendered: ${documents.size} pages, ${links} internal links, ${anchors} anchors, ${assets.size} local assets; all HTTP targets resolve.`);
 console.log(`PASS layouts: ${Object.keys(standalonePages).length} standalone React pages without document rails; ${routes.size - Object.keys(standalonePages).length} Fumadocs article/index pages; shared navigation on every page.`);
+console.log(`PASS sections: ${sectionCount} isolated directories, ${sectionPageCount} articles with scoped sidebars and pagination, ${routes.size - Object.keys(standalonePages).length - sectionPageCount} articles without either.`);
 console.log(`PASS endpoints: search ${searches.join(', ')}, sitemap ${sitemap.size} URLs, robots, missing-page 404.`);
