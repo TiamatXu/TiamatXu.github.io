@@ -1,18 +1,24 @@
 /* Palette and type from Ref-web master 7899039b6. */
 :root {
   --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji';
-  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
   --background: #f2f5f7;
   --foreground: #314957;
   --muted-foreground: #536774;
   --paper: #e8eff4;
   --sheet: #f9fbfc;
   --border: #c4d2dd;
+  --hairline: rgb(35 55 70 / .12);
+  --ground: var(--paper);
+  --reading-sheet: var(--background);
   --blue: #315f7d;
+  --blue-500: #3d6e91;
   --blue-soft: #dce9f3;
   --blue-mid: #6d9cbd;
   --copper: #ad6237;
   --gold: #94874e;
+  --teal: #326f79;
+  --teal-soft: #edf5f6;
   --color-fd-background: var(--background);
   --color-fd-foreground: var(--foreground);
   --color-fd-muted: #e4ebf0;
@@ -48,11 +54,16 @@
   --paper: #21384b;
   --sheet: #1d3244;
   --border: #3b5468;
+  --hairline: rgb(220 233 243 / .16);
+  --ground: var(--background);
+  --reading-sheet: var(--sheet);
   --blue: #96b9d1;
   --blue-soft: #122536;
   --blue-mid: #6d9cbd;
   --copper: #dfa17b;
   --gold: #c8b778;
+  --teal: #aad0d4;
+  --teal-soft: #1d353d;
   --color-fd-muted: #294255;
   --color-fd-secondary: #21384b;
   --color-fd-accent-foreground: #96b9d1;
@@ -66,5 +77,5 @@
   --contrib-2: #315f7d;
   --contrib-3: #6d9cbd;
   --contrib-4: #96b9d1;
-  --sheet-shadow: 0 1px 2px rgb(0 0 0 / .2), 0 16px 40px -16px rgb(0 0 0 / .35);
+  --sheet-shadow: 0 1px 2px rgb(0 0 0 / .5), 0 16px 40px -16px rgb(0 0 0 / .8);
 }
