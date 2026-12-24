@@ -4,7 +4,7 @@
 
 ## 本地运行
 
-需要 Node.js 22 或更新版本，以及 pnpm 10.27.0。
+需要 Node.js 22 或更新版本、pnpm 10.27.0 和 Git。标有 `lastUpdated: true` 的文章从 Git 提交记录读取更新时间。
 
 ```sh
 pnpm install --frozen-lockfile
@@ -21,7 +21,7 @@ pnpm check:links
 pnpm build
 ```
 
-生产预览运行时，还可执行 `pnpm check:rendered`，检查所有页面实际渲染的站内链接、锚点、资源、搜索、sitemap 和 robots。
+生产预览运行时，执行 `pnpm check:rendered`，检查从首页到每个页面的路径、规范网址、锚点、资源、搜索结果、sitemap 和 robots。
 
 ## 内容与组件
 
@@ -32,7 +32,7 @@ pnpm build
 - `src/lib/site.ts`：原站顶栏名称、顺序和菜单层级；首页、独立页面和文章使用同一套导航。
 - `src/lib/standalone-pages.ts`：独立页面的地址、正文与原始元数据记录。
 - `src/features/bash/`：218 个命令模块及解析逻辑。
-- `src/styles/tokens.css`：参考站点的蓝灰、铜、金色与字体配置。
+- `src/styles/tokens.css` 定义参考站点的两套配色与字体，`src/styles/home.css` 控制首页布局。
 - `public/`：图片与静态资源。
 
 正文使用 Fumadocs 的 `Callout`、`Accordions` / `Accordion`、`Tabs` / `Tab`。组件在 `src/mdx-components.tsx` 注册。代码示例放在代码围栏中；正文里的字面 `{`、`<` 用实体或行内代码表达，HTML 属性遵循 React 的写法。
@@ -76,7 +76,7 @@ pnpm fetch-contributions
 
 ## 迁移记录
 
-60 份原始页面保留为 55 篇 MDX 文章和 5 个独立 React 页面。首页目录由顶栏配置生成，不另设笔记汇总页。正文、图片、代码和元数据均保留，贡献图教程及示例更新为 React/Node/MDX。`tasks/migration-baseline.json` 和 `tasks/migration-adaptations.json` 保存逐篇校验基线与明确改写。
+60 份原始页面保留为 55 篇 MDX 文章和 5 个独立 React 页面。首页目录沿用顶栏分组，「更多笔记」通往项目练习、热点观察、文档型网站和图标展示。原站 107 个代码示例中，103 个原样保留，贡献图教程的 4 个示例改为 React、Node 和 MDX。图标页直接导入 React 组件。`tasks/migration-baseline.json` 和 `tasks/migration-adaptations.json` 保存逐篇校验基线与明确改写。
 
 全栈八股文、Linux、RAG、Agent、热点观察、文档型网站和 TODO 各有独立目录。原站 Java 目录中未发布的 9 个标题以不可点击的文字显示，不参与翻页。Windows OS Bug、AI 应用核心知识、AI Coding Guide、贡献图教程、图标展示没有左栏。
 

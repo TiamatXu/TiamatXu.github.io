@@ -40,7 +40,8 @@ for (const route of routes) {
   }
   assert.match(html, /aria-label="主导航"/, `${route}: shared site navigation missing`);
   const canonical = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
-  assert.equal(canonical, new URL(route, site.url).href, `${route}: incorrect canonical URL`);
+  assert.ok(canonical, `${route}: missing canonical URL`);
+  assert.equal(new URL(canonical).href, new URL(route, site.url).href, `${route}: incorrect canonical URL`);
   assert.equal(html.match(/<h1\b/g)?.length, 1, `${route}: expected one page title`);
   if (route === '/notes/memo/introduction') {
     assert.match(html, /最后更新于/);
