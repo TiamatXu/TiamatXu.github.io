@@ -24,5 +24,10 @@
         "sha256": "cc01cd579a9aca9e2d1615f6e4a5354bd6527a4a7ea0aa8ec4e6f1a197acbfce"
       }
     ]
+  },
+  "content/docs/showcase/icons.mdx": {
+    "purpose": "Use the actual React icon component path in the showcase and import it directly from MDX.",
+    "proseSha256": "b41507e5e0fcb3bead7230074bba605f009171b3e24750861ab77fe0f3385542",
+    "codes": []
   }
 }

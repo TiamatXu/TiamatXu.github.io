@@ -55,4 +55,4 @@ for (const entry of baseline.commands) assert.equal(sha256(readFileSync(entry.pa
 for (const entry of baseline.assets) assert.equal(sha256(readFileSync(entry.path)), entry.sha256, `${entry.path}: asset changed`);
 console.log(`PASS content: ${baseline.pages.length}/${baseline.pages.length} original pages, ${mdxFiles.length} MDX articles/indexes, ${Object.keys(standalonePages).length} standalone React pages, ${blocks} code blocks, ${containers} containers, ${images} image references.`);
 console.log(`PASS fidelity: prose, metadata, code, images; ${baseline.commands.length} command modules and ${baseline.assets.length} original assets unchanged.`);
-console.log('Documented adaptation: contribution guide and four examples converted to React/Node/MDX; all other original content unchanged.');
+console.log('Documented adaptations: contribution guide and four examples converted to React/Node/MDX; icon showcase points to its React source.');

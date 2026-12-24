@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { structure } from 'fumadocs-core/mdx-plugins';
 import { initAdvancedSearch } from 'fumadocs-core/search/server';
-import { assertReactContent, codeFingerprints, parseContent, proseFingerprint } from '../scripts/content-utils';
+import { assertReactContent, codeFingerprints, parseContent, proseFingerprint, readMdx, walk } from '../scripts/content-utils';
 
 test('Fumadocs indexes bold and italic article text without recursion', () => {
   const data = structure('正文 **粗体** 和 *斜体*。');
@@ -45,4 +45,24 @@ test('invalid MDX and leftover Vue setup markup are rejected explicitly', () => 
 test('nested React containers parse without hiding the inner content', () => {
   const tree = parseContent('<Callout type="warning" title="警告">\n\n外层内容\n\n<Accordions>\n<Accordion title="详情">\n\n内层内容\n\n</Accordion>\n</Accordions>\n\n</Callout>').tree;
   assert.equal(proseFingerprint(tree), proseFingerprint(parseContent('外层内容\n\n内层内容').tree));
+});
+
+test('both Java code groups retain their original tab labels and examples', () => {
+  const groups: string[][] = [];
+  walk(readMdx('content/docs/memo/java/basic.mdx').tree, node => {
+    if (node.name !== 'Tabs') return;
+    const items = node.attributes?.find(attr => attr.name === 'items')?.value;
+    assert.ok(items && typeof items === 'object' && 'value' in items && typeof items.value === 'string');
+    const labels = node.children?.map(tab => {
+      assert.equal(tab.name, 'Tab');
+      assert.deepEqual(tab.children?.map(child => [child.type, child.lang]), [['code', 'java']]);
+      const label = tab.attributes?.find(attr => attr.name === 'value')?.value;
+      assert.ok(typeof label === 'string');
+      return label;
+    });
+    assert.deepEqual(JSON.parse(items.value), labels);
+    assert.ok(labels);
+    groups.push(labels);
+  });
+  assert.deepEqual(groups, [['LinkedListNode', 'RedBlackTreeNode'], ['JDK Proxy', 'CGLIB']]);
 });
