@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { allCommands, bashGroups } from '../src/features/bash/data';
+import { allCommands, bashGroups, filterCommandGroups } from '../src/features/bash/data';
 import { generateExplanation, matchCommandNames, matchOptions, matchSubcommandNames, parseCommand } from '../src/features/bash/builder';
 
 test('all 218 original commands appear exactly once in the category browser', () => {
@@ -15,6 +15,14 @@ test('command, flag and subcommand suggestions preserve existing data', () => {
   assert.ok(matchOptions(ls.options!, '-l', []).some((option) => option.flag === '-l'));
   const git = allCommands.find((command) => command.name === 'git')!;
   assert.ok(matchSubcommandNames('sta', git.subcommands!).some((command) => command.name === 'status'));
+});
+
+test('the category browser finds mixed-case commands and Chinese descriptions', () => {
+  for (const query of ['zkCli.sh', 'zkcli.sh', 'ZKCLI.SH -server']) {
+    const matches = filterCommandGroups(query).flatMap(group => group.commands);
+    assert.deepEqual(matches.map(command => command.name), ['zkCli.sh']);
+  }
+  assert.ok(filterCommandGroups('权限').some(group => group.commands.some(command => command.name === 'chmod')));
 });
 
 test('parsing and explanation retain positional arguments and macOS warnings', () => {

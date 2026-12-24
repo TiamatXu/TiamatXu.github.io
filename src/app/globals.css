@@ -126,6 +126,9 @@ html:has(#mobile-navigation[open]) { overflow: hidden; }
 .prose { font-size: .9375rem; line-height: 1.85; }
 .prose h2 { margin-top: 2.4em; font-size: 1.5rem; }
 .prose h3 { margin-top: 2em; font-size: 1.2rem; }
+#nd-page .prose > :is(h2, h3):first-child { margin-top: .75rem; }
+#nd-page :is(h1, h2, h3) { text-wrap: balance; }
+#nd-page .prose :not(pre) > code { overflow-wrap: anywhere; }
 .prose a:not([data-card]) { text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--blue-500) 45%, transparent); text-decoration-thickness: 1.5px; text-underline-offset: 3.5px; transition: text-decoration-color .3s; }
 .prose a:not([data-card]):hover { opacity: 1; text-decoration-color: var(--blue-500); }
 .prose blockquote { border-inline-start: 2px solid var(--blue-mid); background: var(--paper); border-radius: 0 10px 10px 0; padding: .875em 1.25em; font-style: normal; font-weight: 400; }

@@ -458,3 +458,14 @@ const categories: Record<string, string> = {
 export const bashGroups = Object.entries(categories).map(([categoryEn, category]) => ({
   categoryEn, category, commands: allCommands.filter(command => command.category === categoryEn).sort((a, b) => a.name.localeCompare(b.name)),
 })).filter(group => group.commands.length > 0);
+
+export function filterCommandGroups(input: string) {
+  const needle = input.trim().split(/\s+/)[0].toLowerCase();
+  if (!needle) return bashGroups;
+  return bashGroups.map(group => ({
+    ...group,
+    commands: group.commands.filter(command =>
+      command.name.toLowerCase().includes(needle) || command.desc.toLowerCase().includes(needle)
+    ),
+  })).filter(group => group.commands.length > 0);
+}

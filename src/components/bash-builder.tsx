@@ -1,7 +1,7 @@
 'use client';
 
-import { useMemo, useRef, useState } from 'react';
-import { allCommands, bashGroups } from '@/features/bash/data';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { allCommands, filterCommandGroups } from '@/features/bash/data';
 import { generateExplanation, matchCommandNames, matchOptions, matchSubcommandNames, parseCommand } from '@/features/bash/builder';
 
 const systems: Record<string, string> = { ubuntu: 'Ubuntu', centos: 'CentOS', bsd: 'macOS' };
@@ -21,8 +21,13 @@ export function BashBuilder() {
     : needsSubcommand
       ? matchSubcommandNames(fragment, parsed.command.subcommands!).map(command => ({ name: command.name, desc: command.desc, kind: 'subcommand' }))
       : matchOptions(activeOptions, fragment, parsed.selectedOptions).map(option => ({ name: option.flag, desc: `${option.long ? option.long + '：' : ''}${option.desc}`, kind: 'option' }));
-  const needle = query.trim().split(/\s+/)[0].toLowerCase();
-  const groups = bashGroups.map(group => ({ ...group, commands: group.commands.filter(command => command.name.includes(needle) || command.desc.toLowerCase().includes(needle)) })).filter(group => group.commands.length);
+  const groups = filterCommandGroups(query);
+
+  useEffect(() => {
+    if (!copied) return;
+    const timeout = window.setTimeout(() => setCopied(false), 2000);
+    return () => window.clearTimeout(timeout);
+  }, [copied]);
 
   function update(value: string) { setQuery(value); setError(''); setCopied(false); setOpen(!!value.trim()); }
   function select(name: string, kind: string) {
@@ -38,7 +43,7 @@ export function BashBuilder() {
   }
   async function copy() {
     try { await navigator.clipboard.writeText(query.trim()); setCopied(true); setError(''); }
-    catch (cause) { setError(`复制失败：${cause instanceof Error ? cause.message : String(cause)}`); }
+    catch (cause) { setCopied(false); setError(`复制失败：${cause instanceof Error ? cause.message : String(cause)}`); }
   }
 
   return <div className="bash-builder not-prose">

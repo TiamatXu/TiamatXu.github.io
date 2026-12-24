@@ -17,4 +17,4 @@
 .contribution-legend { display: flex; gap: 4px; align-items: center; margin-left: auto; }
 .contribution-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; }
 .contribution-legend span { padding: 0 4px; }
-.contribution-tooltip { position: fixed; z-index: 70; transform: translate(-50%, calc(-100% - 8px)); pointer-events: none; background: var(--foreground); color: var(--background); padding: 6px 10px; font-size: 11px; border-radius: 6px; white-space: nowrap; }
+.contribution-tooltip { position: fixed; z-index: 70; transform: translateX(-50%); pointer-events: none; background: var(--foreground); color: var(--background); padding: 6px 10px; font-size: 11px; border-radius: 6px; white-space: nowrap; }
