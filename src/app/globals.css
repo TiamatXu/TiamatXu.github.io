@@ -36,10 +36,9 @@ code, pre { font-family: var(--font-mono); }
   transition-timing-function: cubic-bezier(.22, 1, .36, 1);
 }
 .site-header[data-floating='true'] .site-nav {
-  border-color: var(--hairline); box-shadow: 0 1px 2px rgb(35 55 70 / .04), 0 8px 24px -8px rgb(35 55 70 / .16);
-  background: rgb(255 255 255 / .85); backdrop-filter: blur(12px);
+  border-color: var(--hairline); box-shadow: var(--sheet-shadow);
+  background: color-mix(in srgb, var(--background) 85%, transparent); backdrop-filter: blur(12px);
 }
-.dark .site-header[data-floating='true'] .site-nav { background: rgb(23 23 23 / .85); box-shadow: 0 1px 2px #0008, 0 8px 24px -8px #000c; }
 .site-header[data-layout='site'][data-floating='true'] .site-nav {
   max-width: 56rem; height: 56px; margin-top: 12px; padding: 0 20px; gap: .75rem;
 }

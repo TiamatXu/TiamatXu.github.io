@@ -41,7 +41,7 @@ function ReadingPaths({ lang }: Props) {
     <div className="series-grid">
       {series.map(({ name, slug, question, questionEn, steps }) => (
         <section key={slug}>
-          <h3><Link href={localized(`/notes/ai/${slug}/introduction`, lang)}>{name} <ArrowUpRight size={20} aria-hidden /></Link></h3>
+          <h3><Link href={localized(`/notes/ai/${slug}/introduction`, lang)}>{name}</Link></h3>
           <p>{en ? questionEn : question}</p>
           <ol>
             {steps.map(({ title, titleEn, path, icon: Icon }, index) => (
@@ -57,7 +57,7 @@ function ReadingPaths({ lang }: Props) {
   </section>;
 }
 
-function Directory({ lang }: Props) {
+function MoreNotes({ lang }: Props) {
   const en = lang === 'en';
   const moreNotes = [
     ['todo/1-distributed-task-scheduling', 'Project exercises'], ['ai/trends/hot-ai-projects', 'AI trends'],
@@ -68,24 +68,24 @@ function Directory({ lang }: Props) {
     return { url: page.url, title: en ? title : page.data.title };
   });
 
-  return <section id="sitemap" className="home-directory">
-    <div className="home-section">
-      <h2>{en ? 'Directory' : '站点目录'}</h2>
-      <div className="directory-grid">
-        {directoryGroups(lang).map(group => <section key={group.text}>
-          <h3>{group.text}</h3>
-          <ul>{group.items.map(item => <li key={item.text}>
-            {item.url === null ? <span aria-disabled="true">{item.text}</span> :
-              <Link href={item.url}>{item.text}<ArrowUpRight size={14} aria-hidden /></Link>}
-          </li>)}</ul>
-        </section>)}
-      </div>
-      <section className="more-notes">
-        <h3>{en ? 'More notes' : '更多笔记'}</h3>
-        <ul>{moreNotes.map(page => <li key={page.url}>
-          <Link href={page.url}>{page.title}<ArrowUpRight size={14} aria-hidden /></Link>
+  return <nav className="more-notes" aria-label={en ? 'More notes' : '更多笔记'}>
+    <h3>{en ? 'More notes' : '更多笔记'}</h3>
+    {moreNotes.map(page => <Link key={page.url} href={page.url}>{page.title}</Link>)}
+  </nav>;
+}
+
+function Directory({ lang }: Props) {
+  return <section id="sitemap" className="home-directory" aria-label={lang === 'en' ? 'Directory' : '站点目录'}>
+    <div className="directory-grid">
+      {directoryGroups(lang).map(group => <section key={group.text}>
+        <h3>{group.text}</h3>
+        <ul>{group.items.map(item => <li key={item.text}>
+          {item.url === null ? <span aria-disabled="true">{item.text}</span>
+            : item.url.startsWith('https://')
+              ? <a href={item.url} target="_blank" rel="noopener noreferrer">{item.text}<ArrowUpRight size={14} aria-hidden /></a>
+              : <Link href={item.url}>{item.text}</Link>}
         </li>)}</ul>
-      </section>
+      </section>)}
     </div>
   </section>;
 }
@@ -108,7 +108,7 @@ export function Home({ lang }: Props) {
         )}</ul>
         <div className="hero-actions">
           <Link className="primary-button" href="#sitemap">{en ? 'Start reading' : '开始阅读'}</Link>
-          <Link className="secondary-button" href={localized('/project/contribution-graph', lang)}>{en ? 'View projects' : '看看项目'} <ArrowUpRight size={16} aria-hidden /></Link>
+          <Link className="secondary-button" href={localized('/project/contribution-graph', lang)}>{en ? 'View projects' : '看看项目'}</Link>
         </div>
         <p className="hero-proof">
           <span><strong>{pages.length}</strong>{en ? ' articles' : ' 篇文章'}</span>
@@ -140,6 +140,7 @@ export function Home({ lang }: Props) {
         <Link href={localized('/notes/linux/zookeeper-docker-arrangement', lang)}><Server aria-hidden /><h3>Linux</h3><p>{en ? 'Run ZooKeeper clusters with Docker and configure Zsh and Oh My Zsh.' : '用 Docker 编排 ZooKeeper 集群，配置 Zsh 和 Oh My Zsh。'}</p></Link>
         <Link href={localized('/bash-builder', lang)} prefetch={false}><Terminal aria-hidden /><h3>BashBuilder</h3><p>{en ? 'Build commands and check support on Ubuntu, CentOS and macOS.' : '补全和解释命令，查看 Ubuntu、CentOS 与 macOS 支持情况。'}</p></Link>
       </div>
+      <MoreNotes lang={lang} />
     </section>
     <Directory lang={lang} />
     <section className="closing-panel">
