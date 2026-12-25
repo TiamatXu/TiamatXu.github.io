@@ -7,7 +7,6 @@ import { alternates } from '@/lib/i18n';
 import { site } from '@/lib/site';
 import { getMDXComponents } from '@/mdx-components';
 import { OutlineGradient, SectionFooter } from '@/components/docs-layout';
-import { ArticleSections } from '@/components/article-sections';
 import { Comments } from '@/components/giscus';
 
 type Props = { params: Promise<{ lang: string; slug?: string[] }> };
@@ -31,7 +30,6 @@ export default async function Page({ params }: Props) {
     tableOfContent={{ enabled: showOutline, header: <OutlineGradient />, list: { className: 'article-outline' } }}
     tableOfContentPopover={{ enabled: showOutline, list: { className: 'article-outline' } }}
   >
-    <ArticleSections standalone />
     {untranslated && <aside className="translation-notice" role="note">
       <strong>This page has no English version yet</strong>
       <p>The original Chinese text is shown below.</p>

@@ -1,6 +1,5 @@
 'use client';
 
-import type { ReactNode } from 'react';
 import { usePathname } from 'fumadocs-core/framework';
 import { flattenTree } from 'fumadocs-core/page-tree';
 import { useTreeContext } from 'fumadocs-ui/contexts/tree';
@@ -25,10 +24,9 @@ const topics: Record<string, [LucideIcon, string, string]> = {
   showcase: [LayoutGrid, '站点图标一览', 'Site icons'],
 };
 
-export function ArticleSections({ standalone = false, children }: { standalone?: boolean; children?: ReactNode }) {
-  const { full, root } = useTreeContext();
+export function ArticleSections() {
+  const { full } = useTreeContext();
   const pathname = usePathname();
-  if (standalone !== (root === full)) return null;
   const { lang } = splitPath(pathname);
   const en = lang === 'en';
   const section = menuFor(lang).find(item => isActive(item, pathname));
@@ -54,10 +52,9 @@ export function ArticleSections({ standalone = false, children }: { standalone?:
       description: en ? enDescription : zhDescription };
   }) : [];
 
-  return <div className={standalone ? 'article-tools' : 'section-tools'}>
+  return <div className="section-tools">
     {options.length > 0 && <SidebarTabsDropdown options={options} className="section-select"
       aria-label={en ? 'Switch section' : '切换目录'} />}
-    {children}
     <FullSearchTrigger aria-label={en ? 'Search' : '搜索文章'} />
   </div>;
 }

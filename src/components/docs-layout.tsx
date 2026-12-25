@@ -23,9 +23,13 @@ function useHasSection() {
 
 function DocsHeader() {
   const hasSection = useHasSection();
-  return <SiteHeader variant="docs" sidebarActions={hasSection &&
+  const { collapsed, mode } = useSidebar();
+  const { locale } = useI18n();
+  return <SiteHeader variant="docs" sidebarActions={hasSection && <>
     <SidebarTrigger className="docs-sidebar-open"><PanelLeft size={18} /></SidebarTrigger>
-  } />;
+    {mode === 'full' && !collapsed && <SidebarCollapseTrigger className="docs-sidebar-collapse"
+      aria-label={locale === 'en' ? 'Collapse sidebar' : '收起侧栏'}><PanelLeft size={18} /></SidebarCollapseTrigger>}
+  </>} />;
 }
 
 function SectionLabel({ item }: { item: Separator }) {
@@ -38,13 +42,10 @@ function SectionSidebar(props: SidebarProps) {
   const { locale } = useI18n();
   if (!useHasSection()) return null;
 
-  const toggle = mode === 'full' && <SidebarCollapseTrigger className="docs-sidebar-collapse" aria-label={collapsed
-    ? (locale === 'en' ? 'Show sidebar' : '展开侧栏')
-    : (locale === 'en' ? 'Collapse sidebar' : '收起侧栏')}><PanelLeft size={18} /></SidebarCollapseTrigger>;
   return <>
-    <Sidebar {...props} banner={<ArticleSections>{toggle}</ArticleSections>} components={{ Separator: SectionLabel }} />
+    <Sidebar {...props} banner={<ArticleSections />} components={{ Separator: SectionLabel }} />
     {mode === 'full' && collapsed && <div className="docs-sidebar-panel">
-      {toggle}
+      <SidebarCollapseTrigger aria-label={locale === 'en' ? 'Show sidebar' : '展开侧栏'}><PanelLeft size={18} /></SidebarCollapseTrigger>
       <SearchTrigger />
     </div>}
   </>;
