@@ -4,7 +4,7 @@ import { DocsBody, DocsDescription, DocsPage, DocsTitle, EditOnGitHub, PageLastU
 import { source } from '@/lib/source';
 import { site } from '@/lib/site';
 import { getMDXComponents } from '@/mdx-components';
-import { SectionFooter } from '@/components/docs-layout';
+import { OutlineGradient, SectionFooter } from '@/components/docs-layout';
 import { Comments } from '@/components/giscus';
 
 type Props = { params: Promise<{ slug?: string[] }> };
@@ -22,8 +22,8 @@ export default async function Page({ params }: Props) {
     slots={{ footer: SectionFooter }}
     footer={{ enabled: page.data.footer !== false, 'aria-label': '栏目翻页' }}
     breadcrumb={{ enabled: false }}
-    tableOfContent={{ enabled: showOutline }}
-    tableOfContentPopover={{ enabled: showOutline }}
+    tableOfContent={{ enabled: showOutline, header: <OutlineGradient />, list: { className: 'article-outline' } }}
+    tableOfContentPopover={{ enabled: showOutline, list: { className: 'article-outline' } }}
   >
     <DocsTitle>{page.data.title}</DocsTitle>
     {page.data.description && <DocsDescription>{page.data.description}</DocsDescription>}

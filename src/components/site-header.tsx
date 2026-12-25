@@ -100,12 +100,11 @@ export function SiteHeader({ variant = 'site', sidebarActions }: { variant?: 'si
   const pathname = usePathname();
   const [floating, setFloating] = useState(false);
   useEffect(() => {
-    if (variant !== 'site') return;
     const onScroll = () => setFloating(window.scrollY > 24);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
-  }, [variant]);
+  }, []);
 
   return (
     <header id={variant === 'docs' ? 'nd-subnav' : undefined} className="site-header" data-layout={variant} data-floating={floating}>
