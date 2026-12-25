@@ -33,7 +33,7 @@
   right: -9rem;
   bottom: -12rem;
   transform: rotate(-16deg);
-  mask: url('/logo.png') center / contain no-repeat;
+  mask: url('/tiamat.svg') center / contain no-repeat;
   background: linear-gradient(124deg, #fff9, transparent 48%, #fff8 48.3%, #96b9d14d 76%, #fff9), var(--spectrum);
   opacity: .48;
 }
@@ -101,6 +101,7 @@
   .topic-track, .topic-track > div { width: auto; flex-wrap: wrap; justify-content: center; gap: 1rem 2rem; padding: 0; }
   .topic-track [aria-hidden='true'] { display: none; }
   .hero-actions a:hover { transform: none; }
+  .hero-monument { mask-image: url('/tiamat-static.svg'); }
 }
 .home-section { max-width: 75rem; margin: auto; padding: clamp(3rem, 6vw, 6rem) 2rem; }
 .home-section > h2, .closing-panel > h2 { text-align: center; font-size: clamp(2.125rem, 3.5vw, 3rem); line-height: 1.1; text-wrap: balance; }

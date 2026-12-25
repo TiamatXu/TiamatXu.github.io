@@ -39,6 +39,9 @@ for (const route of routes) {
   const { path, lang } = splitPath(route);
   const standalone = Object.values(standalonePages).find(page => page.url === path);
   assert.ok(html.includes(`<html lang="${lang === 'en' ? 'en' : 'zh-CN'}"`), route);
+  assert.match(html, /<link rel="icon" href="\/tiamat\.svg" type="image\/svg\+xml"/, route);
+  assert.match(html, /<source [^>]*prefers-reduced-motion[^>]*tiamat-wordmark-static\.svg/, route);
+  assert.match(html, /<img src="\/tiamat-wordmark\.svg"[^>]*alt="Tiamat"/, route);
   const section = activeSection(route, lang);
   const crumb = html.match(/<a class="site-section" href="([^"]+)">([^<]+)<\/a>/);
   assert.deepEqual(crumb?.slice(1), section && [section.url, section.text], `${route}: incorrect section in header`);

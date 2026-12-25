@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Tiamat">
+ <title>Tiamat</title>
+ <style>@media (prefers-color-scheme:dark){#tide stop:nth-child(1){stop-color:#50F4CC}#tide stop:nth-child(2){stop-color:#1DBFE1}#tide stop:nth-child(3){stop-color:#5F91FC}}</style>
+ <defs><linearGradient id="tide" x1=".72" y1="0" x2=".28" y2="1"><stop offset="0" stop-color="#14C8B0"/><stop offset="0.54" stop-color="#008CAE"/><stop offset="1" stop-color="#163E87"/></linearGradient></defs>
+ <path fill="url(#tide)" fill-rule="evenodd" d="M2 79Q10 45 48 33Q19 34 4 55Q11 30 43 21Q32 16 28 7C41 16 64 9 76 28L93 35Q95 45 85 51Q75 41 62 44Q70 46 74 55C50 40 34 70 61 73Q83 75.5 98 52C92 78 69 94 49 90C29 86 22 67 37 46Q14 65 28 87Q16 79 2 79ZM56 24Q64 36 73 32L68 28Z"/>
+</svg>

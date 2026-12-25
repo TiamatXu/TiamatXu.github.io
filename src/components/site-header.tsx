@@ -116,7 +116,12 @@ export function SiteHeader({ variant = 'site', sidebarActions }: { variant?: 'si
     <header id={variant === 'docs' ? 'nd-subnav' : undefined} className="site-header" data-layout={variant} data-floating={floating}>
       <div className="site-nav">
         <div className="site-brand">
-          <Link href={localized('/', lang)} className="site-wordmark"><img src="/logo.svg" width="28" height="28" alt="" />{site.name}</Link>
+          <Link href={localized('/', lang)} className="site-wordmark">
+            <picture>
+              <source media="(prefers-reduced-motion: reduce)" srcSet="/tiamat-wordmark-static.svg" />
+              <img src="/tiamat-wordmark.svg" width="110" height="32" alt="Tiamat" />
+            </picture>
+          </Link>
           {section && <><span aria-hidden>/</span><Link href={section.url} prefetch={section.url === pathname ? false : undefined} className="site-section">{section.text}</Link></>}
           {sidebarActions}
         </div>
