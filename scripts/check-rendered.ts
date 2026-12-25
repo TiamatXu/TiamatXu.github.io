@@ -153,6 +153,12 @@ assert.deepEqual(sitemap, new Set([...routes].map(route => new URL(route, site.u
 const robotsResponse = await request('/robots.txt');
 assert.equal(robotsResponse.status, 200);
 assert.match(await robotsResponse.text(), new RegExp(`Sitemap: ${site.url.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}/sitemap.xml`));
+const removedRoutes = baseline.pages.filter(page => page.removed)
+  .flatMap(page => i18n.languages.map(lang => localized(articleRoute(page.path), lang)));
+for (const route of removedRoutes) {
+  assert.equal((await request(route)).status, 404, `${route}: deleted article still served`);
+}
+console.log(`PASS removed: ${removedRoutes.length} former article URLs return 404.`);
 assert.equal((await request('/notes/__migration_missing__')).status, 404);
 assert.equal((await request('/notes')).status, 404);
 assert.equal((await request('/en/notes/__missing__')).status, 404);

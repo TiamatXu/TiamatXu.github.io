@@ -6,7 +6,7 @@ import { useTreeContext } from 'fumadocs-ui/contexts/tree';
 import { getSidebarTabs } from 'fumadocs-ui/components/sidebar/tabs';
 import { SidebarTabsDropdown } from 'fumadocs-ui/layouts/notebook/slots/sidebar';
 import { FullSearchTrigger } from 'fumadocs-ui/layouts/shared/slots/search-trigger';
-import { BookOpen, Bot, CodeXml, Database, FileText, LayoutGrid, Lightbulb, ListChecks, Monitor, Terminal, TrendingUp, type LucideIcon } from 'lucide-react';
+import { BookOpen, Bot, CodeXml, Database, Lightbulb, Monitor, Terminal, TrendingUp, type LucideIcon } from 'lucide-react';
 import { splitPath } from '@/lib/i18n';
 import { isActive, menuFor } from '@/lib/site';
 
@@ -19,9 +19,6 @@ const topics: Record<string, [LucideIcon, string, string]> = {
   memo: [BookOpen, 'Java、框架与分布式系统', 'Java, frameworks and distributed systems'],
   linux: [Terminal, '环境搭建与终端配置', 'Setup and shell configuration'],
   'windows-os-bug': [Monitor, '系统问题排查', 'Troubleshooting Windows'],
-  'doc-site': [FileText, '文档编写与部署', 'Writing and publishing docs'],
-  todo: [ListChecks, '项目练习与任务清单', 'Projects and tasks'],
-  showcase: [LayoutGrid, '站点图标一览', 'Site icons'],
 };
 
 export function ArticleSections() {
@@ -36,8 +33,7 @@ export function ArticleSections() {
   for (const page of flattenTree(full.children)) {
     if (!isActive(section, page.url) || tabs.some(tab => tab.urls?.has(page.url))) continue;
     const entry = section.items?.find(item => item.url === page.url);
-    const title = splitPath(page.url).path === '/notes/showcase/icons' ? (en ? 'Icon gallery' : '图标展示') : entry?.text ?? page.name;
-    tabs.push({ url: page.url, title });
+    tabs.push({ url: page.url, title: entry?.text ?? page.name });
   }
   const order = section.items?.map(item => item.url) ?? [];
   const position = (url: string) => order.includes(url) ? order.indexOf(url) : order.length;

@@ -803,6 +803,7 @@
     {
       "original": "docs/doc-site/vitepress-deployment-guide.md",
       "path": "content/docs/doc-site/vitepress-deployment-guide.mdx",
+      "removed": true,
       "metadata": {},
       "proseSha256": "23da92d0993a81a4d0df7663a382a094fb613e589a5be13c2eaeaa45eda8a186",
       "codes": [
@@ -1312,6 +1313,7 @@
     {
       "original": "docs/showcase/icons.md",
       "path": "content/docs/showcase/icons.mdx",
+      "removed": true,
       "metadata": {},
       "proseSha256": "05b4bec35fbd42e45037af43ee0b7955ed990b3fd03ededd514f5c8f415181e6",
       "codes": [],
@@ -1321,6 +1323,7 @@
     {
       "original": "docs/todo/1-distributed-task-scheduling.md",
       "path": "content/docs/todo/1-distributed-task-scheduling.mdx",
+      "removed": true,
       "metadata": {},
       "proseSha256": "59b58aa30718543c14258827fc7a8de3f21e1551fa74f8839571b8e3ad0adbc6",
       "codes": [],
@@ -1330,6 +1333,7 @@
     {
       "original": "docs/todo/2-real-time-data-processing.md",
       "path": "content/docs/todo/2-real-time-data-processing.mdx",
+      "removed": true,
       "metadata": {
         "outline": "deep"
       },
@@ -1341,6 +1345,7 @@
     {
       "original": "docs/todo/3-cross-language-recommendation-engine.md",
       "path": "content/docs/todo/3-cross-language-recommendation-engine.mdx",
+      "removed": true,
       "metadata": {},
       "proseSha256": "84b538c1594c0ccf90fe72dc7c93b67f9a71c981ae589cd09ffaa2153e407cba",
       "codes": [],
@@ -1350,6 +1355,7 @@
     {
       "original": "docs/todo/4-online-multiplayer-game-backend.md",
       "path": "content/docs/todo/4-online-multiplayer-game-backend.mdx",
+      "removed": true,
       "metadata": {},
       "proseSha256": "1bb871207818fdfb2df3b6d34d5069dbbeb742f8bd19602a817d2473680c0106",
       "codes": [],
@@ -1359,6 +1365,7 @@
     {
       "original": "docs/todo/5-cross-language-data-pipeline-task-center.md",
       "path": "content/docs/todo/5-cross-language-data-pipeline-task-center.mdx",
+      "removed": true,
       "metadata": {},
       "proseSha256": "38ed51f556074e45ad310c7afb8cdc85b657ef07b88ef91f47de437f005ec956",
       "codes": [],
@@ -1368,6 +1375,7 @@
     {
       "original": "docs/todo/reference.md",
       "path": "content/docs/todo/reference.mdx",
+      "removed": true,
       "metadata": {},
       "proseSha256": "64397ab74e4831693afd29a26a63bf084e7eb5456ceabc9d98bb8a7e24834aef",
       "codes": [],
@@ -1377,6 +1385,7 @@
     {
       "original": "docs/todo/todolists.md",
       "path": "content/docs/todo/todolists.mdx",
+      "removed": true,
       "metadata": {},
       "proseSha256": "d794988c5f6028a04aff65e7369b7ad1bdba698294f557f297c94f5ff57d2856",
       "codes": [],

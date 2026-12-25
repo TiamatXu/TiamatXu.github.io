@@ -1,8 +1,0 @@
-{
-  "title": "文档型网站",
-  "root": true,
-  "pages": [
-    "---文档型网站---",
-    "[VitePress 部署指南](/notes/doc-site/vitepress-deployment-guide)"
-  ]
-}

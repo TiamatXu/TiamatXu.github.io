@@ -33,7 +33,7 @@ pnpm build
 
 - `src/app/[lang]/(site)/`：首页、关于作者、关于本站、BashBuilder 和贡献图项目，使用独立 React 页面，共用站点导航与页脚。
 - `content/docs/**/*.mdx`：文章。`index.mdx` 对应目录入口，其余文件对应 `/notes/目录/文件名`。
-- `content/docs/**/meta.json` 用 `root: true` 划分独立栏目，左栏和翻页只显示本栏文章。没有独立目录的文章保留本页目录。
+- `content/docs/**/meta.json` 用 `root: true` 划分独立栏目，左栏和翻页只显示本栏文章。没有独立目录的文章保留本页大纲，省略目录切换和搜索。
 - `src/components/`：React 首页、导航、Giscus、贡献图、图标与 BashBuilder。
 - `src/lib/site.ts` 维护中英文顶栏、菜单层级与一级栏目归属，首页、独立页面和文章共用。
 - `src/lib/standalone-pages.ts`：独立页面的地址、正文与原始元数据记录。
@@ -82,15 +82,15 @@ pnpm fetch-contributions
 
 ## 迁移记录
 
-60 份原始页面保留为 55 篇 MDX 文章和 5 个独立 React 页面。首页目录沿用顶栏分组，「更多笔记」通往项目练习、热点观察、文档型网站和图标展示。原站 107 个代码示例中，103 个原样保留，贡献图教程的 4 个示例改为 React、Node 和 MDX。图标页直接导入 React 组件。`tasks/migration-baseline.json` 和 `tasks/migration-adaptations.json` 保存逐篇校验基线与明确改写。
+初次迁移共 60 份页面。按后续要求删除 9 篇后，现有 46 篇 MDX 文章和 5 个独立 React 页面。保留的 100 个代码示例中，96 个与原文一致，贡献图教程的 4 个示例已改为 React、Node 和 MDX。`tasks/migration-baseline.json` 保存原始校验基线并用 `removed` 标记已删除的文章，`tasks/migration-adaptations.json` 记录改写内容。
 
-全栈八股文、Linux、RAG、Agent、热点观察、文档型网站和 TODO 各有独立目录。原站 Java 目录中未发布的 9 个标题以不可点击的文字显示，不参与翻页。Windows OS Bug、AI 应用核心知识、AI Coding Guide、贡献图教程、图标展示没有左栏。
+全栈八股文、Linux、RAG、Agent 和热点观察各有独立目录。原站 Java 目录中未发布的 9 个标题以不可点击的文字显示，不参与翻页。Windows OS Bug、AI 应用核心知识、AI Coding Guide 和贡献图教程没有左栏。
 
 顶栏保持「BashBuilder、备忘录、AI 专栏、项目、关于」及原子菜单分组。「空列表」保留为不可点击的占位项。关于页面地址为 `/about/author`、`/about/website`；工具与项目地址为 `/bash-builder`、`/project/contribution-graph`。
 
 初次迁移记录见 `tasks/migration-plan.md`、`tasks/migration-validation.md`；导航和独立页面修正的验证见 `tasks/navigation-pages-validation.md`。
 
-现存 VitePress 文章属于历史内容，正文保留，但本站不包含 Vue 运行时或旧主题。根目录既有任务笔记是历史记录。
+本站不包含 Vue 运行时或旧主题。根目录既有任务笔记是历史记录。
 
 本轮仅完成本地迁移，未配置新闻、后端鉴权或部署，也未上线、切换域名或推送。过时的 GitHub Pages 工作流已移除；CI 只检查与构建。
 

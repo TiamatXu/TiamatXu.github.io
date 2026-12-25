@@ -8,7 +8,13 @@ import adaptations from '../tasks/migration-adaptations.json';
 let blocks = 0;
 let images = 0;
 let containers = 0;
+let removed = 0;
 for (const entry of baseline.pages) {
+  if (entry.removed) {
+    assert.ok(!existsSync(entry.path), `${entry.path}: deleted page still present`);
+    removed++;
+    continue;
+  }
   const standalone = Object.values(standalonePages).find(page => page.originalContent === entry.path);
   if (standalone) {
     assert.ok(existsSync(standalone.file), `${entry.path}: missing standalone React route`);
@@ -68,12 +74,13 @@ for (const file of englishFiles) {
   assert.deepEqual(structure(english.tree), structure(readMdx(original).tree), file);
 }
 console.log(`PASS translations: ${englishFiles.length} English articles retain links, images, code blocks and containers.`);
-assert.equal(mdxFiles.length + Object.keys(standalonePages).length, baseline.pages.length, 'Unexpected page count');
+const retained = mdxFiles.length + Object.keys(standalonePages).length;
+assert.equal(retained + removed, baseline.pages.length, 'Unexpected page count');
 assert.equal(filesIn('content', '.md').length, 0, 'Site content still contains Markdown');
 for (const file of mdxFiles) assert.ok(!readMdx(file).data.page, `${file}: standalone page registered as an article`);
 assert.equal(filesIn('src/features/bash/commands', '.ts').length, baseline.commands.length, 'Command count changed');
 for (const entry of baseline.commands) assert.equal(sha256(readFileSync(entry.path)), entry.sha256, `${entry.path}: command data changed`);
 for (const entry of baseline.assets) assert.equal(sha256(readFileSync(entry.path)), entry.sha256, `${entry.path}: asset changed`);
-console.log(`PASS content: ${baseline.pages.length}/${baseline.pages.length} original pages, ${mdxFiles.length} MDX articles/indexes, ${Object.keys(standalonePages).length} standalone React pages, ${blocks} code blocks, ${containers} containers, ${images} image references.`);
+console.log(`PASS content: ${retained}/${baseline.pages.length} original pages retained, ${removed} intentionally removed, ${mdxFiles.length} MDX articles/indexes, ${Object.keys(standalonePages).length} standalone React pages, ${blocks} code blocks, ${containers} containers, ${images} image references.`);
 console.log(`PASS fidelity: prose, metadata, code, images; ${baseline.commands.length} command definitions and ${baseline.assets.length} original assets unchanged.`);
-console.log('Documented adaptations: contribution guide and four examples converted to React/Node/MDX; icon showcase points to its React source.');
+console.log('Documented adaptations: contribution guide and four examples converted to React/Node/MDX.');

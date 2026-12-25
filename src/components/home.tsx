@@ -59,18 +59,12 @@ function ReadingPaths({ lang }: Props) {
 
 function MoreNotes({ lang }: Props) {
   const en = lang === 'en';
-  const moreNotes = [
-    ['todo/1-distributed-task-scheduling', 'Project exercises'], ['ai/trends/hot-ai-projects', 'AI trends'],
-    ['doc-site/vitepress-deployment-guide', 'Documentation sites'], ['showcase/icons', 'Icon gallery'],
-  ].map(([path, title]) => {
-    const page = source.getPage(path.split('/'), lang);
-    if (!page) throw new Error(`首页目录缺少文章：${path}`);
-    return { url: page.url, title: en ? title : page.data.title };
-  });
+  const page = source.getPage(['ai', 'trends', 'hot-ai-projects'], lang);
+  if (!page) throw new Error('首页目录缺少文章：ai/trends/hot-ai-projects');
 
   return <nav className="more-notes" aria-label={en ? 'More notes' : '更多笔记'}>
     <h3>{en ? 'More notes' : '更多笔记'}</h3>
-    {moreNotes.map(page => <Link key={page.url} href={page.url}>{page.title}</Link>)}
+    <Link href={page.url}>{en ? 'AI trends' : page.data.title}</Link>
   </nav>;
 }
 

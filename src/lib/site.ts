@@ -21,7 +21,7 @@ export interface NavigationItem {
 export const navigation: NavigationItem[] = [
   // The single-segment tool URL can be prefetched as a [lang] homepage after a locale switch.
   { text: 'BashBuilder', url: '/bash-builder', prefetch: false },
-  { text: '备忘录', en: 'Notes', activePaths: ['/notes/memo', '/notes/linux', '/notes/windows-os-bug', '/notes/doc-site', '/notes/todo', '/notes/showcase'], items: [
+  { text: '备忘录', en: 'Notes', activePaths: ['/notes/memo', '/notes/linux', '/notes/windows-os-bug'], items: [
     { text: '全栈八股文', en: 'Full-stack interviews', url: '/notes/memo/introduction', activePaths: ['/notes/memo'] },
     { text: 'Linux', url: '/notes/linux/zookeeper-docker-arrangement', activePaths: ['/notes/linux'] },
     { text: 'Windows OS Bug', url: '/notes/windows-os-bug/bug' },

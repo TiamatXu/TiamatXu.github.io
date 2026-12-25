@@ -4,7 +4,7 @@ import { getSlugs } from 'fumadocs-core/source';
 import { localized, splitPath } from '../src/lib/i18n';
 import { filesIn } from './content-utils';
 
-const directories = ['memo', 'linux', 'ai/rag', 'ai/agent', 'ai/trends', 'doc-site', 'todo'];
+const directories = ['memo', 'linux', 'ai/rag', 'ai/agent', 'ai/trends'];
 const sections = directories.map(directory => {
   const prefix = '/notes/' + directory + '/';
   const meta = JSON.parse(readFileSync(`content/docs/${directory}/meta.json`, 'utf8'));

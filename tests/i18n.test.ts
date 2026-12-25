@@ -24,7 +24,7 @@ test('wordmark links to the current top-level section in each language', () => {
     ['/notes/ai/trends/hot-ai-projects', 'AI 专栏', 'AI'],
     ['/notes/ai/rag/introduction', 'AI 专栏', 'AI'],
     ['/notes/memo/java/basic', '备忘录', 'Notes'],
-    ['/notes/todo/reference', '备忘录', 'Notes'],
+    ['/notes/windows-os-bug/bug', '备忘录', 'Notes'],
     ['/notes/project/contribution-graph/guide', '项目', 'Projects'],
     ['/project/contribution-graph', '项目', 'Projects'],
     ['/about/author', '关于', 'About'],
