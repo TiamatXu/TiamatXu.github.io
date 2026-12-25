@@ -1,0 +1,20 @@
+{
+  "title": "AI Agents",
+  "root": true,
+  "pages": [
+    "---Agent fundamentals---",
+    "introduction",
+    "[ReAct and planning](/notes/ai/agent/react-planning)",
+    "[Tool use](/notes/ai/agent/tool-use)",
+    "[Model Context Protocol](/notes/ai/agent/mcp)",
+    "[Context engineering](/notes/ai/agent/context-engineering)",
+    "[Memory](/notes/ai/agent/memory)",
+    "[Multi-agent orchestration](/notes/ai/agent/multi-agent)",
+    "[Evaluation and observability](/notes/ai/agent/evaluation-observability)",
+    "[Safety and guardrails](/notes/ai/agent/safety-guardrails)",
+    "---Architecture---",
+    "[Agent Harness](/notes/ai/agent/agent-harness)",
+    "[Agent Skills](/notes/ai/agent/agent-skills)",
+    "[CodeAct](/notes/ai/agent/codeact)"
+  ]
+}

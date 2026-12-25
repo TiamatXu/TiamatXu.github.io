@@ -1,0 +1,58 @@
+---
+title: Introduction
+---
+
+> **Retrieval-augmented generation (RAG)** finds evidence in an external knowledge base before generating an answer. The language model receives both the question and the retrieved facts, so it can ground its answer in the evidence.
+
+## Why use RAG?
+
+A language model working alone has three limitations.
+
+| Limitation | What happens | How RAG helps |
+|:---|:---|:---|
+| Knowledge cutoff | The model misses events after training | Query a knowledge base that stays up to date |
+| Hallucination | The model confidently invents facts | Constrain the answer with evidence |
+| Gaps in private knowledge | The model lacks internal documents and business data | Index private sources |
+
+**Retraining** costs too much to keep up with frequent changes. **Fine-tuning** works best for teaching skills and style. With RAG, you update the knowledge base and can trace each claim back to a source.
+
+## How it works
+
+RAG has an offline phase and an online phase.
+
+```text
+Offline (indexing)  Sources → Clean → Chunk → Embed → Store
+Online (query)      Question → (Optimize query) → Retrieve → Rerank → Build prompt → Generate → Postprocess
+```
+
+1. [Indexing](/notes/ai/rag/indexing) splits PDFs, database records and web pages into coherent chunks and indexes them.
+2. [Retrieval](/notes/ai/rag/retrieval) selects the top K results for the question. Production systems typically combine hybrid search and reranking.
+3. [Generation](/notes/ai/rag/generation) combines the question and the evidence in a prompt. The model drafts an answer and cites its sources.
+
+## How the architecture evolved
+
+- **Naive RAG** splits documents into chunks, retrieves vectors and generates text. It is easy to set up, but retrieval quality often suffers.
+- **Advanced RAG** adds [query optimization](/notes/ai/rag/query-optimization) and [routing](/notes/ai/rag/routing-query-construction) before retrieval, hybrid search during retrieval and reranking afterward. This is the baseline for production systems.
+- **Modular or agentic RAG** lets the model decide whether to retrieve, what to look for and whether it has enough evidence. It can correct its own mistakes. See [advanced RAG architectures](/notes/ai/rag/sophisticated-rag).
+
+> In 2026, the usual advice is to get hybrid search and reranking working reliably before adding agents. Orchestrating agents on top of unreliable retrieval is a common and expensive mistake.
+
+## Reading order
+
+1. Start with [indexing](/notes/ai/rag/indexing), [retrieval](/notes/ai/rag/retrieval) and [generation](/notes/ai/rag/generation).
+2. Improve results with [query optimization](/notes/ai/rag/query-optimization), [routing and query construction](/notes/ai/rag/routing-query-construction), [index storage](/notes/ai/rag/indexing-optimization) and [advanced RAG](/notes/ai/rag/sophisticated-rag).
+3. Explore [vector search](/notes/ai/rag/vector-retrieval), [Boolean search](/notes/ai/rag/boolean-retrieval), [knowledge graphs](/notes/ai/rag/knowledge-graph-retrieval), [rule-based filtering](/notes/ai/rag/rule-based-retrieval) and [multimodal RAG](/notes/ai/rag/multimodal-rag).
+4. Check quality with [evaluation metrics and frameworks](/notes/ai/rag/evaluation).
+
+<Accordions>
+<Accordion title="An example from corporate finance">
+
+A financial assistant indexes annual reports, policy documents and financial databases. Someone asks, “How did the share of spending on R&D change last year?” The system retrieves the relevant sections of the annual reports. The model answers from those passages and cites page numbers so the reader can verify the figures. A model alone lacks access to that evidence. We will return to this example throughout the series.
+
+</Accordion>
+</Accordions>
+
+## References
+
+- [Original RAG paper (Lewis et al., 2020)](https://arxiv.org/abs/2005.11401)
+- [Retrieval-Augmented Generation for LLMs: A Survey](https://arxiv.org/abs/2312.10997)

@@ -1,0 +1,29 @@
+{
+  "title": "Retrieval-augmented generation",
+  "root": true,
+  "pages": [
+    "---RAG overview---",
+    "introduction",
+    "[Indexing](/notes/ai/rag/indexing)",
+    "[Retrieval](/notes/ai/rag/retrieval)",
+    "[Generation](/notes/ai/rag/generation)",
+    "---Optimization---",
+    "[Query optimization](/notes/ai/rag/query-optimization)",
+    "[Routing and query construction](/notes/ai/rag/routing-query-construction)",
+    "[Index storage](/notes/ai/rag/indexing-optimization)",
+    "[Advanced RAG](/notes/ai/rag/sophisticated-rag)",
+    "---Engineering---",
+    "[Document parsing](/notes/ai/rag/document-parsing)",
+    "[Chunking in practice](/notes/ai/rag/chunking-in-practice)",
+    "[Retrieval in practice](/notes/ai/rag/retrieval-in-practice)",
+    "[Evaluating retrieval](/notes/ai/rag/retrieval-evaluation)",
+    "---Retrieval strategies---",
+    "[Vector search](/notes/ai/rag/vector-retrieval)",
+    "[Boolean search](/notes/ai/rag/boolean-retrieval)",
+    "[Knowledge graphs](/notes/ai/rag/knowledge-graph-retrieval)",
+    "[Rule-based filtering](/notes/ai/rag/rule-based-retrieval)",
+    "[Multimodal RAG](/notes/ai/rag/multimodal-rag)",
+    "---Evaluation---",
+    "[Metrics and frameworks](/notes/ai/rag/evaluation)"
+  ]
+}

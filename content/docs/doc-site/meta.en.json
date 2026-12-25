@@ -1,0 +1,8 @@
+{
+  "title": "Documentation sites",
+  "root": true,
+  "pages": [
+    "---Documentation sites---",
+    "[Deploying VitePress](/notes/doc-site/vitepress-deployment-guide)"
+  ]
+}

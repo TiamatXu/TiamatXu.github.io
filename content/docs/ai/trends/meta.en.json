@@ -1,0 +1,8 @@
+{
+  "title": "AI trends",
+  "root": true,
+  "pages": [
+    "---AI trends---",
+    "[Recent AI projects and concepts](/notes/ai/trends/hot-ai-projects)"
+  ]
+}

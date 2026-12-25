@@ -7,7 +7,7 @@ import { filesIn, parseContent, readMdx, walk } from './content-utils';
 
 const paths = filesIn('content/docs', '.mdx');
 const routes = new Map(paths.map((path) => {
-  const url = '/notes/' + path.replace(/^content\/docs\//, '').replace(/\.mdx$/, '').replace(/(^|\/)index$/, '');
+  const url = (path.endsWith('.en.mdx') ? '/en/notes/' : '/notes/') + path.replace(/^content\/docs\//, '').replace(/(?:\.en)?\.mdx$/, '').replace(/(^|\/)index$/, '');
   return [url.replace(/\/$/, '') || '/', { path, ...readMdx(path) }];
 }));
 for (const page of Object.values(standalonePages)) routes.set(page.url, { path: page.file, ...parseContent(page.body) });
@@ -52,9 +52,9 @@ for (const path of filesIn('content/docs', '.json')) {
       continue;
     }
     const value = page.replace(/^!/, '');
-    const dir = path.replace(/\/meta\.json$/, '');
+    const dir = path.replace(/\/meta(?:\.en)?\.json$/, '');
     assert.ok(existsSync(`${dir}/${value}.mdx`) || existsSync(`${dir}/${value}/meta.json`), `${path}: missing sidebar entry ${page}`);
   }
 }
 assert.deepEqual(errors, [], errors.join('\n'));
-console.log(`PASS links: ${routes.size} routes, ${links} internal links/navigation entries, ${images} local images; all targets and anchors resolve.`);
+console.log(`PASS links: ${routes.size} source pages, ${links} internal links/navigation entries, ${images} local images; all targets and anchors resolve.`);

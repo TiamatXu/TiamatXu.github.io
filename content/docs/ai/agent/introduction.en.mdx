@@ -1,0 +1,76 @@
+---
+title: Introduction
+---
+
+> An **agent** uses a language model to plan, call tools, observe results and decide what to do next until it reaches a goal. The model chooses each step at runtime.
+
+## Workflow vs agent
+
+| Dimension | Workflow | Agent |
+|:---|:---|:---|
+| Execution path | Fixed in code | Chosen by the model at runtime |
+| Best fit | Tasks with known, enumerable steps | Open-ended tasks with unpredictable steps |
+| Predictability | ✅ High | ⚠️ Low, requires guardrails |
+| Cost | Low and stable | Higher and variable, depending on the number of iterations |
+
+> **Use a workflow when it solves the problem.** Autonomy adds cost and reduces control. It pays off when you cannot determine the steps in advance.
+
+## Core components
+
+A production agent has four parts.
+
+1. **Model** — a language model reasons about the task and decides what to do next.
+2. **Tools** — the agent can search, read and write files, call APIs and execute code.
+3. **Memory** — short-term conversation context and persistent knowledge let the agent work beyond a single context window.
+4. **Orchestration** — the runtime drives the reasoning, action and observation loop, with stopping conditions and guardrails.
+
+## The basic loop
+
+```text
+User goal
+   ↓
+┌─→ Reason   Assess the situation and choose the next step
+│      ↓
+│   Act      Call a tool
+│      ↓
+│   Observe  Read the tool's response
+│      ↓
+└── More to do? Repeat. ──→ Done? Return the answer.
+```
+
+This is the [ReAct pattern](/notes/ai/agent/react-planning), the basis of almost every agent framework.
+
+## The agent stack in 2026
+
+- **Protocols** — MCP (Model Context Protocol) standardizes tool access. A2A handles communication between agents.
+- **Frameworks** — LangGraph models orchestration as a state graph. Other options include the OpenAI Agents SDK, Pydantic AI for type safety and CrewAI for multi-role teams.
+- **Context** — context engineering has taken the central role once held by prompt engineering. Memory is now a core component.
+- **Operations** — teams set up trace-level observability with tools such as LangSmith or Braintrust and establish evaluation benchmarks before launch.
+
+<Accordions>
+<Accordion title="A simple agent at work">
+
+“Check tomorrow’s weather in Beijing. If it will rain, add a reminder to my calendar to bring an umbrella.”
+
+The agent calls the weather tool, sees rain in the forecast and decides to update the calendar. It uses the calendar tool to create a reminder, checks that the operation succeeded and reports back. The agent chose the steps as it went.
+
+</Accordion>
+</Accordions>
+
+## Articles in this series
+
+1. [ReAct and planning](/notes/ai/agent/react-planning) covers how agents reason.
+2. [Tool use](/notes/ai/agent/tool-use) explains how they act.
+3. [MCP](/notes/ai/agent/mcp) standardizes access to tools.
+4. [Context engineering](/notes/ai/agent/context-engineering) manages what the agent pays attention to.
+5. [Memory](/notes/ai/agent/memory) preserves knowledge across sessions.
+6. [Multi-agent orchestration](/notes/ai/agent/multi-agent) moves from a single agent to collaboration.
+7. [Evaluation and observability](/notes/ai/agent/evaluation-observability) helps take a demo into production.
+8. [Safety and guardrails](/notes/ai/agent/safety-guardrails) sets limits on autonomy.
+
+Architecture topics from the first half of 2026 include [Agent Harness](/notes/ai/agent/agent-harness), [Agent Skills](/notes/ai/agent/agent-skills) and [CodeAct](/notes/ai/agent/codeact).
+
+## References
+
+- [Building Effective Agents, Anthropic](https://www.anthropic.com/research/building-effective-agents)
+- [A Practical Guide to Building Agents, OpenAI](https://platform.openai.com/docs/guides/agents)

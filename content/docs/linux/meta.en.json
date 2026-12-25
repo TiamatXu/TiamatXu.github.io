@@ -1,0 +1,10 @@
+{
+  "title": "Linux",
+  "root": true,
+  "pages": [
+    "---Setup---",
+    "[ZooKeeper with Docker](/notes/linux/zookeeper-docker-arrangement)",
+    "---Shell configuration---",
+    "[Global Zsh configuration](/notes/linux/global-zsh-configuration)"
+  ]
+}

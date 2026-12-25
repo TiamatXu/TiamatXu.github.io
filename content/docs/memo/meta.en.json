@@ -1,0 +1,26 @@
+{
+  "title": "Full-stack interviews",
+  "root": true,
+  "pages": [
+    "---Interview notes---",
+    "[Introduction](/notes/memo/introduction)",
+    "[Written tests](/notes/memo/exam-tutorial)",
+    "---Java---",
+    "[Java SE](/notes/memo/java/basic)",
+    "[Concurrency](/notes/memo/java/concurrent)",
+    "[JVM](/notes/memo/java/jvm)",
+    "[Message queues](/notes/memo/java/msg-queue)",
+    "[Spring](/notes/memo/java/spring)",
+    "[Distributed caching](/notes/memo/java/distributed-cache)",
+    "---[unpublished]Search engines---",
+    "---[unpublished]Distributed transactions---",
+    "[Microservices and RPC](/notes/memo/java/mservie)",
+    "---[unpublished]System design---",
+    "---[unpublished]Databases---",
+    "---[unpublished]Reliability---",
+    "---[unpublished]Large-scale data processing---",
+    "---[unpublished]Management---",
+    "---[unpublished]Design patterns---",
+    "---[unpublished]Containers and Kubernetes---"
+  ]
+}

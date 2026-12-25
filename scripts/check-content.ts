@@ -46,7 +46,28 @@ for (const entry of baseline.pages) {
   images += imageUrls.length;
 }
 
-const mdxFiles = filesIn('content/docs', '.mdx');
+const allFiles = filesIn('content/docs', '.mdx');
+const mdxFiles = allFiles.filter(path => !path.endsWith('.en.mdx'));
+const englishFiles = allFiles.filter(path => path.endsWith('.en.mdx'));
+for (const file of englishFiles) {
+  const original = file.replace(/\.en\.mdx$/, '.mdx');
+  assert.ok(mdxFiles.includes(original), `${file}: translation has no source document`);
+  const english = readMdx(file);
+  assertReactContent(english.tree, file);
+  assert.ok(english.data.title && !english.data.page, file);
+  const structure = (tree: ContentNode) => {
+    const items: string[] = [];
+    walk(tree, node => {
+      if (node.type === 'link') items.push(node.url!);
+      if (node.type === 'code') items.push('code:' + node.lang);
+      if (node.name === 'img') items.push(String(node.attributes?.find(attr => attr.name === 'src')?.value));
+      if (node.name && ['Accordion', 'Tabs', 'Callout'].includes(node.name)) items.push(node.name);
+    });
+    return items;
+  };
+  assert.deepEqual(structure(english.tree), structure(readMdx(original).tree), file);
+}
+console.log(`PASS translations: ${englishFiles.length} English articles retain links, images, code blocks and containers.`);
 assert.equal(mdxFiles.length + Object.keys(standalonePages).length, baseline.pages.length, 'Unexpected page count');
 assert.equal(filesIn('content', '.md').length, 0, 'Site content still contains Markdown');
 for (const file of mdxFiles) assert.ok(!readMdx(file).data.page, `${file}: standalone page registered as an article`);
