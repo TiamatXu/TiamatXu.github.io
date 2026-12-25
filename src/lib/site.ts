@@ -1,5 +1,8 @@
+import { localized, type Locale } from './i18n';
+
 export const site = {
   name: 'Tiamat Xu', title: 'Tiamat Xu 个人网站',
+  descriptionEn: 'A full-stack developer’s notes on what I learn and build.',
   description: '一个全栈开发者的个人网站，记录我所学与实践。',
   url: 'https://tiamatxu.github.io', github: 'https://github.com/TiamatXu',
   repository: 'https://github.com/TiamatXu/TiamatXu.github.io', createdAt: '2025-12-25',
@@ -7,6 +10,7 @@ export const site = {
 
 export interface NavigationItem {
   text: string;
+  en?: string;
   url?: string;
   items?: NavigationItem[];
   disabled?: true;
@@ -15,28 +19,28 @@ export interface NavigationItem {
 
 export const navigation: NavigationItem[] = [
   { text: 'BashBuilder', url: '/bash-builder' },
-  { text: '备忘录', activePaths: ['/notes/memo', '/notes/linux', '/notes/windows-os-bug', '/notes/doc-site', '/notes/todo', '/notes/showcase'], items: [
-    { text: '全栈八股文', url: '/notes/memo/introduction', activePaths: ['/notes/memo'] },
+  { text: '备忘录', en: 'Notes', activePaths: ['/notes/memo', '/notes/linux', '/notes/windows-os-bug', '/notes/doc-site', '/notes/todo', '/notes/showcase'], items: [
+    { text: '全栈八股文', en: 'Full-stack interviews', url: '/notes/memo/introduction', activePaths: ['/notes/memo'] },
     { text: 'Linux', url: '/notes/linux/zookeeper-docker-arrangement', activePaths: ['/notes/linux'] },
     { text: 'Windows OS Bug', url: '/notes/windows-os-bug/bug' },
   ] },
-  { text: 'AI 专栏', activePaths: ['/notes/ai'], items: [
-    { text: 'RAG (检索增强生成)', url: '/notes/ai/rag/introduction', activePaths: ['/notes/ai/rag'] },
-    { text: 'Agent 前沿', url: '/notes/ai/agent/introduction', activePaths: ['/notes/ai/agent'] },
-    { text: 'AI 应用核心知识', url: '/notes/ai/core-knowledge' },
+  { text: 'AI 专栏', en: 'AI', activePaths: ['/notes/ai'], items: [
+    { text: 'RAG (检索增强生成)', en: 'RAG (Retrieval-Augmented Generation)', url: '/notes/ai/rag/introduction', activePaths: ['/notes/ai/rag'] },
+    { text: 'Agent 前沿', en: 'AI Agents', url: '/notes/ai/agent/introduction', activePaths: ['/notes/ai/agent'] },
+    { text: 'AI 应用核心知识', en: 'AI fundamentals', url: '/notes/ai/core-knowledge' },
     { text: 'AI Coding Guide', url: '/notes/ai/coding/claude-code-guide' },
   ] },
-  { text: '项目', activePaths: ['/project', '/notes/project'], items: [
+  { text: '项目', en: 'Projects', activePaths: ['/project', '/notes/project'], items: [
     { text: 'Github', items: [
       { text: 'Personal HomePage', url: site.github },
       { text: 'This Site Repo', url: site.repository },
     ] },
-    { text: '开发项目', items: [{ text: '空列表', disabled: true }] },
-    { text: '其他', items: [{ text: 'Github 热力图组件', url: '/project/contribution-graph', activePaths: ['/notes/project/contribution-graph'] }] },
+    { text: '开发项目', en: 'Projects in development', items: [{ text: '空列表', en: 'No entries', disabled: true }] },
+    { text: '其他', en: 'Other', items: [{ text: 'Github 热力图组件', en: 'GitHub contribution graph', url: '/project/contribution-graph', activePaths: ['/notes/project/contribution-graph'] }] },
   ] },
-  { text: '关于', activePaths: ['/about'], items: [
-    { text: '关于本站', url: '/about/website' },
-    { text: '关于作者', url: '/about/author' },
+  { text: '关于', en: 'About', activePaths: ['/about'], items: [
+    { text: '关于本站', en: 'About this site', url: '/about/website' },
+    { text: '关于作者', en: 'About the author', url: '/about/author' },
   ] },
 ];
 
@@ -44,10 +48,30 @@ export function isActive(item: NavigationItem, pathname: string) {
   return item.url === pathname || item.activePaths?.some(path => pathname === path || pathname.startsWith(path + '/'));
 }
 
-export function directoryGroups() {
+export function menuFor(lang: Locale) {
+  function translate(item: NavigationItem): NavigationItem {
+    return {
+      ...item, text: item.en ?? item.text,
+      url: item.url && localized(item.url, lang),
+      activePaths: item.activePaths?.map(path => localized(path, lang)),
+      items: item.items?.map(translate),
+    };
+  }
+  return lang === 'zh' ? navigation : navigation.map(translate);
+}
+
+export function activeSection(pathname: string, lang: Locale) {
+  const item = menuFor(lang).find(group => isActive(group, pathname));
+  if (!item) return;
+  const first = navigationLinks([item]).find(entry => entry.url.startsWith('/'));
+  if (!first) throw new Error(`栏目缺少站内入口：${item.text}`);
+  return { text: item.text, url: first.url };
+}
+
+export function directoryGroups(lang: Locale = 'zh') {
   const groups: NavigationItem[] = [];
   const subgroups: NavigationItem[] = [];
-  for (const item of navigation) {
+  for (const item of menuFor(lang)) {
     if (!item.items) continue;
     if (item.items.every(child => child.items)) subgroups.push(...item.items);
     else groups.push(item);

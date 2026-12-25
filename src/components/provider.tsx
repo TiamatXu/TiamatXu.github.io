@@ -1,10 +1,14 @@
 'use client';
 
+import { useRouter } from 'next/navigation';
+import { i18n, localized, type Locale } from '@/lib/i18n';
 import { RootProvider } from 'fumadocs-ui/provider/next';
 import type { Translations } from 'fumadocs-ui/i18n';
 import type { ReactNode } from 'react';
 
 const translations = {
+  'Choose a language(language switcher)': '选择语言',
+  'Choose a language(language switcher)(aria-label)': '选择语言',
   'Search(search dialog)': '搜索文章',
   'Search(search trigger)': '搜索文章',
   'Close Search(search dialog)(aria-label)': '关闭搜索',
@@ -38,6 +42,15 @@ const translations = {
   'Options(aria-label)': '选项',
 } satisfies Partial<Translations>;
 
-export function Provider({ children }: { children: ReactNode }) {
-  return <RootProvider i18n={{ locale: 'zh-CN', translations }}>{children}</RootProvider>;
+export function Provider({ children, lang = 'zh' }: { children: ReactNode; lang?: Locale }) {
+  const router = useRouter();
+  return <RootProvider i18n={{
+    locale: lang, defaultLanguage: i18n.defaultLanguage, hideLocale: i18n.hideLocale,
+    locales: [{ locale: 'zh', name: '中文' }, { locale: 'en', name: 'English' }],
+    translations: lang === 'zh' ? translations : undefined,
+    onLocaleChange(value) {
+      if (value !== 'zh' && value !== 'en') throw new Error(`不支持的语言：${value}`);
+      router.push(localized(location.pathname + location.search + location.hash, value));
+    },
+  }}>{children}</RootProvider>;
 }

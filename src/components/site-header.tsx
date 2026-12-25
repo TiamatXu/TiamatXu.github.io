@@ -5,8 +5,10 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { usePathname } from 'next/navigation';
 import { FullSearchTrigger, SearchTrigger } from 'fumadocs-ui/layouts/shared/slots/search-trigger';
 import { ThemeSwitch } from 'fumadocs-ui/layouts/shared/slots/theme-switch';
-import { Github, Menu, X } from 'lucide-react';
-import { isActive, navigation, site, type NavigationItem } from '@/lib/site';
+import { LanguageSelect } from 'fumadocs-ui/layouts/shared/slots/language-select';
+import { localized, splitPath } from '@/lib/i18n';
+import { Github, Languages, Menu, X } from 'lucide-react';
+import { activeSection, isActive, menuFor, site, type NavigationItem } from '@/lib/site';
 
 function NavigationItems({ items, pathname }: { items: NavigationItem[]; pathname: string }) {
   return items.map(item => {
@@ -30,7 +32,7 @@ function NavigationItems({ items, pathname }: { items: NavigationItem[]; pathnam
 }
 
 function Navigation({ pathname }: { pathname: string }) {
-  return navigation.map(item => {
+  return menuFor(splitPath(pathname).lang).map(item => {
     if (!item.items) return <NavigationItems items={[item]} pathname={pathname} key={item.text} />;
     return (
       <details name="site-navigation" className="nav-dropdown" data-active={isActive(item, pathname)} key={item.text}>
@@ -60,7 +62,7 @@ function DesktopNavigation({ pathname }: { pathname: string }) {
   }, []);
 
   return (
-    <nav ref={nav} className="desktop-navigation" aria-label="主导航"
+    <nav ref={nav} className="desktop-navigation" aria-label={splitPath(pathname).lang === 'en' ? 'Main navigation' : '主导航'}
       onBlur={event => { if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) dismiss(); }}
       onKeyDown={event => { if (event.key === 'Escape') dismiss(true); }}
       onClick={event => { if ((event.target as Element).closest('a')) dismiss(); }}
@@ -71,14 +73,15 @@ function DesktopNavigation({ pathname }: { pathname: string }) {
 }
 
 function MobileNavigation({ pathname }: { pathname: string }) {
+  const en = splitPath(pathname).lang === 'en';
   const drawer = useRef<HTMLDialogElement>(null);
   const [open, setOpen] = useState(false);
   return <>
-    <button className="mobile-menu-toggle" aria-label="打开导航" aria-haspopup="dialog"
+    <button className="mobile-menu-toggle" aria-label={en ? 'Open menu' : '打开导航'} aria-haspopup="dialog"
       aria-expanded={open} aria-controls="mobile-navigation"
       onClick={() => { drawer.current?.showModal(); setOpen(true); }}
     ><Menu size={20} /></button>
-    <dialog id="mobile-navigation" ref={drawer} aria-label="网站导航"
+    <dialog id="mobile-navigation" ref={drawer} aria-label={en ? 'Site navigation' : '网站导航'}
       onClose={() => setOpen(false)}
       onClick={event => {
         if (event.target === event.currentTarget || (event.target as Element).closest('a')) drawer.current?.close();
@@ -86,11 +89,11 @@ function MobileNavigation({ pathname }: { pathname: string }) {
     >
       <div className="drawer-content">
         <div className="drawer-header">
-          <ThemeSwitch mode="light-dark-system" aria-label="主题" />
-          <button aria-label="关闭导航" onClick={() => drawer.current?.close()}><X size={20} /></button>
+          <ThemeSwitch mode="light-dark-system" aria-label={en ? 'Theme' : '主题'} />
+          <button aria-label={en ? 'Close menu' : '关闭导航'} onClick={() => drawer.current?.close()}><X size={20} /></button>
         </div>
-        {open && <nav className="mobile-navigation" aria-label="移动导航"><Navigation pathname={pathname} /></nav>}
-        <a className="drawer-github" href={site.github}><Github size={18} />GitHub 主页</a>
+        {open && <nav className="mobile-navigation" aria-label={en ? 'Mobile navigation' : '移动导航'}><Navigation pathname={pathname} /></nav>}
+        <a className="drawer-github" href={site.github}><Github size={18} />{en ? 'GitHub profile' : 'GitHub 主页'}</a>
       </div>
     </dialog>
   </>;
@@ -98,6 +101,9 @@ function MobileNavigation({ pathname }: { pathname: string }) {
 
 export function SiteHeader({ variant = 'site', sidebarActions }: { variant?: 'site' | 'docs'; sidebarActions?: ReactNode }) {
   const pathname = usePathname();
+  const { lang } = splitPath(pathname);
+  const en = lang === 'en';
+  const section = activeSection(pathname, lang);
   const [floating, setFloating] = useState(false);
   useEffect(() => {
     const onScroll = () => setFloating(window.scrollY > 24);
@@ -109,13 +115,17 @@ export function SiteHeader({ variant = 'site', sidebarActions }: { variant?: 'si
   return (
     <header id={variant === 'docs' ? 'nd-subnav' : undefined} className="site-header" data-layout={variant} data-floating={floating}>
       <div className="site-nav">
-        <Link href="/" className="site-wordmark"><img src="/logo.svg" width="28" height="28" alt="" />{site.name}</Link>
-        {variant === 'docs' && <FullSearchTrigger aria-label="搜索文章" />}
+        <div className="site-brand">
+          <Link href={localized('/', lang)} className="site-wordmark"><img src="/logo.svg" width="28" height="28" alt="" />{site.name}</Link>
+          {section && <><span aria-hidden>/</span><Link href={section.url} className="site-section">{section.text}</Link></>}
+        </div>
+        {variant === 'docs' && <FullSearchTrigger aria-label={en ? 'Search' : '搜索文章'} />}
         <DesktopNavigation key={pathname} pathname={pathname} />
         <div className="nav-actions">
           <SearchTrigger />
-          <a href={site.github} aria-label="GitHub 主页"><Github size={18} /></a>
-          <ThemeSwitch mode="light-dark-system" aria-label="主题" />
+          <a href={site.github} aria-label={en ? 'GitHub profile' : 'GitHub 主页'}><Github size={18} /></a>
+          <LanguageSelect className="language-select"><Languages size={18} /></LanguageSelect>
+          <ThemeSwitch mode="light-dark-system" aria-label={en ? 'Theme' : '主题'} />
           {sidebarActions}
           <MobileNavigation key={pathname} pathname={pathname} />
         </div>
