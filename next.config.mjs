@@ -3,9 +3,7 @@ import { createMDX } from 'fumadocs-mdx/next';
 const withMDX = createMDX();
 
 /** @type {import('next').NextConfig} */
-export default withMDX({
-  reactStrictMode: true,
-  experimental: { cpus: 1 },
+const serverRoutes = {
   async headers() {
     return [{
       source: '/giscus.css',
@@ -21,4 +19,12 @@ export default withMDX({
   async redirects() {
     return [{ source: '/zh/:path*', destination: '/:path*', permanent: false }];
   },
+};
+
+export default withMDX({
+  reactStrictMode: true,
+  experimental: { cpus: 1 },
+  ...(process.env.PAGES_BUILD === '1'
+    ? { output: 'export', images: { unoptimized: true } }
+    : serverRoutes),
 });

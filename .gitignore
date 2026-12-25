@@ -118,5 +118,6 @@ draft*.*
 
 # Next.js / Fumadocs
 .next/
+/out/
 .source/
 .pnpm-store/

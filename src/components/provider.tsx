@@ -66,7 +66,7 @@ const PageImage: Framework['Image'] = ({ src, alt, width, height, ...props }) =>
 export function Provider({ children, lang = 'zh' }: { children: ReactNode; lang?: Locale }) {
   const router = useRouter();
   return <FrameworkProvider usePathname={usePublicPathname} useParams={useParams} useRouter={useRouter} Link={PageLink} Image={PageImage}>
-    <RootProvider i18n={{
+    <RootProvider search={{ options: { type: 'static', api: '/api/search.json' } }} i18n={{
       locale: lang, defaultLanguage: i18n.defaultLanguage, hideLocale: i18n.hideLocale,
       locales: [{ locale: 'zh', name: '中文' }, { locale: 'en', name: 'English' }],
       translations: lang === 'zh' ? translations : undefined,

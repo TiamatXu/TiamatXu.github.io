@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { staticClient } from 'fumadocs-core/search/client/orama-static';
 import { filesIn } from './content-utils';
 import baseline from '../tasks/migration-baseline.json';
 import { checkSection, sectionCount, sectionPageCount } from './check-sections';
@@ -134,9 +135,8 @@ for (const asset of assets) {
 
 const searches: string[] = [];
 for (const lang of i18n.languages) for (const query of ['RAG', '检索']) {
-  const response = await request('/api/search?locale=' + lang + '&query=' + encodeURIComponent(query));
-  assert.equal(response.status, 200, `search ${query}: HTTP ${response.status}`);
-  const results = await response.json() as { url: string }[];
+  const client = staticClient({ from: new URL('/api/search.json', base).href, locale: lang });
+  const results = await client.search(query);
   assert.ok(Array.isArray(results) && results.length > 0, `search ${query}: no results`);
   for (const result of results) {
     const url = new URL(result.url, base);
@@ -162,7 +162,9 @@ console.log(`PASS removed: ${removedRoutes.length} former article URLs return 40
 assert.equal((await request('/notes/__migration_missing__')).status, 404);
 assert.equal((await request('/notes')).status, 404);
 assert.equal((await request('/en/notes/__missing__')).status, 404);
-assert.equal((await request('/zh/notes/ai/agent/introduction')).headers.get('location'), '/notes/ai/agent/introduction');
+const prefixed = await request('/zh/notes/ai/agent/introduction');
+if (process.env.PAGES_BUILD === '1') assert.equal(prefixed.status, 404);
+else assert.equal(prefixed.headers.get('location'), '/notes/ai/agent/introduction');
 
 console.log(`PASS rendered: ${documents.size} pages, ${links} internal links, ${anchors} anchors, ${assets.size} local assets; all HTTP targets resolve.`);
 console.log('PASS containers: Fumadocs accordions, code groups and callouts match each original article in both languages.');
