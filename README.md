@@ -92,7 +92,11 @@ pnpm fetch-contributions
 
 本站不包含 Vue 运行时或旧主题。根目录既有任务笔记是历史记录。
 
-本轮仅完成本地迁移，未配置新闻、后端鉴权或部署，也未上线、切换域名或推送。过时的 GitHub Pages 工作流已移除；CI 只检查与构建。
+## 部署
+
+`pnpm build:pages` 导出到 `out/`。中文页面使用无前缀地址，英文保留 `/en`，Fumadocs 在浏览器中搜索静态索引 `/api/search.json`。
+
+推送和拉取请求运行检查与构建。部署时在 GitHub Actions 的 **Site CI** 中选择 `master` 并点击 **Run workflow**，或执行 `gh workflow run ci.yml --ref master`。检查和静态构建通过后发布至 [GitHub Pages](https://tiamatxu.github.io/)。
 
 ## 许可
 

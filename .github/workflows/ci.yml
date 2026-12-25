@@ -1,10 +1,14 @@
 name: Site CI
 
 on:
+  workflow_dispatch:
   push:
     branches: [ master ]
   pull_request:
     branches: [ master ]
+
+permissions:
+  contents: read
 
 jobs:
   build:
@@ -12,6 +16,8 @@ jobs:
 
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: pnpm/action-setup@v2
         with:
           version: 10.27.0
@@ -24,6 +30,26 @@ jobs:
       - run: pnpm typecheck
       - run: pnpm check:content
       - run: pnpm check:links
-      - run: pnpm build
+      - name: Build site
+        run: pnpm ${{ github.event_name == 'workflow_dispatch' && 'build:pages' || 'build' }}
         env:
           NEXT_TELEMETRY_DISABLED: 1
+      - uses: actions/upload-pages-artifact@v4
+        if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/master'
+        with:
+          path: out
+
+  deploy:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/master'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    concurrency: github-pages
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
