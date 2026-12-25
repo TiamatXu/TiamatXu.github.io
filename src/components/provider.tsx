@@ -1,8 +1,11 @@
 'use client';
 
-import { useRouter } from 'next/navigation';
-import { i18n, localized, type Locale } from '@/lib/i18n';
-import { RootProvider } from 'fumadocs-ui/provider/next';
+import { useParams, usePathname, useRouter } from 'next/navigation';
+import Link from 'next/link';
+import Image from 'next/image';
+import { FrameworkProvider, type Framework } from 'fumadocs-core/framework';
+import { i18n, localized, splitPath, type Locale } from '@/lib/i18n';
+import { RootProvider } from 'fumadocs-ui/provider/base';
 import type { Translations } from 'fumadocs-ui/i18n';
 import type { ReactNode } from 'react';
 
@@ -42,15 +45,35 @@ const translations = {
   'Options(aria-label)': '选项',
 } satisfies Partial<Translations>;
 
+// Next prerenders /zh/… while readers and Fumadocs see the unprefixed URL.
+function usePublicPathname() {
+  const pathname = usePathname();
+  const { lang, path } = splitPath(pathname);
+  return lang === 'zh' ? path : pathname;
+}
+
+const PageLink: Framework['Link'] = ({ href, ...props }) => {
+  if (href === undefined) throw new Error('站内链接缺少 href');
+  return <Link {...props} href={href} />;
+};
+
+const PageImage: Framework['Image'] = ({ src, alt, width, height, ...props }) => {
+  if (!src || alt === undefined) throw new Error('图片缺少 src 或 alt');
+  return <Image {...props} src={src} alt={alt} width={width === undefined ? undefined : Number(width)}
+    height={height === undefined ? undefined : Number(height)} />;
+};
+
 export function Provider({ children, lang = 'zh' }: { children: ReactNode; lang?: Locale }) {
   const router = useRouter();
-  return <RootProvider i18n={{
-    locale: lang, defaultLanguage: i18n.defaultLanguage, hideLocale: i18n.hideLocale,
-    locales: [{ locale: 'zh', name: '中文' }, { locale: 'en', name: 'English' }],
-    translations: lang === 'zh' ? translations : undefined,
-    onLocaleChange(value) {
-      if (value !== 'zh' && value !== 'en') throw new Error(`不支持的语言：${value}`);
-      router.push(localized(location.pathname + location.search + location.hash, value));
-    },
-  }}>{children}</RootProvider>;
+  return <FrameworkProvider usePathname={usePublicPathname} useParams={useParams} useRouter={useRouter} Link={PageLink} Image={PageImage}>
+    <RootProvider i18n={{
+      locale: lang, defaultLanguage: i18n.defaultLanguage, hideLocale: i18n.hideLocale,
+      locales: [{ locale: 'zh', name: '中文' }, { locale: 'en', name: 'English' }],
+      translations: lang === 'zh' ? translations : undefined,
+      onLocaleChange(value) {
+        if (value !== 'zh' && value !== 'en') throw new Error(`不支持的语言：${value}`);
+        router.push(localized(location.pathname + location.search + location.hash, value));
+      },
+    }}>{children}</RootProvider>
+  </FrameworkProvider>;
 }

@@ -10,6 +10,8 @@ test('locale switching preserves page, query and anchor without changing externa
     assert.equal(localized(en, 'en'), en);
   }
   for (const url of ['https://github.com/TiamatXu', '//github.com/TiamatXu', '#section']) assert.equal(localized(url, 'en'), url);
+  assert.equal(localized('/zh/notes/ai/agent/introduction', 'zh'), '/notes/ai/agent/introduction');
+  assert.equal(localized('/zh', 'zh'), '/');
   assert.deepEqual(splitPath('/en/notes/memo'), { lang: 'en', path: '/notes/memo' });
   assert.deepEqual(splitPath('/engineering'), { lang: 'zh', path: '/engineering' });
 });

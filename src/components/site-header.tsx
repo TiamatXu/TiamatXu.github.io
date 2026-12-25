@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { usePathname } from 'next/navigation';
+import { usePathname } from 'fumadocs-core/framework';
 import { FullSearchTrigger, SearchTrigger } from 'fumadocs-ui/layouts/shared/slots/search-trigger';
 import { ThemeSwitch } from 'fumadocs-ui/layouts/shared/slots/theme-switch';
 import { LanguageSelect } from 'fumadocs-ui/layouts/shared/slots/language-select';
@@ -21,7 +21,7 @@ function NavigationItems({ items, pathname }: { items: NavigationItem[]; pathnam
     if (item.url) {
       const external = item.url.startsWith('https://');
       return <Link
-        key={item.text} href={item.url}
+        key={item.text} href={item.url} prefetch={item.prefetch}
         aria-current={pathname === item.url ? 'page' : isActive(item, pathname) ? 'location' : undefined}
         target={external ? '_blank' : undefined} rel={external ? 'noopener noreferrer' : undefined}
       >{item.text}</Link>;
@@ -117,7 +117,7 @@ export function SiteHeader({ variant = 'site', sidebarActions }: { variant?: 'si
       <div className="site-nav">
         <div className="site-brand">
           <Link href={localized('/', lang)} className="site-wordmark"><img src="/logo.svg" width="28" height="28" alt="" />{site.name}</Link>
-          {section && <><span aria-hidden>/</span><Link href={section.url} className="site-section">{section.text}</Link></>}
+          {section && <><span aria-hidden>/</span><Link href={section.url} prefetch={section.url === pathname ? false : undefined} className="site-section">{section.text}</Link></>}
         </div>
         {variant === 'docs' && <FullSearchTrigger aria-label={en ? 'Search' : '搜索文章'} />}
         <DesktopNavigation key={pathname} pathname={pathname} />

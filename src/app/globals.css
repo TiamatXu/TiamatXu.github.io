@@ -41,7 +41,7 @@ code, pre { font-family: var(--font-mono); }
 }
 .dark .site-header[data-floating='true'] .site-nav { background: rgb(23 23 23 / .85); box-shadow: 0 1px 2px #0008, 0 8px 24px -8px #000c; }
 .site-header[data-layout='site'][data-floating='true'] .site-nav {
-  max-width: min(56rem, 100% - 24px); height: 56px; margin-top: 12px; padding: 0 20px; gap: .75rem;
+  max-width: 56rem; height: 56px; margin-top: 12px; padding: 0 20px; gap: .75rem;
 }
 .site-header[data-layout='site'][data-floating='true'] .desktop-navigation { gap: 1rem; }
 .desktop-navigation { display: flex; align-items: center; gap: 1.5rem; font-size: .875rem; font-weight: 500; white-space: nowrap; }
@@ -83,7 +83,9 @@ html:has(#mobile-navigation[open]) { overflow: hidden; }
 .mobile-navigation > a, .mobile-navigation summary { display: flex; padding: 12px 8px; justify-content: space-between; font-size: 1.125rem; font-weight: 500; }
 .mobile-navigation .nav-dropdown > div { font-size: .92rem; padding: 0 .5rem .5rem; }
 #nd-subnav {
-  grid-area: header; height: var(--fd-header-height); top: var(--fd-docs-row-1); z-index: 30;
+  /* Keep the full-width header out of the notebook grid's intrinsic column sizing. */
+  grid-area: header; grid-column: 1 / -1; justify-self: center; width: min(100%, 97rem); contain: inline-size;
+  height: var(--fd-header-height); top: var(--fd-docs-row-1); z-index: 30;
   border-bottom: 1px solid var(--border); background: color-mix(in srgb, var(--ground) 85%, transparent);
   backdrop-filter: blur(8px); transition: background .5s, border-color .5s, backdrop-filter .5s;
 }
@@ -228,7 +230,6 @@ html:has(#mobile-navigation[open]) { overflow: hidden; }
   .feature-grid > :last-child { grid-column: 1 / -1; }
 }
 @media (max-width: 767px) {
-  .site-nav { height: 64px; margin-top: 20px; padding: 0 32px; }
   .site-wordmark { font-size: 1rem; }
   #nd-subnav .site-nav { padding: 0 16px; }
   .nav-actions > .docs-sidebar-open { display: grid; }
@@ -244,7 +245,8 @@ html:has(#mobile-navigation[open]) { overflow: hidden; }
   .bash-groups { grid-template-columns: 1fr; }
 }
 @media (max-width: 639px) {
-  #nd-subnav[data-floating='true'] .site-nav { max-width: calc(100% - 24px); }
+  .site-nav { height: 64px; margin-top: 20px; }
+  .site-header[data-layout='site'][data-floating='true'] .site-nav, #nd-subnav[data-floating='true'] .site-nav { max-width: calc(100% - 24px); }
   .site-nav, #nd-subnav .site-nav, .site-header[data-layout='site'][data-floating='true'] .site-nav { gap: .375rem; padding-inline: 12px; }
   .site-header[data-layout='site'][data-floating='false'] .site-nav { padding-inline: 24px; }
   .site-brand, .site-brand .site-wordmark { gap: .375rem; font-size: .9375rem; }

@@ -1,7 +1,7 @@
 'use client';
 
 import Giscus from '@giscus/react';
-import { usePathname } from 'next/navigation';
+import { usePathname } from 'fumadocs-core/framework';
 import { splitPath } from '@/lib/i18n';
 import { useTheme } from 'next-themes';
 

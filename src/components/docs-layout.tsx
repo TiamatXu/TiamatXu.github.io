@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
-import { usePathname } from 'next/navigation';
+import { usePathname } from 'fumadocs-core/framework';
 import { DocsLayout } from 'fumadocs-ui/layouts/notebook';
 import { flattenTree, getPageTreeRoots, type Item, type Root, type Separator } from 'fumadocs-core/page-tree';
 import { useTOC } from 'fumadocs-core/toc';

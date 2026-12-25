@@ -138,7 +138,7 @@ export function Home({ lang }: Props) {
       <div className="feature-grid">
         <Link href={localized('/notes/memo/introduction', lang)}><BookOpen aria-hidden /><h3>{en ? 'Full-stack interviews' : '全栈八股文'}</h3><p>{en ? 'Java basics, concurrency, frameworks and distributed systems.' : 'Java 基础、并发、框架与分布式系统。'}</p></Link>
         <Link href={localized('/notes/linux/zookeeper-docker-arrangement', lang)}><Server aria-hidden /><h3>Linux</h3><p>{en ? 'Run ZooKeeper clusters with Docker and configure Zsh and Oh My Zsh.' : '用 Docker 编排 ZooKeeper 集群，配置 Zsh 和 Oh My Zsh。'}</p></Link>
-        <Link href={localized('/bash-builder', lang)}><Terminal aria-hidden /><h3>BashBuilder</h3><p>{en ? 'Build commands and check support on Ubuntu, CentOS and macOS.' : '补全和解释命令，查看 Ubuntu、CentOS 与 macOS 支持情况。'}</p></Link>
+        <Link href={localized('/bash-builder', lang)} prefetch={false}><Terminal aria-hidden /><h3>BashBuilder</h3><p>{en ? 'Build commands and check support on Ubuntu, CentOS and macOS.' : '补全和解释命令，查看 Ubuntu、CentOS 与 macOS 支持情况。'}</p></Link>
       </div>
     </section>
     <Directory lang={lang} />
