@@ -36,6 +36,7 @@ export function checkSection(route: string, html: string) {
   const header = html.match(/<header\b[^>]*id="nd-subnav"[^>]*>([\s\S]*?)<\/header>/)?.[1];
   assert.ok(header, `${route}: missing content navigation`);
   assert.doesNotMatch(header, /data-search/, `${route}: search is still in the content header`);
+  assert.doesNotMatch(header, /aria-controls="nd-sidebar"/, `${route}: desktop sidebar toggle in header`);
   assert.doesNotMatch(html, /返回全部分区|Back to all sections/, route);
   assert.equal(html.match(/\bdata-search-full="/g)?.length, 1, `${route}: missing or duplicate search`);
   if (!section) {
@@ -45,8 +46,8 @@ export function checkSection(route: string, html: string) {
     return;
   }
   assert.ok(sidebar, `${route}: missing sidebar`);
-  assert.match(sidebar, /section-select"[\s\S]*?data-search-full="/, `${route}: section switcher must precede search`);
-  assert.match(header, /site-brand"[\s\S]*?docs-sidebar-collapse"[\s\S]*?desktop-navigation"/, route);
+  assert.match(sidebar, /section-select"[\s\S]*?aria-controls="nd-sidebar"[\s\S]*?data-search-full="/,
+    `${route}: expected section switcher and sidebar toggle before search`);
   const pages = section.pages.map(url => localized(url, lang));
   assert.deepEqual(links(sidebar), pages, `${route}: wrong sidebar order or section`);
   const groups = [...sidebar.matchAll(/<h2[^>]*>([^<]+)<\/h2>/g)].map(match => match[1]);

@@ -11,6 +11,7 @@ import {
   type SidebarProps, type SidebarProviderProps,
 } from 'fumadocs-ui/layouts/notebook/slots/sidebar';
 import { Footer, type FooterProps } from 'fumadocs-ui/layouts/notebook/page/slots/footer';
+import { SearchTrigger } from 'fumadocs-ui/layouts/shared/slots/search-trigger';
 import { PanelLeft } from 'lucide-react';
 import { ArticleSections } from './article-sections';
 import { SiteHeader } from './site-header';
@@ -22,14 +23,9 @@ function useHasSection() {
 
 function DocsHeader() {
   const hasSection = useHasSection();
-  const { collapsed } = useSidebar();
-  const { locale } = useI18n();
-  return <SiteHeader variant="docs" sidebarActions={hasSection && <>
+  return <SiteHeader variant="docs" sidebarActions={hasSection &&
     <SidebarTrigger className="docs-sidebar-open"><PanelLeft size={18} /></SidebarTrigger>
-    <SidebarCollapseTrigger className="docs-sidebar-collapse" aria-label={collapsed
-      ? (locale === 'en' ? 'Show sidebar' : '展开侧栏')
-      : (locale === 'en' ? 'Collapse sidebar' : '收起侧栏')}><PanelLeft size={18} /></SidebarCollapseTrigger>
-  </>} />;
+  } />;
 }
 
 function SectionLabel({ item }: { item: Separator }) {
@@ -38,9 +34,20 @@ function SectionLabel({ item }: { item: Separator }) {
 }
 
 function SectionSidebar(props: SidebarProps) {
-  return useHasSection()
-    ? <Sidebar {...props} banner={<ArticleSections />} components={{ Separator: SectionLabel }} />
-    : null;
+  const { collapsed, mode } = useSidebar();
+  const { locale } = useI18n();
+  if (!useHasSection()) return null;
+
+  const toggle = mode === 'full' && <SidebarCollapseTrigger className="docs-sidebar-collapse" aria-label={collapsed
+    ? (locale === 'en' ? 'Show sidebar' : '展开侧栏')
+    : (locale === 'en' ? 'Collapse sidebar' : '收起侧栏')}><PanelLeft size={18} /></SidebarCollapseTrigger>;
+  return <>
+    <Sidebar {...props} banner={<ArticleSections>{toggle}</ArticleSections>} components={{ Separator: SectionLabel }} />
+    {mode === 'full' && collapsed && <div className="docs-sidebar-panel">
+      {toggle}
+      <SearchTrigger />
+    </div>}
+  </>;
 }
 
 function SectionProvider(props: SidebarProviderProps) {
