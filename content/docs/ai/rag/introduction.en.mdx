@@ -4,7 +4,7 @@ title: Introduction
 
 > **Retrieval-augmented generation (RAG)** finds evidence in an external knowledge base before generating an answer. The language model receives both the question and the retrieved facts, so it can ground its answer in the evidence.
 
-## Why use RAG?
+## Why use RAG? [#为什么需要-rag]
 
 A language model working alone has three limitations.
 
@@ -16,7 +16,7 @@ A language model working alone has three limitations.
 
 **Retraining** costs too much to keep up with frequent changes. **Fine-tuning** works best for teaching skills and style. With RAG, you update the knowledge base and can trace each claim back to a source.
 
-## How it works
+## How it works [#核心流程]
 
 RAG has an offline phase and an online phase.
 
@@ -29,7 +29,7 @@ Online (query)      Question → (Optimize query) → Retrieve → Rerank → Bu
 2. [Retrieval](/notes/ai/rag/retrieval) selects the top K results for the question. Production systems typically combine hybrid search and reranking.
 3. [Generation](/notes/ai/rag/generation) combines the question and the evidence in a prompt. The model drafts an answer and cites its sources.
 
-## How the architecture evolved
+## How the architecture evolved [#架构演进]
 
 - **Naive RAG** splits documents into chunks, retrieves vectors and generates text. It is easy to set up, but retrieval quality often suffers.
 - **Advanced RAG** adds [query optimization](/notes/ai/rag/query-optimization) and [routing](/notes/ai/rag/routing-query-construction) before retrieval, hybrid search during retrieval and reranking afterward. This is the baseline for production systems.
@@ -37,7 +37,7 @@ Online (query)      Question → (Optimize query) → Retrieve → Rerank → Bu
 
 > In 2026, the usual advice is to get hybrid search and reranking working reliably before adding agents. Orchestrating agents on top of unreliable retrieval is a common and expensive mistake.
 
-## Reading order
+## Reading order [#本系列阅读路线]
 
 1. Start with [indexing](/notes/ai/rag/indexing), [retrieval](/notes/ai/rag/retrieval) and [generation](/notes/ai/rag/generation).
 2. Improve results with [query optimization](/notes/ai/rag/query-optimization), [routing and query construction](/notes/ai/rag/routing-query-construction), [index storage](/notes/ai/rag/indexing-optimization) and [advanced RAG](/notes/ai/rag/sophisticated-rag).
@@ -52,7 +52,7 @@ A financial assistant indexes annual reports, policy documents and financial dat
 </Accordion>
 </Accordions>
 
-## References
+## References [#参考]
 
 - [Original RAG paper (Lewis et al., 2020)](https://arxiv.org/abs/2005.11401)
 - [Retrieval-Augmented Generation for LLMs: A Survey](https://arxiv.org/abs/2312.10997)

@@ -1,13 +1,20 @@
 import assert from 'node:assert/strict';
 import { filesIn } from './content-utils';
+import baseline from '../tasks/migration-baseline.json';
 import { checkSection, sectionCount, sectionPageCount } from './check-sections';
-import { site } from '../src/lib/site';
+import { i18n, localized, splitPath } from '../src/lib/i18n';
+import { activeSection, site } from '../src/lib/site';
 import { standalonePages } from '../src/lib/standalone-pages';
 
 const base = new URL(process.env.SITE_CHECK_URL ?? 'http://127.0.0.1:3000');
-const routes = new Set<string>([...Object.values(standalonePages).map(page => page.url), ...filesIn('content/docs', '.mdx').map(path =>
-  ('/notes/' + path.replace(/^content\/docs\//, '').replace(/\.mdx$/, '').replace(/(^|\/)index$/, '')).replace(/\/$/, ''),
-)]);
+const articleFiles = filesIn('content/docs', '.mdx');
+function articleRoute(path: string) {
+  return ('/notes/' + path.replace(/^content\/docs\//, '').replace(/(?:\.en)?\.mdx$/, '').replace(/(^|\/)index$/, '')).replace(/\/$/, '');
+}
+const containers = new Map(baseline.pages.map(page => [articleRoute(page.path), page.containers]));
+const translated = new Set(articleFiles.filter(path => path.endsWith('.en.mdx')).map(articleRoute));
+const originals = new Set([...Object.values(standalonePages).map(page => page.url), ...articleFiles.map(articleRoute)]);
+const routes = new Set(i18n.languages.flatMap(lang => [...originals].map(path => localized(path, lang))));
 const documents = new Map<string, { html: string; ids: Set<string> }>();
 const outgoing = new Map<string, Set<string>>();
 const assets = new Set<string>();
@@ -21,7 +28,7 @@ function decode(value: string) {
 }
 
 async function request(path: string, method = 'GET') {
-  return fetch(new URL(path, base), { method, signal: AbortSignal.timeout(10000) });
+  return fetch(new URL(path, base), { method, redirect: 'manual', signal: AbortSignal.timeout(10000) });
 }
 
 for (const route of routes) {
@@ -29,16 +36,34 @@ for (const route of routes) {
   assert.equal(response.status, 200, `${route}: HTTP ${response.status}`);
   assert.match(response.headers.get('content-type') ?? '', /text\/html/, route);
   const html = await response.text();
-  const standalone = Object.values(standalonePages).find(page => page.url === route);
+  const { path, lang } = splitPath(route);
+  const standalone = Object.values(standalonePages).find(page => page.url === path);
+  assert.ok(html.includes(`<html lang="${lang === 'en' ? 'en' : 'zh-CN'}"`), route);
+  const section = activeSection(route, lang);
+  const crumb = html.match(/<a class="site-section" href="([^"]+)">([^<]+)<\/a>/);
+  assert.deepEqual(crumb?.slice(1), section && [section.url, section.text], `${route}: incorrect section in header`);
+  for (const alt of i18n.languages) {
+    const tag = alt === 'en' ? 'en' : 'zh-CN';
+    const url = html.match(new RegExp(`<link rel="alternate" hrefLang="${tag}" href="([^"]+)"`))?.[1];
+    assert.ok(url && new URL(url).href === new URL(localized(path, alt), site.url).href, `${route}: missing alternate ${tag}`);
+  }
   if (standalone) {
     assert.doesNotMatch(html, /id="(?:nd-notebook-layout|nd-sidebar|nd-page)"/, `${route}: standalone page is inside the document layout`);
-    if (route !== '/') assert.match(html, /data-page-kind="standalone"/, `${route}: missing standalone page content`);
-    if (standalone.body) assert.ok(html.includes(`<p>${standalone.body}</p>`), `${route}: missing original page body`);
+    if (path !== '/') assert.match(html, /data-page-kind="standalone"/, `${route}: missing standalone page content`);
+    if (lang === 'zh' && standalone.body) assert.ok(html.includes(`<p>${standalone.body}</p>`), `${route}: missing original page body`);
   } else {
     assert.match(html, /id="nd-notebook-layout"/, `${route}: article lost its Fumadocs layout`);
     checkSection(route, html);
+    const expected = containers.get(path);
+    assert.ok(expected, route);
+    const folds = expected.filter(item => item.type === 'details').length;
+    const groups = expected.filter(item => item.type === 'code-group').length;
+    assert.equal(html.match(/\bdata-accordion-value="/g)?.length ?? 0, folds, `${route}: Fumadocs accordions`);
+    assert.equal(html.match(/role="tablist"/g)?.length ?? 0, groups, `${route}: Fumadocs code groups`);
+    assert.equal(html.match(/style="--callout-color:/g)?.length ?? 0, expected.length - folds - groups, `${route}: Fumadocs callouts`);
+    assert.equal(html.includes('class="translation-notice"'), lang === 'en' && !translated.has(path), `${route}: translation status`);
   }
-  assert.match(html, /aria-label="主导航"/, `${route}: shared site navigation missing`);
+  assert.match(html, lang === 'en' ? /aria-label="Main navigation"/ : /aria-label="主导航"/, `${route}: shared site navigation missing`);
   const canonical = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
   assert.ok(canonical, `${route}: missing canonical URL`);
   assert.equal(new URL(canonical).href, new URL(route, site.url).href, `${route}: incorrect canonical URL`);
@@ -51,11 +76,19 @@ for (const route of routes) {
   documents.set(route, { html, ids });
 }
 
+function headingIds(route: string) {
+  const { html } = documents.get(route)!;
+  return [...html.matchAll(/<h[2-6]\b[^>]*\bid="([^"]+)"/g)].map(match => decode(match[1]));
+}
+for (const route of translated) {
+  assert.deepEqual(headingIds(localized(route, 'en')), headingIds(route), `${route}: language switch loses heading anchors`);
+}
+
 for (const [route, { html }] of documents) {
   const destinations = new Set<string>();
   outgoing.set(route, destinations);
   for (const tag of html.matchAll(/<(a|img|link|script)\b[^>]*>/gi)) {
-    if (tag[0].includes('rel="canonical"')) continue;
+    if (/rel="(?:canonical|alternate)"/.test(tag[0])) continue;
     const attribute = tag[1].toLowerCase() === 'img' || tag[1].toLowerCase() === 'script' ? 'src' : 'href';
     const value = tag[0].match(new RegExp(`\\b${attribute}="([^"]*)"`, 'i'))?.[1];
     if (!value) continue;
@@ -68,6 +101,7 @@ for (const [route, { html }] of documents) {
     links++;
     const target = documents.get(path);
     if (!target) { errors.push(`${route}: missing rendered link ${href}`); continue; }
+    if (splitPath(path).lang !== splitPath(route).lang) errors.push(`${route}: link changes locale ${href}`);
     destinations.add(path);
     if (url.hash.length > 1) {
       anchors++;
@@ -76,7 +110,7 @@ for (const [route, { html }] of documents) {
     }
   }
 }
-const reached = new Set(['/']);
+const reached = new Set(i18n.languages.map(lang => localized('/', lang)));
 for (const page of reached) {
   for (const next of outgoing.get(page)!) reached.add(next);
 }
@@ -88,31 +122,35 @@ for (const asset of assets) {
 }
 
 const searches: string[] = [];
-for (const query of ['RAG', '检索']) {
-  const response = await request('/api/search?query=' + encodeURIComponent(query));
+for (const lang of i18n.languages) for (const query of ['RAG', '检索']) {
+  const response = await request('/api/search?locale=' + lang + '&query=' + encodeURIComponent(query));
   assert.equal(response.status, 200, `search ${query}: HTTP ${response.status}`);
   const results = await response.json() as { url: string }[];
   assert.ok(Array.isArray(results) && results.length > 0, `search ${query}: no results`);
   for (const result of results) {
     const url = new URL(result.url, base);
     const target = documents.get(url.pathname);
-    assert.ok(target && url.origin === base.origin, `search ${query}: invalid result ${result.url}`);
+    assert.ok(target && url.origin === base.origin && splitPath(url.pathname).lang === lang, `search ${query}: invalid result ${result.url}`);
     if (url.hash) assert.ok(target.ids.has(decodeURIComponent(url.hash.slice(1))), `search ${query}: missing anchor ${result.url}`);
   }
-  searches.push(`${query} (${results.length} results)`);
+  searches.push(`${lang}/${query} (${results.length} results)`);
 }
 const sitemapResponse = await request('/sitemap.xml');
 assert.equal(sitemapResponse.status, 200);
 const sitemap = new Set([...(await sitemapResponse.text()).matchAll(/<loc>(.*?)<\/loc>/g)].map(match => decode(match[1])));
-assert.deepEqual(sitemap, new Set([...routes].map(route => site.url + (route === '/' ? '' : route))));
+assert.deepEqual(sitemap, new Set([...routes].map(route => new URL(route, site.url).href)));
 const robotsResponse = await request('/robots.txt');
 assert.equal(robotsResponse.status, 200);
 assert.match(await robotsResponse.text(), new RegExp(`Sitemap: ${site.url.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}/sitemap.xml`));
 assert.equal((await request('/notes/__migration_missing__')).status, 404);
 assert.equal((await request('/notes')).status, 404);
+assert.equal((await request('/en/notes/__missing__')).status, 404);
+assert.equal((await request('/zh/notes/ai/agent/introduction')).headers.get('location'), '/notes/ai/agent/introduction');
 
 console.log(`PASS rendered: ${documents.size} pages, ${links} internal links, ${anchors} anchors, ${assets.size} local assets; all HTTP targets resolve.`);
+console.log('PASS containers: Fumadocs accordions, code groups and callouts match each original article in both languages.');
+console.log(`PASS locales: ${translated.size} English translations with matching heading IDs, ${originals.size - Object.keys(standalonePages).length - translated.size} explicit Chinese originals, same-language page links, canonical URLs and alternates.`);
 console.log(`PASS navigation: ${reached.size}/${routes.size} pages reachable from the homepage.`);
-console.log(`PASS layouts: ${Object.keys(standalonePages).length} standalone React pages without document rails; ${routes.size - Object.keys(standalonePages).length} Fumadocs article/index pages; shared navigation on every page.`);
-console.log(`PASS sections: ${sectionCount} isolated directories, ${sectionPageCount} articles with scoped sidebars and pagination, ${routes.size - Object.keys(standalonePages).length - sectionPageCount} articles without either.`);
+console.log(`PASS layouts: ${i18n.languages.length * Object.keys(standalonePages).length} standalone React pages without document rails; ${i18n.languages.length * (originals.size - Object.keys(standalonePages).length)} Fumadocs article/index pages; shared navigation on every page.`);
+console.log(`PASS sections: ${sectionCount} isolated directories, ${sectionPageCount} articles with scoped sidebars and pagination, ${originals.size - Object.keys(standalonePages).length - sectionPageCount} articles without either per language.`);
 console.log(`PASS endpoints: search ${searches.join(', ')}, sitemap ${sitemap.size} URLs, robots, missing-page 404.`);

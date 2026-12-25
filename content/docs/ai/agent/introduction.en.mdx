@@ -15,7 +15,7 @@ title: Introduction
 
 > **Use a workflow when it solves the problem.** Autonomy adds cost and reduces control. It pays off when you cannot determine the steps in advance.
 
-## Core components
+## Core components [#核心组件]
 
 A production agent has four parts.
 
@@ -24,7 +24,7 @@ A production agent has four parts.
 3. **Memory** — short-term conversation context and persistent knowledge let the agent work beyond a single context window.
 4. **Orchestration** — the runtime drives the reasoning, action and observation loop, with stopping conditions and guardrails.
 
-## The basic loop
+## The basic loop [#基本运行循环]
 
 ```text
 User goal
@@ -40,7 +40,7 @@ User goal
 
 This is the [ReAct pattern](/notes/ai/agent/react-planning), the basis of almost every agent framework.
 
-## The agent stack in 2026
+## The agent stack in 2026 [#2026-年的-agent-技术栈]
 
 - **Protocols** — MCP (Model Context Protocol) standardizes tool access. A2A handles communication between agents.
 - **Frameworks** — LangGraph models orchestration as a state graph. Other options include the OpenAI Agents SDK, Pydantic AI for type safety and CrewAI for multi-role teams.
@@ -57,7 +57,7 @@ The agent calls the weather tool, sees rain in the forecast and decides to updat
 </Accordion>
 </Accordions>
 
-## Articles in this series
+## Articles in this series [#本系列文章]
 
 1. [ReAct and planning](/notes/ai/agent/react-planning) covers how agents reason.
 2. [Tool use](/notes/ai/agent/tool-use) explains how they act.
@@ -70,7 +70,7 @@ The agent calls the weather tool, sees rain in the forecast and decides to updat
 
 Architecture topics from the first half of 2026 include [Agent Harness](/notes/ai/agent/agent-harness), [Agent Skills](/notes/ai/agent/agent-skills) and [CodeAct](/notes/ai/agent/codeact).
 
-## References
+## References [#参考]
 
 - [Building Effective Agents, Anthropic](https://www.anthropic.com/research/building-effective-agents)
 - [A Practical Guide to Building Agents, OpenAI](https://platform.openai.com/docs/guides/agents)

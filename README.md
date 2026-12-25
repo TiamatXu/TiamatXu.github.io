@@ -21,15 +21,21 @@ pnpm check:links
 pnpm build
 ```
 
-生产预览运行时，执行 `pnpm check:rendered`，检查从首页到每个页面的路径、规范网址、锚点、资源、搜索结果、sitemap 和 robots。
+生产预览运行时，执行 `pnpm check:rendered`，检查中英文页面的栏目、原生容器、站内路径、规范网址、锚点、资源、搜索结果、sitemap 和 robots。
+
+## 中英文
+
+中文是默认语言，公开地址省略 `/zh`。英文地址以 `/en` 开头。顶栏语言选择器在切换时保留当前路径、查询参数与锚点。左上角显示站名和一级栏目，英文模式下「AI 专栏」显示为「AI」。
+
+在原文旁添加同名的 `*.en.mdx` 和对应的 `meta.en.json` 即可维护英文正文和目录。标题翻译后用 `## Core components [#核心组件]` 这样的写法保留原文章节锚点。Agent、RAG 和全栈八股文的介绍页已有英译，其余文章在英文界面标明正文为中文原文。BashBuilder 的命令说明与示例保留原文。
 
 ## 内容与组件
 
-- `src/app/(site)/`：首页、关于作者、关于本站、BashBuilder 和贡献图项目，使用独立 React 页面，共用站点导航与页脚。
+- `src/app/[lang]/(site)/`：首页、关于作者、关于本站、BashBuilder 和贡献图项目，使用独立 React 页面，共用站点导航与页脚。
 - `content/docs/**/*.mdx`：文章。`index.mdx` 对应目录入口，其余文件对应 `/notes/目录/文件名`。
 - `content/docs/**/meta.json` 用 `root: true` 划分独立栏目，左栏和翻页只显示本栏文章。没有独立目录的文章保留本页目录。
 - `src/components/`：React 首页、导航、Giscus、贡献图、图标与 BashBuilder。
-- `src/lib/site.ts`：原站顶栏名称、顺序和菜单层级；首页、独立页面和文章使用同一套导航。
+- `src/lib/site.ts` 维护中英文顶栏、菜单层级与一级栏目归属，首页、独立页面和文章共用。
 - `src/lib/standalone-pages.ts`：独立页面的地址、正文与原始元数据记录。
 - `src/features/bash/`：218 个命令模块及解析逻辑。
 - `src/styles/tokens.css` 定义参考站点的两套配色与字体，`src/styles/home.css` 控制首页布局。
