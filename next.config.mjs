@@ -6,6 +6,12 @@ const withMDX = createMDX();
 export default withMDX({
   reactStrictMode: true,
   experimental: { cpus: 1 },
+  async headers() {
+    return [{
+      source: '/giscus.css',
+      headers: [{ key: 'Access-Control-Allow-Origin', value: 'https://giscus.app' }],
+    }];
+  },
   async rewrites() {
     return { beforeFiles: [
       { source: '/', destination: '/zh' },

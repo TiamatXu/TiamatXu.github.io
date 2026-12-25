@@ -1,0 +1,89 @@
+/* Giscus renders inside an iframe. Mirror the site's paper, sheet and ink colors here. */
+main {
+  color-scheme: light;
+  --ink: #314957;
+  --muted: #536774;
+  --paper: #e8eff4;
+  --sheet: #f9fbfc;
+  --line: #c4d2dd;
+  --accent: #315f7d;
+  --accent-ink: #f2f5f7;
+  --accent-soft: #dce9f3;
+  --teal: #326f79;
+  --copper: #ad6237;
+  --danger: #a74137;
+}
+
+/* Giscus labels both custom themes "custom" and swaps the stylesheet URL. */
+:root:has(link[rel="stylesheet"][href$="giscus.css?theme=dark"]) main {
+  color-scheme: dark;
+  --ink: #eaf0f3;
+  --muted: #abbdca;
+  --paper: #182b3b;
+  --sheet: #21384b;
+  --line: #3b5468;
+  --accent: #96b9d1;
+  --accent-ink: #182b3b;
+  --accent-soft: #294255;
+  --teal: #aad0d4;
+  --copper: #dfa17b;
+  --danger: #edaaa0;
+}
+
+main {
+  --color-fg-default: var(--ink);
+  --color-fg-muted: var(--muted);
+  --color-fg-subtle: var(--muted);
+  --color-canvas-default: var(--sheet);
+  --color-canvas-overlay: var(--sheet);
+  --color-canvas-inset: var(--paper);
+  --color-canvas-subtle: var(--paper);
+  --color-border-default: var(--line);
+  --color-border-muted: var(--line);
+  --color-neutral-muted: var(--accent-soft);
+  --color-accent-fg: var(--accent);
+  --color-accent-emphasis: var(--accent);
+  --color-accent-muted: color-mix(in srgb, var(--accent) 35%, transparent);
+  --color-accent-subtle: var(--accent-soft);
+  --color-btn-text: var(--ink);
+  --color-btn-bg: var(--sheet);
+  --color-btn-border: var(--line);
+  --color-btn-hover-bg: var(--accent-soft);
+  --color-btn-hover-border: var(--accent);
+  --color-btn-active-bg: var(--accent-soft);
+  --color-btn-active-border: var(--accent);
+  --color-btn-selected-bg: var(--accent-soft);
+  --color-btn-primary-text: var(--accent-ink);
+  --color-btn-primary-bg: var(--accent);
+  --color-btn-primary-border: var(--accent);
+  --color-btn-primary-hover-bg: var(--teal);
+  --color-btn-primary-hover-border: var(--teal);
+  --color-btn-primary-selected-bg: var(--teal);
+  --color-btn-primary-disabled-text: var(--muted);
+  --color-btn-primary-disabled-bg: var(--accent-soft);
+  --color-btn-primary-disabled-border: var(--line);
+  --color-action-list-item-default-hover-bg: var(--accent-soft);
+  --color-segmented-control-bg: var(--paper);
+  --color-segmented-control-button-bg: var(--sheet);
+  --color-segmented-control-button-selected-border: var(--line);
+  --color-social-reaction-bg-hover: var(--accent-soft);
+  --color-social-reaction-bg-reacted-hover: var(--accent-soft);
+  --color-success-fg: var(--teal);
+  --color-attention-fg: var(--copper);
+  --color-attention-muted: color-mix(in srgb, var(--copper) 35%, transparent);
+  --color-attention-subtle: color-mix(in srgb, var(--copper) 10%, transparent);
+  --color-danger-fg: var(--danger);
+  --color-danger-muted: color-mix(in srgb, var(--danger) 35%, transparent);
+  --color-danger-subtle: color-mix(in srgb, var(--danger) 10%, transparent);
+  --color-prettylights-syntax-comment: var(--muted);
+  --color-prettylights-syntax-keyword: var(--copper);
+  --color-prettylights-syntax-variable: var(--copper);
+  --color-prettylights-syntax-constant: var(--accent);
+  --color-prettylights-syntax-entity: var(--accent);
+  --color-prettylights-syntax-string: var(--teal);
+  --color-prettylights-syntax-entity-tag: var(--teal);
+  --color-prettylights-syntax-storage-modifier-import: var(--ink);
+  --color-prettylights-syntax-markup-heading: var(--accent);
+  --color-prettylights-syntax-markup-inserted-text: var(--teal);
+  --color-prettylights-syntax-markup-deleted-text: var(--danger);
+}
