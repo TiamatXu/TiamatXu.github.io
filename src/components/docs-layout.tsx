@@ -11,7 +11,6 @@ import {
   type SidebarProps, type SidebarProviderProps,
 } from 'fumadocs-ui/layouts/notebook/slots/sidebar';
 import { Footer, type FooterProps } from 'fumadocs-ui/layouts/notebook/page/slots/footer';
-import { SearchTrigger } from 'fumadocs-ui/layouts/shared/slots/search-trigger';
 import { PanelLeft } from 'lucide-react';
 import { ArticleSections } from './article-sections';
 import { SiteHeader } from './site-header';
@@ -25,10 +24,14 @@ function DocsHeader() {
   const hasSection = useHasSection();
   const { collapsed, mode } = useSidebar();
   const { locale } = useI18n();
+  const toggleLabel = collapsed
+    ? (locale === 'en' ? 'Show sidebar' : '展开侧栏')
+    : (locale === 'en' ? 'Collapse sidebar' : '收起侧栏');
   return <SiteHeader variant="docs" sidebarActions={hasSection && <>
     <SidebarTrigger className="docs-sidebar-open"><PanelLeft size={18} /></SidebarTrigger>
-    {mode === 'full' && !collapsed && <SidebarCollapseTrigger className="docs-sidebar-collapse"
-      aria-label={locale === 'en' ? 'Collapse sidebar' : '收起侧栏'}><PanelLeft size={18} /></SidebarCollapseTrigger>}
+    {mode === 'full' && <SidebarCollapseTrigger className="docs-sidebar-collapse" aria-label={toggleLabel}>
+      <PanelLeft size={18} />
+    </SidebarCollapseTrigger>}
   </>} />;
 }
 
@@ -38,17 +41,8 @@ function SectionLabel({ item }: { item: Separator }) {
 }
 
 function SectionSidebar(props: SidebarProps) {
-  const { collapsed, mode } = useSidebar();
-  const { locale } = useI18n();
   if (!useHasSection()) return null;
-
-  return <>
-    <Sidebar {...props} banner={<ArticleSections />} components={{ Separator: SectionLabel }} />
-    {mode === 'full' && collapsed && <div className="docs-sidebar-panel">
-      <SidebarCollapseTrigger aria-label={locale === 'en' ? 'Show sidebar' : '展开侧栏'}><PanelLeft size={18} /></SidebarCollapseTrigger>
-      <SearchTrigger />
-    </div>}
-  </>;
+  return <Sidebar {...props} banner={<ArticleSections />} components={{ Separator: SectionLabel }} />;
 }
 
 function SectionProvider(props: SidebarProviderProps) {
