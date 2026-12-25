@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { usePathname } from 'fumadocs-core/framework';
-import { FullSearchTrigger, SearchTrigger } from 'fumadocs-ui/layouts/shared/slots/search-trigger';
+import { SearchTrigger } from 'fumadocs-ui/layouts/shared/slots/search-trigger';
 import { ThemeSwitch } from 'fumadocs-ui/layouts/shared/slots/theme-switch';
 import { LanguageSelect } from 'fumadocs-ui/layouts/shared/slots/language-select';
 import { localized, splitPath } from '@/lib/i18n';
@@ -118,15 +118,14 @@ export function SiteHeader({ variant = 'site', sidebarActions }: { variant?: 'si
         <div className="site-brand">
           <Link href={localized('/', lang)} className="site-wordmark"><img src="/logo.svg" width="28" height="28" alt="" />{site.name}</Link>
           {section && <><span aria-hidden>/</span><Link href={section.url} prefetch={section.url === pathname ? false : undefined} className="site-section">{section.text}</Link></>}
+          {sidebarActions}
         </div>
-        {variant === 'docs' && <FullSearchTrigger aria-label={en ? 'Search' : '搜索文章'} />}
         <DesktopNavigation key={pathname} pathname={pathname} />
         <div className="nav-actions">
-          <SearchTrigger />
+          {variant === 'site' && <SearchTrigger />}
           <a href={site.github} aria-label={en ? 'GitHub profile' : 'GitHub 主页'}><Github size={18} /></a>
           <LanguageSelect className="language-select"><Languages size={18} /></LanguageSelect>
           <ThemeSwitch mode="light-dark-system" aria-label={en ? 'Theme' : '主题'} />
-          {sidebarActions}
           <MobileNavigation key={pathname} pathname={pathname} />
         </div>
       </div>

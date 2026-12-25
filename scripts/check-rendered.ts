@@ -49,6 +49,14 @@ for (const route of routes) {
   }
   if (standalone) {
     assert.doesNotMatch(html, /id="(?:nd-notebook-layout|nd-sidebar|nd-page)"/, `${route}: standalone page is inside the document layout`);
+    if (path === '/') {
+      const directory = html.match(/<section id="sitemap"[^>]*>([\s\S]*?)<\/div><\/section>/)?.[1];
+      assert.ok(directory, `${route}: missing site directory`);
+      assert.equal(directory.match(/<h3>/g)?.length, 6, route);
+      for (const [, href, body] of directory.matchAll(/<a [^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)) {
+        assert.equal(body.includes('<svg'), href.startsWith('https://'), `${route}: external link arrow on ${href}`);
+      }
+    }
     if (path !== '/') assert.match(html, /data-page-kind="standalone"/, `${route}: missing standalone page content`);
     if (lang === 'zh' && standalone.body) assert.ok(html.includes(`<p>${standalone.body}</p>`), `${route}: missing original page body`);
   } else {
