@@ -1,33 +1,33 @@
-/* Giscus renders inside an iframe. Mirror the site's paper, sheet and ink colors here. */
+/* Giscus renders inside an iframe. Mirror the site's semantic colors here. */
 main {
   color-scheme: light;
-  --ink: #314957;
-  --muted: #536774;
-  --paper: #e8eff4;
-  --sheet: #f9fbfc;
-  --line: #c4d2dd;
-  --accent: #315f7d;
-  --accent-ink: #f2f5f7;
-  --accent-soft: #dce9f3;
-  --teal: #326f79;
-  --copper: #ad6237;
-  --danger: #a74137;
+  --ink: #101b38;
+  --muted: #43516d;
+  --paper: #eff3fc;
+  --sheet: #ffffff;
+  --line: #c6d3e8;
+  --accent: #164fbc;
+  --accent-ink: #ffffff;
+  --accent-soft: #e0ecff;
+  --teal: #146149;
+  --copper: #905500;
+  --danger: #ba3029;
 }
 
 /* Giscus labels both custom themes "custom" and swaps the stylesheet URL. */
 :root:has(link[rel="stylesheet"][href$="giscus.css?theme=dark"]) main {
   color-scheme: dark;
-  --ink: #eaf0f3;
-  --muted: #abbdca;
-  --paper: #182b3b;
-  --sheet: #21384b;
-  --line: #3b5468;
-  --accent: #96b9d1;
-  --accent-ink: #182b3b;
-  --accent-soft: #294255;
-  --teal: #aad0d4;
-  --copper: #dfa17b;
-  --danger: #edaaa0;
+  --ink: #f3f7ff;
+  --muted: #b7c7e0;
+  --paper: #10172b;
+  --sheet: #151e34;
+  --line: #344767;
+  --accent: #87caff;
+  --accent-ink: #10172b;
+  --accent-soft: #203864;
+  --teal: #63d9ac;
+  --copper: #ffca7e;
+  --danger: #ff948c;
 }
 
 main {

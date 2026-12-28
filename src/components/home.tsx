@@ -1,6 +1,5 @@
 import Link from 'next/link';
-import { ArrowRight, ArrowUpRight, BookOpen, Brain, Check, FileStack, FileText, ListChecks, ScanSearch, Server, Terminal, Wrench } from 'lucide-react';
-import { allCommands } from '@/features/bash/data';
+import { ArrowUpRight, BookOpen, Brain, ChevronRight, FileStack, FileText, ListChecks, ScanSearch, Sparkles, Terminal, Wrench } from 'lucide-react';
 import { localized, type Locale } from '@/lib/i18n';
 import { source } from '@/lib/source';
 import { directoryGroups, site } from '@/lib/site';
@@ -10,7 +9,6 @@ import { SiteAge } from './site-age';
 
 type Props = { lang: Locale };
 
-const topics = ['Java', 'TypeScript', 'Linux', 'Docker', 'RAG', 'Agent', '分布式系统'];
 const series = [
   { name: 'RAG', slug: 'rag', question: '怎样让回答有据可查？', questionEn: 'How do you ground answers in evidence?', steps: [
     { title: '索引构建', titleEn: 'Indexing', path: 'indexing', icon: FileStack },
@@ -24,52 +22,9 @@ const series = [
   ] },
 ];
 
-function TopicStrip({ lang }: Props) {
-  return <section className="home-strip" aria-label={lang === 'en' ? 'Tools and topics' : '常用的工具与主题'}>
-    <div className="topic-track">
-      {[0, 1, 2, 3].map(copy => <div key={copy} aria-hidden={copy !== 0}>
-        {topics.map(topic => <span key={topic}>{lang === 'en' && topic === '分布式系统' ? 'Distributed systems' : topic}</span>)}
-      </div>)}
-    </div>
-  </section>;
-}
-
-function ReadingPaths({ lang }: Props) {
-  const en = lang === 'en';
-  return <section className="home-section reading-paths">
-    <h2>{en ? 'AI' : 'AI 专栏'}</h2>
-    <div className="series-grid">
-      {series.map(({ name, slug, question, questionEn, steps }) => (
-        <section key={slug}>
-          <h3><Link href={localized(`/notes/ai/${slug}/introduction`, lang)}>{name}</Link></h3>
-          <p>{en ? questionEn : question}</p>
-          <ol>
-            {steps.map(({ title, titleEn, path, icon: Icon }, index) => (
-              <li key={path}>
-                {index > 0 && <ArrowRight size={16} aria-hidden />}
-                <Link href={localized(`/notes/ai/${slug}/${path}`, lang)}><Icon size={22} aria-hidden />{en ? titleEn : title}</Link>
-              </li>
-            ))}
-          </ol>
-        </section>
-      ))}
-    </div>
-  </section>;
-}
-
-function MoreNotes({ lang }: Props) {
-  const en = lang === 'en';
-  const page = source.getPage(['ai', 'trends', 'hot-ai-projects'], lang);
-  if (!page) throw new Error('首页目录缺少文章：ai/trends/hot-ai-projects');
-
-  return <nav className="more-notes" aria-label={en ? 'More notes' : '更多笔记'}>
-    <h3>{en ? 'More notes' : '更多笔记'}</h3>
-    <Link href={page.url}>{en ? 'AI trends' : page.data.title}</Link>
-  </nav>;
-}
-
 function Directory({ lang }: Props) {
-  return <section id="sitemap" className="home-directory" aria-label={lang === 'en' ? 'Directory' : '站点目录'}>
+  return <section id="sitemap" className="home-section home-directory" aria-label={lang === 'en' ? 'Directory' : '站点目录'}>
+    <h2>{lang === 'en' ? 'Site directory' : '站点目录'}</h2>
     <div className="directory-grid">
       {directoryGroups(lang).map(group => <section key={group.text}>
         <h3>{group.text}</h3>
@@ -84,66 +39,88 @@ function Directory({ lang }: Props) {
   </section>;
 }
 
+function Explore({ lang }: Props) {
+  const en = lang === 'en';
+  return <section id="explore" className="home-section">
+    <div className="section-heading">
+      <h2>{en ? 'Explore' : '探索内容'}</h2>
+      <a href="#sitemap">{en ? 'Site directory' : '站点目录'}<ChevronRight aria-hidden /></a>
+    </div>
+    <div className="feature-grid">
+      <Link href={localized('/notes/memo/introduction', lang)}>
+        <span className="feature-icon notes"><BookOpen aria-hidden /></span>
+        <h3>{en ? 'Developer notes' : '开发备忘录'}</h3>
+        <p>{en ? 'Java, concurrency, frameworks and distributed systems.' : '从 Java 并发到分布式系统，整理全栈开发面试要点。'}</p>
+        <ChevronRight aria-hidden />
+      </Link>
+      <a href="#ai">
+        <span className="feature-icon ai"><Sparkles aria-hidden /></span>
+        <h3>{en ? 'AI' : 'AI 专栏'}</h3>
+        <p>{en ? 'Explore retrieval, agents and the tools behind AI applications.' : '学习 RAG 检索增强生成与 Agent 智能体开发。'}</p>
+        <ChevronRight aria-hidden />
+      </a>
+      <Link href={localized('/bash-builder', lang)} prefetch={false}>
+        <span className="feature-icon bash"><Terminal aria-hidden /></span>
+        <h3>BashBuilder</h3>
+        <p>{en ? 'Build shell commands, understand options and check OS support.' : '查找和补全 Bash 命令，了解参数含义和系统支持情况。'}</p>
+        <ChevronRight aria-hidden />
+      </Link>
+    </div>
+  </section>;
+}
+
+function ReadingPaths({ lang }: Props) {
+  const en = lang === 'en';
+  const page = source.getPage(['ai', 'trends', 'hot-ai-projects'], lang);
+  if (!page) throw new Error('首页目录缺少文章：ai/trends/hot-ai-projects');
+  return <section id="ai" className="home-section">
+    <div className="section-heading">
+      <h2>{en ? 'AI reading paths' : 'AI 学习路线'}</h2>
+      <Link href={page.url}>{en ? 'AI trends' : '热点观察'}<ChevronRight aria-hidden /></Link>
+    </div>
+    <div className="series-grid">
+      {series.map(({ name, slug, question, questionEn, steps }) => (
+        <section key={slug}>
+          <h3>
+            <Link href={localized(`/notes/ai/${slug}/introduction`, lang)}>{name}<ChevronRight size={20} aria-hidden /></Link>
+          </h3>
+          <p>{en ? questionEn : question}</p>
+          <ol>
+            {steps.map(({ title, titleEn, path, icon: Icon }) => (
+              <li key={path}>
+                <Link href={localized(`/notes/ai/${slug}/${path}`, lang)}>
+                  <Icon size={19} aria-hidden />{en ? titleEn : title}<ChevronRight size={16} aria-hidden />
+                </Link>
+              </li>
+            ))}
+          </ol>
+        </section>
+      ))}
+    </div>
+  </section>;
+}
+
 export function Home({ lang }: Props) {
   const en = lang === 'en';
-  const pages = source.getPages(lang);
-  const aiCount = pages.filter(page => page.slugs[0] === 'ai').length;
   const builtAt = new Date();
   const days = Math.floor((builtAt.getTime() - new Date(site.createdAt + 'T00:00:00+08:00').getTime()) / 86400000);
   const buildTime = builtAt.toLocaleString(en ? 'en-US' : 'zh-CN', { timeZone: 'Asia/Shanghai', hour12: false });
 
   return <>
-    <HeroPanel>
-      <div className="hero-copy">
-        <h1>{site.name} <span>{en ? 'Personal Site' : '个人网站'}</span></h1>
-        <p>{en ? site.descriptionEn : site.description}</p>
-        <ul className="hero-topics">{(en ? ['Notes', 'AI', 'Projects'] : ['备忘录', 'AI 专栏', '项目']).map(text =>
-          <li key={text}><Check size={16} strokeWidth={3} aria-hidden />{text}</li>
-        )}</ul>
-        <div className="hero-actions">
-          <Link className="primary-button" href="#sitemap">{en ? 'Start reading' : '开始阅读'}</Link>
-          <Link className="secondary-button" href={localized('/project/contribution-graph', lang)}>{en ? 'View projects' : '看看项目'}</Link>
-        </div>
-        <p className="hero-proof">
-          <span><strong>{pages.length}</strong>{en ? ' articles' : ' 篇文章'}</span>
-          <span><strong>{aiCount}</strong>{en ? ' AI articles' : ' 篇 AI 专栏'}</span>
-          <span><strong>{allCommands.length}</strong>{en ? ' commands' : ' 个命令'}</span>
-        </p>
+    <HeroPanel lang={lang} />
+    <Explore lang={lang} />
+    <ReadingPaths lang={lang} />
+    <section className="home-section">
+      <div className="section-heading">
+        <h2>{en ? 'GitHub activity' : 'GitHub 贡献'}</h2>
+        <a href={site.github}>TiamatXu<ArrowUpRight aria-hidden /></a>
       </div>
-      <div className="hero-activity">
-        <span className="hero-beam" aria-hidden />
-        <div className="activity-panel">
-          <div className="activity-heading">
-            <h2>GitHub Contribution Activity</h2>
-            <a href={site.github}>TiamatXu <ArrowUpRight size={16} aria-hidden /></a>
-          </div>
-          <ContributionGraph />
-        </div>
-      </div>
+      <ContributionGraph />
       <div className="site-time">
         <SiteAge lang={lang} initialDays={days} />
-        <span>{en ? 'Built on ' : '构建于 '}<time dateTime={builtAt.toISOString()}>{buildTime} UTC+8</time> · {en ? 'Maintained' : '持续维护中'}</span>
+        <span>{en ? 'Built on ' : '构建于 '}<time dateTime={builtAt.toISOString()}>{buildTime} UTC+8</time></span>
       </div>
-    </HeroPanel>
-    <TopicStrip lang={lang} />
-    <ReadingPaths lang={lang} />
-    <section className="home-section resources">
-      <h2>{en ? 'Developer notes and tools' : '开发备忘录与工具'}</h2>
-      <div className="feature-grid">
-        <Link href={localized('/notes/memo/introduction', lang)}><BookOpen aria-hidden /><h3>{en ? 'Full-stack interviews' : '全栈八股文'}</h3><p>{en ? 'Java basics, concurrency, frameworks and distributed systems.' : 'Java 基础、并发、框架与分布式系统。'}</p></Link>
-        <Link href={localized('/notes/linux/zookeeper-docker-arrangement', lang)}><Server aria-hidden /><h3>Linux</h3><p>{en ? 'Run ZooKeeper clusters with Docker and configure Zsh and Oh My Zsh.' : '用 Docker 编排 ZooKeeper 集群，配置 Zsh 和 Oh My Zsh。'}</p></Link>
-        <Link href={localized('/bash-builder', lang)} prefetch={false}><Terminal aria-hidden /><h3>BashBuilder</h3><p>{en ? 'Build commands and check support on Ubuntu, CentOS and macOS.' : '补全和解释命令，查看 Ubuntu、CentOS 与 macOS 支持情况。'}</p></Link>
-      </div>
-      <MoreNotes lang={lang} />
     </section>
     <Directory lang={lang} />
-    <section className="closing-panel">
-      <h2>{en ? 'Keep learning and building.' : '持续学习，也持续实践。'}</h2>
-      <p>{en ? site.descriptionEn : site.description}</p>
-      <div className="hero-actions">
-        <Link className="primary-button" href={localized('/notes/ai/rag/introduction', lang)}>{en ? 'Read about AI' : '阅读 AI 专栏'}</Link>
-        <a className="secondary-button" href={site.github}>GitHub <ArrowUpRight size={16} aria-hidden /></a>
-      </div>
-    </section>
   </>;
 }

@@ -24,5 +24,11 @@
         "sha256": "cc01cd579a9aca9e2d1615f6e4a5354bd6527a4a7ea0aa8ec4e6f1a197acbfce"
       }
     ]
+  },
+  "assets": {
+    "public/favicon.ico": "d8ead71d8719e54a2953c78f6356d1b776652377baad9b8d09f75241c2096b6b",
+    "public/logo.webp": "7aaf67f789d5950fbca66a2658f7d14c03c77aeb0756f5be718f05a98a0ccf21",
+    "public/logo.png": "e6674ce7ea659beff8003a1d0942292acea4f0772a23ac0a526e02f9ac5bd640",
+    "public/logo.svg": "5ed769b12603fbdcc52d6bc1c24fe6b069eaebde2060a0d60c081cee37d28da6"
   }
 }

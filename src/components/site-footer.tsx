@@ -20,6 +20,5 @@ export function SiteFooter({ lang }: { lang: Locale }) {
       </nav>
     </div>
     <p className="footer-license">© 2025.12–{new Date().getFullYear()} TiamatXu · <a href={`${site.repository}/blob/master/LICENSE`}>MIT License</a></p>
-    <div className="footer-watermark" aria-hidden>Tiamat Xu</div>
   </footer>;
 }

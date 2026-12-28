@@ -40,9 +40,9 @@ for (const route of routes) {
   const { path, lang } = splitPath(route);
   const standalone = Object.values(standalonePages).find(page => page.url === path);
   assert.ok(html.includes(`<html lang="${lang === 'en' ? 'en' : 'zh-CN'}"`), route);
-  assert.match(html, /<link rel="icon" href="\/tiamat\.svg" type="image\/svg\+xml"/, route);
-  assert.match(html, /<source [^>]*prefers-reduced-motion[^>]*tiamat-wordmark-static\.svg/, route);
-  assert.match(html, /<img src="\/tiamat-wordmark\.svg"[^>]*alt="Tiamat"/, route);
+  assert.match(html, /<link rel="icon" href="\/favicon\.ico" type="image\/x-icon"/, route);
+  assert.match(html, /<link rel="apple-touch-icon" href="\/logo\.png"/, route);
+  assert.match(html, /<a class="site-wordmark" aria-label="Tiamat"[^>]*><picture><source [^>]*prefers-reduced-motion[^>]*logo\.png"\/><img src="\/logo\.svg"[^>]*alt=""/, route);
   const section = activeSection(route, lang);
   const crumb = html.match(/<a class="site-section" href="([^"]+)">([^<]+)<\/a>/);
   assert.deepEqual(crumb?.slice(1), section && [section.url, section.text], `${route}: incorrect section in header`);
@@ -54,6 +54,7 @@ for (const route of routes) {
   if (standalone) {
     assert.doesNotMatch(html, /id="(?:nd-notebook-layout|nd-sidebar|nd-page)"/, `${route}: standalone page is inside the document layout`);
     if (path === '/') {
+      assert.match(html, /<source [^>]*prefers-reduced-motion[^>]*logo\.webp"\/><img src="\/logo\.svg"/, route);
       const directory = html.match(/<section id="sitemap"[^>]*>([\s\S]*?)<\/div><\/section>/)?.[1];
       assert.ok(directory, `${route}: missing site directory`);
       assert.equal(directory.match(/<h3>/g)?.length, 6, route);

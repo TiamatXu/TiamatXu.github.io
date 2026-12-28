@@ -1,0 +1,22 @@
+.theme-wave {
+  position: fixed; inset: 100% 0 auto; height: 62dvh; pointer-events: none; z-index: 29;
+  --wave: #ffad741c 47%, #ff70a442 57%, #9357ff50 65%, #317aff42 73%;
+  background: radial-gradient(ellipse 122% 122% at 50% 130%, transparent 33%, var(--wave), transparent 97%);
+  backdrop-filter: url("#wave-lens");
+  mask: linear-gradient(transparent, black 18% 67%, transparent);
+  animation: wave-rise 1.35s cubic-bezier(.19, .55, .34, 1) .08s both;
+}
+.dark .theme-wave {
+  --wave: #ffbd8630 47%, #ff53a760 57%, #9e68ff78 65%, #428fff70 73%;
+}
+.theme-wave::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(90deg, #fff9, #64dfff44 4px, transparent 32px, transparent calc(100% - 32px), #64dfff44 calc(100% - 4px), #fff9);
+  mask: linear-gradient(transparent 20%, black 53%, transparent 88%);
+}
+@keyframes wave-rise {
+  from { transform: translateY(-12%); opacity: 0; }
+  12% { opacity: 1; }
+  45% { opacity: .94; }
+  to { transform: translateY(calc(-100dvh - 100%)); opacity: 0; }
+}

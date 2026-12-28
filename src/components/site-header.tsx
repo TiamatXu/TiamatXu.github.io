@@ -116,11 +116,12 @@ export function SiteHeader({ variant = 'site', sidebarActions }: { variant?: 'si
     <header id={variant === 'docs' ? 'nd-subnav' : undefined} className="site-header" data-layout={variant} data-floating={floating}>
       <div className="site-nav">
         <div className="site-brand">
-          <Link href={localized('/', lang)} className="site-wordmark">
+          <Link href={localized('/', lang)} className="site-wordmark" aria-label="Tiamat">
             <picture>
-              <source media="(prefers-reduced-motion: reduce)" srcSet="/tiamat-wordmark-static.svg" />
-              <img src="/tiamat-wordmark.svg" width="110" height="32" alt="Tiamat" />
+              <source media="(prefers-reduced-motion: reduce)" srcSet="/logo.png" />
+              <img src="/logo.svg" width="36" height="36" alt="" />
             </picture>
+            <span>Tiamat</span>
           </Link>
           {section && <><span aria-hidden>/</span><Link href={section.url} prefetch={section.url === pathname ? false : undefined} className="site-section">{section.text}</Link></>}
           {sidebarActions}
@@ -128,9 +129,9 @@ export function SiteHeader({ variant = 'site', sidebarActions }: { variant?: 'si
         <DesktopNavigation key={pathname} pathname={pathname} />
         <div className="nav-actions">
           {variant === 'site' && <SearchTrigger />}
-          <a href={site.github} aria-label={en ? 'GitHub profile' : 'GitHub 主页'}><Github size={18} /></a>
           <LanguageSelect className="language-select"><Languages size={18} /></LanguageSelect>
           <ThemeSwitch mode="light-dark-system" aria-label={en ? 'Theme' : '主题'} />
+          <a href={site.github} aria-label={en ? 'GitHub profile' : 'GitHub 主页'}><Github size={19} /></a>
           <MobileNavigation key={pathname} pathname={pathname} />
         </div>
       </div>

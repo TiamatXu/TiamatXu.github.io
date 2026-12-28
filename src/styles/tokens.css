@@ -1,83 +1,109 @@
-/* Palette and type from Ref-web master 7899039b6. */
 :root {
-  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji';
-  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
-  --background: #f2f5f7;
-  --foreground: #314957;
-  --muted-foreground: #536774;
-  --paper: #e8eff4;
-  --sheet: #f9fbfc;
-  --border: #c4d2dd;
-  --hairline: rgb(35 55 70 / .12);
-  --ground: var(--paper);
-  --reading-sheet: var(--background);
-  --blue: #315f7d;
-  --blue-500: #3d6e91;
-  --blue-soft: #dce9f3;
-  --blue-mid: #6d9cbd;
-  --copper-400: #cc875a;
-  --spectrum: linear-gradient(85deg, var(--blue-500), #96b9d1, var(--copper-400), #ad6237, var(--blue-500));
-  --copper: #ad6237;
-  --gold: #94874e;
-  --teal: #326f79;
-  --teal-soft: #edf5f6;
-  --color-fd-background: var(--background);
-  --color-fd-foreground: var(--foreground);
-  --color-fd-muted: #e4ebf0;
-  --color-fd-muted-foreground: var(--muted-foreground);
-  --color-fd-popover: var(--sheet);
-  --color-fd-popover-foreground: var(--foreground);
-  --color-fd-card: var(--sheet);
-  --color-fd-card-foreground: var(--foreground);
-  --color-fd-secondary: #eaf0f4;
-  --color-fd-secondary-foreground: var(--foreground);
-  --color-fd-primary: var(--blue);
-  --color-fd-primary-foreground: var(--background);
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  --header-height: 4.25rem;
+  --content-width: 70rem;
+  --gutter: clamp(20px, 5vw, 4rem);
+  --radius: 22px;
+
+  --bg: #ffffff;
+  --bg-grouped: #eff3fc;
+  --bg-cell: #ffffff;
+  --label: #101b38;
+  --label-2: #43516d;
+  --placeholder: #4c5770;
+  --fill-2: rgba(120, 120, 128, 0.12);
+  --accent: #306bfc;
+  --accent-fill: #1554d6;
+  --accent-text: #164fbc;
+  --blue-soft: #e0ecff;
+  --border: #c6d3e8;
+  --hairline: rgb(35 62 122 / .14);
+  --glass-bg: rgb(249 252 255 / .66);
+  --prism-start: #0754bd;
+  --prism-mid: #6632c6;
+  --prism-end: #a91966;
+  --glass-rim: linear-gradient(180deg, #fff 3%, #d0e6ff88 21%, #5065a873 50%, #ddeaff99 76%, #fff 96%);
+  --glass-depth: inset 0 1px 1px #fff, inset 0 -4px 7px #ffffffb3, inset 1px 0 3px #6377ae55,
+    inset -1px 0 3px #4279a344, 0 1px 1px #16357133, 0 4px 7px #25488414, 0 12px 24px #274d9a21;
+  --sheet-shadow: 0 2px 5px rgb(15 25 44 / .04), 0 12px 36px rgb(15 25 44 / .09);
+  --card-shadow: inset 0 1px 1px #fff, 0 2px 4px #2b4b8510, 0 12px 36px #153b8310;
+
+  --color-fd-background: var(--bg);
+  --color-fd-foreground: var(--label);
+  --color-fd-muted: var(--bg-grouped);
+  --color-fd-muted-foreground: var(--label-2);
+  --color-fd-popover: var(--bg-cell);
+  --color-fd-popover-foreground: var(--label);
+  --color-fd-card: var(--bg-cell);
+  --color-fd-card-foreground: var(--label);
+  --color-fd-secondary: var(--bg-grouped);
+  --color-fd-secondary-foreground: var(--label);
+  --color-fd-primary: var(--accent-text);
+  --color-fd-primary-foreground: var(--bg);
   --color-fd-accent: var(--blue-soft);
-  --color-fd-accent-foreground: #244a64;
+  --color-fd-accent-foreground: var(--accent-text);
   --color-fd-border: var(--border);
-  --color-fd-ring: var(--blue);
-  --color-fd-info: #326f79;
-  --color-fd-idea: #94874e;
-  --color-fd-warning: #8d6926;
-  --color-fd-error: #a74137;
-  --color-fd-success: #326c4b;
-  --contrib-0: #e4ebf0;
-  --contrib-1: #c0d5e5;
-  --contrib-2: #96b9d1;
-  --contrib-3: #6d9cbd;
-  --contrib-4: #315f7d;
-  --sheet-shadow: 0 1px 2px rgb(35 55 70 / .04), 0 16px 40px -16px rgb(35 55 70 / .12);
+  --color-fd-ring: var(--accent);
+  --color-fd-info: #164fbc;
+  --color-fd-idea: #7244bb;
+  --color-fd-warning: #905500;
+  --color-fd-error: #ba3029;
+  --color-fd-success: #147454;
+  --contrib-0: #e9edfa;
+  --contrib-1: #96e7ed;
+  --contrib-2: #44bbc8;
+  --contrib-3: #3979f3;
+  --contrib-4: #4b35bb;
 }
-.dark {
-  --background: #182b3b;
-  --foreground: #eaf0f3;
-  --muted-foreground: #abbdca;
-  --paper: #21384b;
-  --sheet: #1d3244;
-  --border: #3b5468;
-  --hairline: rgb(220 233 243 / .16);
-  --ground: var(--background);
-  --reading-sheet: var(--sheet);
-  --blue: #96b9d1;
-  --blue-soft: #122536;
-  --blue-mid: #6d9cbd;
-  --copper: #dfa17b;
-  --gold: #c8b778;
-  --teal: #aad0d4;
-  --teal-soft: #1d353d;
-  --color-fd-muted: #294255;
-  --color-fd-secondary: #21384b;
-  --color-fd-accent-foreground: #96b9d1;
-  --color-fd-info: #81b8c0;
-  --color-fd-idea: #c8b778;
-  --color-fd-warning: #d6b876;
-  --color-fd-error: #edaaa0;
-  --color-fd-success: #9eccac;
-  --contrib-0: #294255;
-  --contrib-1: #244a64;
-  --contrib-2: #315f7d;
-  --contrib-3: #6d9cbd;
-  --contrib-4: #96b9d1;
-  --sheet-shadow: 0 1px 2px rgb(0 0 0 / .5), 0 16px 40px -16px rgb(0 0 0 / .8);
+:root.dark {
+  --bg: #10172b;
+  --bg-grouped: #090e20;
+  --bg-cell: #151e34;
+  --label: #f3f7ff;
+  --label-2: #b7c7e0;
+  --placeholder: #b7c7e0;
+  --fill-2: rgba(120, 120, 128, 0.24);
+  --accent: #65c8ff;
+  --accent-fill: #275bda;
+  --accent-text: #87caff;
+  --blue-soft: #203864;
+  --border: #344767;
+  --hairline: rgb(235 235 245 / .16);
+  --glass-bg: rgb(17 29 57 / .72);
+  --prism-start: #41e4f3;
+  --prism-mid: #ab9cff;
+  --prism-end: #ff91d7;
+  --glass-rim: linear-gradient(180deg, #e7faffdf, #83beff63 22%, #93bcff29 52%, #b8b7ff66 79%, #ccf5ffdb);
+  --glass-depth: inset 0 1px 1px #effdff7a, inset 0 -5px 10px #9ebdff38, inset 1px 0 3px #a8dfff33,
+    inset -1px 0 2px #a8dfff26, 0 3px 5px #01041c44, 0 12px 30px #03061166;
+  --sheet-shadow: 0 0 0 1px var(--hairline), 0 12px 36px rgb(0 0 0 / .35);
+  --card-shadow: 0 0 0 1px var(--hairline);
+  --color-fd-muted: #202d46;
+  --color-fd-secondary: #1d2942;
+  --color-fd-info: #74baff;
+  --color-fd-idea: #c4a1ff;
+  --color-fd-warning: #ffca7e;
+  --color-fd-error: #ff948c;
+  --color-fd-success: #63d9ac;
+  --contrib-0: #24304c;
+  --contrib-1: #433d95;
+  --contrib-2: #306ad9;
+  --contrib-3: #39acf2;
+  --contrib-4: #69f6e3;
+}
+@media (max-width: 48rem) {
+  :root { --header-height: 3.75rem; }
+}
+@media (prefers-contrast: more) {
+  :root, :root.dark {
+    --label-2: var(--label);
+    --placeholder: var(--label);
+    --hairline: color-mix(in srgb, var(--label) 65%, transparent);
+    --border: var(--hairline);
+    --card-shadow: 0 0 0 1px var(--hairline);
+  }
+}
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  :root, :root.dark { --glass-bg: var(--bg); }
 }

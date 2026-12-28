@@ -8,6 +8,7 @@ import { i18n, localized, splitPath, type Locale } from '@/lib/i18n';
 import { RootProvider } from 'fumadocs-ui/provider/base';
 import type { Translations } from 'fumadocs-ui/i18n';
 import type { ReactNode } from 'react';
+import { ThemeWave } from './theme-wave';
 
 const translations = {
   'Choose a language(language switcher)': '选择语言',
@@ -74,6 +75,6 @@ export function Provider({ children, lang = 'zh' }: { children: ReactNode; lang?
         if (value !== 'zh' && value !== 'en') throw new Error(`不支持的语言：${value}`);
         router.push(localized(location.pathname + location.search + location.hash, value));
       },
-    }}>{children}</RootProvider>
+    }}>{children}<ThemeWave /></RootProvider>
   </FrameworkProvider>;
 }

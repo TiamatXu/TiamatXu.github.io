@@ -1,0 +1,101 @@
+.bash-builder {
+  --inset: clamp(1rem, 2.5vw, 1.5rem);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.bash-search, .bash-groups details {
+  background: var(--bg-cell);
+  border-radius: var(--radius);
+  box-shadow: var(--card-shadow);
+}
+.bash-search { position: relative; padding: var(--inset); }
+.bash-search label { display: block; margin-bottom: .75rem; font-size: 1.0625rem; font-weight: 600; }
+.bash-input {
+  display: flex; align-items: center; padding: 6px 6px 6px 16px;
+  border-radius: 16px; background: var(--fill-2);
+}
+.bash-input:has(input:focus) { outline: 2px solid var(--accent-text); outline-offset: 2px; }
+.bash-input > span { margin-right: .75rem; font: 600 1.125rem var(--font-mono); color: var(--accent-text); }
+.bash-input input {
+  flex: 1; min-width: 0; min-height: 44px; outline: none;
+  font: 1rem/1.5 var(--font-mono); caret-color: var(--accent-text);
+  scroll-margin: calc(var(--header-height) + 5rem) 0 12rem;
+}
+.bash-input input::placeholder { color: var(--placeholder); }
+.bash-input button {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+  min-width: 44px; min-height: 44px; border-radius: 11px; white-space: nowrap;
+}
+.bash-clear { color: var(--label-2); }
+.bash-clear:hover { color: var(--label); }
+.bash-input .bash-copy {
+  background: var(--accent-fill); padding: .5rem 1rem;
+  font-size: .9375rem; font-weight: 600; color: #fff;
+}
+.bash-copy:not(:disabled):hover { background: color-mix(in srgb, var(--accent-fill), black 8%); }
+.bash-input .bash-copy:disabled { opacity: 1; background: var(--bg-cell); color: var(--label-2); }
+.bash-input button:active:not(:disabled) { scale: .97; }
+.bash-explanation, .bash-error { margin-top: .875rem; color: var(--label-2); font-size: .9375rem; line-height: 1.65; }
+.bash-error { color: var(--color-fd-error); }
+
+.bash-suggestions {
+  position: absolute; z-index: 10; inset: calc(100% + 6px) 0 auto;
+  max-height: min(18rem, 42dvh); overflow-y: auto; scroll-padding: 6px;
+  padding: 6px; border: 1px solid var(--hairline); border-radius: 16px;
+  background: var(--bg-cell); box-shadow: var(--sheet-shadow);
+}
+.bash-suggestions li {
+  display: grid; grid-template-columns: minmax(5rem, 20%) 1fr; align-items: baseline;
+  gap: 1rem; min-height: 44px; cursor: pointer; padding: .75rem; border-radius: 10px;
+  font-size: .9375rem;
+}
+.bash-suggestions [aria-selected='true'], .bash-suggestions li:hover { background: var(--blue-soft); }
+.bash-suggestions [aria-selected='true'] { font-weight: 600; }
+.bash-builder code { color: var(--accent-text); font-weight: 600; }
+
+.bash-count {
+  display: flex; align-items: baseline; gap: .75rem;
+  margin: 2.5rem 0 1rem; font-size: 1.5rem; font-weight: 650;
+}
+.bash-count span, .bash-groups summary span { font-size: .9375rem; color: var(--label-2); font-weight: 500; }
+.bash-groups { display: grid; gap: 1rem; }
+.bash-groups summary {
+  display: flex; align-items: center; gap: .75rem; list-style: none;
+  min-height: 60px; border-radius: inherit; padding: 1rem var(--inset);
+  font-size: 1.125rem; font-weight: 600; text-transform: capitalize;
+}
+.bash-groups summary::-webkit-details-marker { display: none; }
+.bash-groups summary:hover { color: var(--accent-text); }
+.bash-groups summary span { margin-left: auto; }
+.bash-groups summary svg { color: var(--label-2); }
+.bash-groups details:not([open]) summary svg { rotate: -90deg; }
+.bash-groups ul {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 1.5rem;
+  padding: 0 var(--inset) .5rem;
+}
+.bash-groups li { border-top: 1px solid var(--hairline); }
+.bash-groups button {
+  display: grid; grid-template-columns: 25% 1fr; align-content: center; align-items: baseline;
+  width: 100%; height: 100%; min-height: 3.75rem; padding: .875rem .5rem;
+  border-radius: 10px; text-align: left; gap: .25rem .75rem; font-size: .9375rem;
+  scroll-margin-top: calc(var(--header-height) + 1rem);
+}
+.bash-groups button:hover, .bash-groups button:active { background: var(--fill-2); }
+.bash-groups button:focus-visible { outline-offset: -2px; }
+.system-badges {
+  display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .75rem;
+  grid-column: 2; font-size: .8125rem; color: var(--label-2);
+}
+.system-badges [data-supported='false'] { display: inline-flex; align-items: center; gap: .125rem; color: var(--color-fd-error); }
+
+@media (max-width: 54rem) {
+  .bash-groups ul { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 32rem) {
+  .bash-input { padding-left: 10px; }
+  .bash-input .bash-copy { padding: 0; }
+  .bash-input .bash-copy span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .bash-groups button { grid-template-columns: 1fr; padding-inline: 0; }
+  .system-badges { grid-column: 1; }
+}

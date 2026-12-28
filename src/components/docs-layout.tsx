@@ -41,8 +41,21 @@ function SectionLabel({ item }: { item: Separator }) {
 }
 
 function SectionSidebar(props: SidebarProps) {
+  const { mode, open, setOpen } = useSidebar();
+  const panel = useRef<HTMLElement>(null);
+  useEffect(() => {
+    if (mode === 'drawer' && open) {
+      panel.current?.querySelector<HTMLButtonElement>('[aria-controls="nd-sidebar-mobile"]')?.focus();
+    }
+  }, [mode, open]);
   if (!useHasSection()) return null;
-  return <Sidebar {...props} banner={<ArticleSections />} components={{ Separator: SectionLabel }} />;
+  return <Sidebar {...props} ref={panel} banner={<ArticleSections />} components={{ Separator: SectionLabel }}
+    onKeyDown={event => {
+      if (mode !== 'drawer' || event.key !== 'Escape' || event.defaultPrevented || !event.currentTarget.contains(event.target as Node)) return;
+      setOpen(false);
+      document.querySelector<HTMLButtonElement>('.docs-sidebar-open')?.focus();
+    }}
+  />;
 }
 
 function SectionProvider(props: SidebarProviderProps) {
@@ -64,11 +77,11 @@ export function ArticleLayout({ tree, children }: { tree: Root; children: ReactN
     tabs={false}
     nav={{ mode: 'top' }}
     slots={{ header: DocsHeader, sidebar: sectionSidebar }}
-    containerProps={{ style: { '--fd-header-height': '75px' } as CSSProperties }}
+    containerProps={{ style: { '--fd-header-height': 'var(--header-height)' } as CSSProperties }}
   >{children}</DocsLayout>;
 }
 
-// Fumadocs owns the path and scroll tracking. Fit the stroke to its active range.
+// Fumadocs clips its path to the active headings. Fit the gradient to that range.
 export function OutlineGradient() {
   const toc = useTOC();
   const gradient = useRef<SVGLinearGradientElement>(null);
@@ -77,13 +90,13 @@ export function OutlineGradient() {
     const list = paint.closest('#nd-toc')!.querySelector<HTMLElement>('.article-outline')!;
     let previous = 0;
     function update() {
-      const anchors = list.querySelectorAll<HTMLAnchorElement>('a');
+      const anchors = list.querySelectorAll<HTMLAnchorElement>(':scope > a');
       const active = toc.get().map(item => item.active);
       const first = anchors[active.indexOf(true)];
       const last = anchors[active.lastIndexOf(true)];
       if (!first || !last) return;
       const top = first.offsetTop + parseFloat(getComputedStyle(first).paddingTop);
-      const bottom = last.offsetTop + last.offsetHeight - parseFloat(getComputedStyle(last).paddingBottom);
+      const bottom = last.offsetTop + last.clientHeight - parseFloat(getComputedStyle(last).paddingBottom);
       paint.setAttribute('y1', String(top));
       paint.setAttribute('y2', String(bottom));
       const position = top + bottom;
@@ -98,8 +111,9 @@ export function OutlineGradient() {
   }, [toc]);
   return <svg width="0" height="0" aria-hidden className="absolute"><defs>
     <linearGradient id="outline-gradient" ref={gradient} gradientUnits="userSpaceOnUse" x1="0" x2="0">
-      <stop offset="0.5" stopColor="var(--blue-500)" />
-      <stop offset="1" stopColor="var(--copper)" />
+      <stop offset="0" stopColor="var(--prism-start)" />
+      <stop offset="0.5" stopColor="var(--prism-mid)" />
+      <stop offset="1" stopColor="var(--prism-end)" />
     </linearGradient>
   </defs></svg>;
 }
