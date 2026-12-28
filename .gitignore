@@ -120,6 +120,7 @@ draft*.*
 
 # Next.js / Fumadocs
 .next/
+/next-env.d.ts
 /out/
 .source/
 .pnpm-store/

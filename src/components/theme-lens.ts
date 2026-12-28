@@ -18,7 +18,7 @@ out vec4 color;
 uniform sampler2D page;
 uniform vec2 size, origin, radius;
 uniform vec3 rings[4];
-uniform vec4 bounds;
+uniform vec4 bounds, comments;
 uniform float progress, dark;
 
 float bell(float x) { return exp(-x * x); }
@@ -32,6 +32,7 @@ void main() {
   float front = 1. - exp(-6.2 * travel);
   float t = (distance - front) / .32;
   if (abs(t) > 1.6) discard;
+  if (all(greaterThanEqual(pos, comments.xy)) && all(lessThan(pos, comments.zw))) discard;
   float energy = smoothstep(.015, .135, progress) * (1. - smoothstep(.13, .96, progress));
 
   // One continuous displacement across the crest, with a stronger pull at the bevel.
@@ -140,11 +141,24 @@ export function startLens(renderer: NonNullable<typeof lens>, timing: AnimationE
   gl.uniform3fv(uniform('rings[0]'), rings.flat().map(value => value / 255));
   const progress = uniform('progress');
   const panel = button.closest<HTMLElement>('dialog[open], #nd-sidebar-mobile');
-  const snapshot = document.createElement('div');
+  // Import into an inert document so the copy never starts a second Giscus widget.
+  const inert = document.createElement('template').content.ownerDocument;
+  const snapshot = inert.createElement('div');
   snapshot.setAttribute('drawable', '');
   const content = panel ? [panel] : document.querySelectorAll('body > .site-header, body > main, body > .site-footer, body > #nd-notebook-layout');
-  for (const element of content) snapshot.append(element.cloneNode(true));
-  snapshot.querySelectorAll('iframe, script, video, audio').forEach(el => el.remove());
+  for (const element of content) snapshot.append(inert.importNode(element, true));
+  snapshot.querySelectorAll('giscus-widget, iframe, script, video, audio').forEach(el => el.remove());
+  const comments = snapshot.querySelector<HTMLElement>('.comments');
+  if (comments) {
+    // Reserve the full height before setting scrollTop, and leave the live iframe visible.
+    const original = document.querySelector('.comments')!;
+    const rect = original.getBoundingClientRect();
+    comments.style.height = rect.height + 'px';
+    const top = original.querySelector('h2')!.getBoundingClientRect().bottom;
+    gl.uniform4f(uniform('comments'), rect.left, top, rect.right, rect.bottom);
+  } else {
+    gl.uniform4f(uniform('comments'), 0, 0, 0, 0);
+  }
   const logos = Array.from(snapshot.querySelectorAll<HTMLImageElement>('.site-wordmark img, .hero-art img'));
   if (panel) {
     // A cloned dialog loses its modal sizing. Pin it to the original content box.
