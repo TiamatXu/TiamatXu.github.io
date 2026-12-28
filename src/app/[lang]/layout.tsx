@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
+import { Analytics } from '@vercel/analytics/next';
+import { SpeedInsights } from '@vercel/speed-insights/next';
 import { Provider } from '@/components/provider';
 import { site } from '@/lib/site';
 import localFont from 'next/font/local';
@@ -34,6 +36,14 @@ export async function generateMetadata({ params }: LocaleProps): Promise<Metadat
 export default async function RootLayout({ children, params }: LocaleProps & { children: ReactNode }) {
   const lang = routeLocale(await params);
   return <html lang={lang === 'en' ? 'en' : 'zh-CN'} className={jetbrainsMono.variable} suppressHydrationWarning data-scroll-behavior="smooth">
-    <body><Provider lang={lang}>{children}</Provider></body>
+    <body>
+      <Provider lang={lang}>{children}</Provider>
+      {process.env.VERCEL_ENV === 'production' && process.env.PAGES_BUILD !== '1' && (
+        <>
+          <Analytics />
+          <SpeedInsights />
+        </>
+      )}
+    </body>
   </html>;
 }
