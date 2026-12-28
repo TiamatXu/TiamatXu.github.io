@@ -78,23 +78,12 @@ code, pre { font-family: var(--font-mono); }
 .nav-group-title { display: block; padding: .5rem .875rem .125rem; font-size: .8125rem; font-weight: 600; color: var(--label-2); }
 .nav-placeholder { color: var(--label-2); font-size: .875rem; }
 .nav-actions { justify-self: end; display: flex; align-items: center; }
-.nav-actions > a, .nav-actions > button, .drawer-header > button, .site-brand > button {
+.nav-actions > a, .nav-actions > button, .drawer-header > button, .site-brand > button, #nd-sidebar-mobile [data-theme-toggle] {
   display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; transition: background-color .16s;
 }
-.nav-actions > a:hover, .nav-actions > button:hover, .drawer-header > button:hover, .site-brand > button:hover { background: var(--fill-2); }
+.nav-actions > a:hover, .nav-actions > button:hover, .drawer-header > button:hover, .site-brand > button:hover,
+#nd-sidebar-mobile [data-theme-toggle]:hover { background: var(--fill-2); }
 .nav-actions [data-search] svg { width: 19px; height: 19px; }
-.site-header [data-theme-toggle] {
-  border: 0; padding: 3px; margin-inline: .5rem; overflow: visible; position: relative;
-  background: linear-gradient(115deg, #59cdfe20, #7071fc22, #ef92db25), var(--fill-2);
-  box-shadow: inset 0 1px 3px #294b7938, inset 0 -1px 2px #ffffff61;
-}
-.site-header [data-theme-toggle] button { width: 30px; height: 30px; padding: 7px; }
-.site-header [data-theme-toggle] .bg-fd-accent {
-  position: relative; background: linear-gradient(140deg, #fff5, transparent 47%, #98cbff2b), var(--glass-bg);
-  color: var(--accent-text);
-  box-shadow: var(--glass-depth); transform: scale(1.1);
-}
-.site-header [data-theme-toggle] button:focus-visible { outline-offset: -3px; }
 .nav-actions .mobile-menu-toggle, .site-brand .docs-sidebar-open { display: none; }
 #mobile-navigation {
   width: min(23rem, 94vw); height: 100dvh; max-height: 100dvh; margin: 0 0 0 auto; padding: 0;
@@ -105,8 +94,6 @@ html:has(#mobile-navigation[open]) { overflow: hidden; }
 .drawer-content { padding: max(1rem, env(safe-area-inset-top)) 1.25rem max(1rem, env(safe-area-inset-bottom)); min-height: 100%; }
 .drawer-header, .drawer-github { display: flex; align-items: center; gap: .5rem; }
 .drawer-header { justify-content: space-between; padding-bottom: 1rem; border-bottom: 1px solid var(--hairline); }
-.drawer-header [data-theme-toggle] { margin: 0; }
-.drawer-header [data-theme-toggle] button { width: 44px; height: 44px; padding: 12px; }
 .drawer-header > button { background: var(--fill-2); }
 .drawer-github { padding: 1.125rem .5rem; }
 .mobile-navigation { padding-block: 1rem; border-bottom: 1px solid var(--hairline); }
@@ -144,7 +131,6 @@ html:has(#mobile-navigation[open]) { overflow: hidden; }
   .site-nav, #nd-subnav .site-nav { padding-inline: 12px 6px; }
 }
 @media (pointer: coarse) {
-  .nav-actions [data-theme-toggle] button { width: 44px; height: 44px; padding: 12px; }
   [role='dialog'] button, [role='option'] { min-height: 44px; }
 }
 
@@ -153,8 +139,7 @@ html:has(#mobile-navigation[open]) { overflow: hidden; }
   padding: .7rem 1.5rem; font-size: 1rem; font-weight: 550; line-height: 1.4; border-radius: 999px;
   position: relative; transition: transform .18s, box-shadow .18s, filter .18s;
 }
-.site-nav::before, .site-header [data-theme-toggle] .bg-fd-accent::before,
-.primary-button::before, .secondary-button::before, .feature-icon::before {
+.site-nav::before, .primary-button::before, .secondary-button::before, .feature-icon::before {
   content: ''; position: absolute; inset: 0; padding: 1px; border-radius: inherit; pointer-events: none;
   background: var(--glass-rim); mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
   mask-composite: exclude;
@@ -236,7 +221,6 @@ html:has(#mobile-navigation[open]) { overflow: hidden; }
 .section-select { color: var(--label); }
 .section-icon { color: var(--accent-text); }
 #nd-sidebar-mobile [aria-controls='nd-sidebar-mobile'] { width: 44px; height: 44px; }
-#nd-sidebar-mobile button[data-theme-toggle] { min-height: 44px; }
 .section-tools [data-search-full] { border-color: transparent; background: var(--fill-2); }
 .sidebar-group { font-size: .8125rem; padding-inline: .5rem; margin-bottom: .5rem; }
 .sidebar-group:not(:first-child) { margin-top: 1.5rem; }

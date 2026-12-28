@@ -2,13 +2,44 @@
 
 import Link from 'next/link';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { flushSync } from 'react-dom';
+import { useTheme } from 'next-themes';
 import { usePathname } from 'fumadocs-core/framework';
+import { useI18n } from 'fumadocs-ui/contexts/i18n';
 import { SearchTrigger } from 'fumadocs-ui/layouts/shared/slots/search-trigger';
-import { ThemeSwitch } from 'fumadocs-ui/layouts/shared/slots/theme-switch';
 import { LanguageSelect } from 'fumadocs-ui/layouts/shared/slots/language-select';
 import { localized, splitPath } from '@/lib/i18n';
-import { Github, Languages, Menu, X } from 'lucide-react';
+import { Github, Languages, Menu, Monitor, Moon, Sun, X } from 'lucide-react';
 import { activeSection, isActive, menuFor, site, type NavigationItem } from '@/lib/site';
+
+const themes = [
+  { value: 'light', icon: Sun, zh: '明亮', en: 'Light' },
+  { value: 'dark', icon: Moon, zh: '黑暗', en: 'Dark' },
+  { value: 'system', icon: Monitor, zh: '跟随系统', en: 'System' },
+];
+
+export function ThemeButton() {
+  const { theme, setTheme } = useTheme();
+  const en = useI18n().locale === 'en';
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+  if (!mounted) return <button type="button" data-theme-toggle="" disabled aria-label={en ? 'Theme' : '主题'} />;
+
+  const index = themes.findIndex(item => item.value === theme);
+  const current = themes[index];
+  if (!current) throw new Error(`未知主题：${theme}`);
+  const next = themes[(index + 1) % themes.length];
+  const label = en ? `Current theme is ${current.en}. Switch to ${next.en}` : `当前主题为${current.zh}，切换到${next.zh}`;
+
+  function cycleTheme() {
+    if (document.startViewTransition) document.startViewTransition(() => flushSync(() => setTheme(next.value)));
+    else setTheme(next.value);
+  }
+
+  return <button type="button" data-theme-toggle="" aria-label={label} title={label} onClick={cycleTheme}>
+    <current.icon size={19} aria-hidden />
+  </button>;
+}
 
 function NavigationItems({ items, pathname }: { items: NavigationItem[]; pathname: string }) {
   return items.map(item => {
@@ -89,7 +120,7 @@ function MobileNavigation({ pathname }: { pathname: string }) {
     >
       <div className="drawer-content">
         <div className="drawer-header">
-          <ThemeSwitch mode="light-dark-system" aria-label={en ? 'Theme' : '主题'} />
+          <ThemeButton />
           <button aria-label={en ? 'Close menu' : '关闭导航'} onClick={() => drawer.current?.close()}><X size={20} /></button>
         </div>
         {open && <nav className="mobile-navigation" aria-label={en ? 'Mobile navigation' : '移动导航'}><Navigation pathname={pathname} /></nav>}
@@ -130,7 +161,7 @@ export function SiteHeader({ variant = 'site', sidebarActions }: { variant?: 'si
         <div className="nav-actions">
           {variant === 'site' && <SearchTrigger />}
           <LanguageSelect className="language-select"><Languages size={18} /></LanguageSelect>
-          <ThemeSwitch mode="light-dark-system" aria-label={en ? 'Theme' : '主题'} />
+          <ThemeButton />
           <a href={site.github} aria-label={en ? 'GitHub profile' : 'GitHub 主页'}><Github size={19} /></a>
           <MobileNavigation key={pathname} pathname={pathname} />
         </div>

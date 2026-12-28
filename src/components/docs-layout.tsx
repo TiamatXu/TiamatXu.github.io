@@ -13,7 +13,7 @@ import {
 import { Footer, type FooterProps } from 'fumadocs-ui/layouts/notebook/page/slots/footer';
 import { PanelLeft } from 'lucide-react';
 import { ArticleSections } from './article-sections';
-import { SiteHeader } from './site-header';
+import { SiteHeader, ThemeButton } from './site-header';
 
 function useHasSection() {
   const { root, full } = useTreeContext();
@@ -76,7 +76,7 @@ export function ArticleLayout({ tree, children }: { tree: Root; children: ReactN
     tree={tree}
     tabs={false}
     nav={{ mode: 'top' }}
-    slots={{ header: DocsHeader, sidebar: sectionSidebar }}
+    slots={{ header: DocsHeader, sidebar: sectionSidebar, themeSwitch: ThemeButton }}
     containerProps={{ style: { '--fd-header-height': 'var(--header-height)' } as CSSProperties }}
   >{children}</DocsLayout>;
 }
