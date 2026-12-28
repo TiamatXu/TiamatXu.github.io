@@ -1,0 +1,4 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "if [ -f .git/shallow ]; then git fetch --unshallow --no-tags https://github.com/TiamatXu/TiamatXu.github.io.git; fi && pnpm build"
+}

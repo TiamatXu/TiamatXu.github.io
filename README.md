@@ -96,7 +96,7 @@ pnpm fetch-contributions
 
 ### Vercel
 
-从仓库根目录按 Next.js 项目导入，使用 `pnpm build` 和默认输出目录，不设置 `PAGES_BUILD`。启用系统环境变量，设置 `VERCEL_DEEP_CLONE=true` 以读取文章的 Git 更新时间。预览和生产环境均使用 `VERCEL_PROJECT_PRODUCTION_URL` 生成规范网址、sitemap 和 robots。
+从仓库根目录按 Next.js 项目导入，保留默认构建设置和系统环境变量，不设置 `PAGES_BUILD`。`vercel.json` 在浅克隆时从公开仓库补齐 Git 历史，再运行 `pnpm build`，保证文章更新时间准确。预览和生产环境均使用 `VERCEL_PROJECT_PRODUCTION_URL` 生成规范网址、sitemap 和 robots。
 
 ### GitHub Pages
 
