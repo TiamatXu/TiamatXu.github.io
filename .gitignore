@@ -96,6 +96,8 @@ pnpm-global
 ### dotenv environment variables file ###
 .env
 .env.test
+.env*.local
+.vercel/
 
 ### parcel-bundler cache (https://parceljs.org/) ###
 .cache

@@ -1,10 +1,16 @@
 import { localized, type Locale } from './i18n';
 
+const productionDomain = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+if (process.env.VERCEL === '1' && !productionDomain) {
+  throw new Error('Vercel 构建缺少 VERCEL_PROJECT_PRODUCTION_URL，请启用系统环境变量。');
+}
+
 export const site = {
   name: 'Tiamat Xu', title: 'Tiamat Xu 个人网站',
   descriptionEn: 'A full-stack developer’s notes on what I learn and build.',
   description: '一个全栈开发者的个人网站，记录我所学与实践。',
-  url: 'https://tiamatxu.github.io', github: 'https://github.com/TiamatXu',
+  url: process.env.PAGES_BUILD === '1' || !productionDomain ? 'https://tiamatxu.github.io' : `https://${productionDomain}`,
+  github: 'https://github.com/TiamatXu',
   repository: 'https://github.com/TiamatXu/TiamatXu.github.io', createdAt: '2025-12-25',
 };
 

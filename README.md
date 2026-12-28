@@ -94,6 +94,12 @@ pnpm fetch-contributions
 
 ## 部署
 
+### Vercel
+
+从仓库根目录按 Next.js 项目导入，使用 `pnpm build` 和默认输出目录，不设置 `PAGES_BUILD`。启用系统环境变量，设置 `VERCEL_DEEP_CLONE=true` 以读取文章的 Git 更新时间。预览和生产环境均使用 `VERCEL_PROJECT_PRODUCTION_URL` 生成规范网址、sitemap 和 robots。
+
+### GitHub Pages
+
 `pnpm build:pages` 导出到 `out/`。中文页面使用无前缀地址，英文保留 `/en`，Fumadocs 在浏览器中搜索静态索引 `/api/search.json`。
 
 推送和拉取请求运行检查与构建。部署时在 GitHub Actions 的 **Site CI** 中选择 `master` 并点击 **Run workflow**，或执行 `gh workflow run ci.yml --ref master`。检查和静态构建通过后发布至 [GitHub Pages](https://tiamatxu.github.io/)。
